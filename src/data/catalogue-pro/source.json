@@ -1,8 +1,8 @@
 {
   "depot": "biolystes/commandcenterbiolystes",
-  "commit": "d0bb623fdc71ac67c2d6b2521c168fbd4a71769d",
+  "commit": "30f54523d111e374b7dca8043e7806c59cd69cd7",
   "fichier": "src/data/products.ts",
-  "sha256": "bb63549f6da62151529b26273592e98ff39608e3e9ffccb7f2ccbe9424f0fb9f",
+  "sha256": "e24673f8425953c64821f091eb1de14fe39309836fbf1d037cc966f97651712e",
   "nombre": 306,
   "codes_sha256": "413950af8fbfad980dff790eb3db2e43038eec679fb8858f2508c8eb4332051f",
   "carte_images_sha256": "e8871c9b249e22efecde7929a85c62945379f1c22364151ffce070864c7ea084",

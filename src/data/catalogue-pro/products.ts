@@ -29,7 +29,7 @@ export interface Product {
 /** resume.statut de la moisson du laboratoire. */
 export type StatutLabo = "actif" | "COMING_SOON" | "OUT_OF_STOCK";
 
-/** prix_ht est un prix hors taxes : prix catalogue TTC du fournisseur ÷ 1,2, au centime (mise à jour du 14/10/2026). */
+/** prix_ht est le prix d'achat hors taxes facturé au compte en France : resume.prix_fr_ht de la moisson, au centime (corrigé le 02/12/2026 : l'ancien « prix public ÷ 1,2 » donnait jusqu'à 26 % d'écart ; écrit par scripts/prix-moisson.mjs, jamais à la main). */
 export const MENTION_RETIRE = "Retiré chez le fournisseur";
 export const MENTION_IMAGE_A_VENIR = "Image à venir";
 export const MENTION_NOUVEAU = "Nouveau";
@@ -142,7 +142,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Routine de soins capillaires en 3 étapes pour cheveux bouclés",
     "categorie": "collection-box",
     "volume": "715 ml",
-    "prix_ht": 22.0,
+    "prix_ht": 29.9,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -165,7 +165,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Routine de soins capillaires à la kératine en 3 étapes",
     "categorie": "collection-box",
     "volume": "880 ml",
-    "prix_ht": 25.42,
+    "prix_ht": 20.6,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -188,7 +188,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Rituel en 4 étapes du cuir chevelu aux pointes",
     "categorie": "collection-box",
     "volume": "690 ml",
-    "prix_ht": 34.25,
+    "prix_ht": 22.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -211,7 +211,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Rituel du bain minéral, Air de la forêt",
     "categorie": "collection-box",
     "volume": "1260 ml",
-    "prix_ht": 29.42,
+    "prix_ht": 39.9,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -234,7 +234,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Coffret rituel corporel en 3 étapes, épices chaudes",
     "categorie": "collection-box",
     "volume": "810 ml",
-    "prix_ht": 28.67,
+    "prix_ht": 38.9,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -259,7 +259,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Coffret rituel corporel en 2 étapes, Ambre Gourmand",
     "categorie": "collection-box",
     "volume": "660 ml",
-    "prix_ht": 16.83,
+    "prix_ht": 22.9,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -284,7 +284,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Laque sans gaz aux protéines végétales",
     "categorie": "soins-du-cheveu",
     "volume": "100 ml",
-    "prix_ht": 7.0,
+    "prix_ht": 6.9,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -303,7 +303,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel coiffant tenue souple aux protéines végétales",
     "categorie": "soins-du-cheveu",
     "volume": "100 ml",
-    "prix_ht": 9.92,
+    "prix_ht": 9.7,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -322,7 +322,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Patchs anti-âge pour les yeux à base d'hydrogel",
     "categorie": "soins-du-visage",
     "volume": "7 g",
-    "prix_ht": 13.63,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -341,7 +341,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Patchs hydrogel énergisants pour les yeux à la caféine et à la vitamine C",
     "categorie": "soins-du-visage",
     "volume": "7 g",
-    "prix_ht": 13.63,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -360,7 +360,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Patchs pour les yeux anti-fatigue à l'hydrogel",
     "categorie": "soins-du-visage",
     "volume": "7 g",
-    "prix_ht": 13.63,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -379,7 +379,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Coffret découverte de 3 bombes de bain, senteurs chaudes et boisées",
     "categorie": "soins-du-corps",
     "volume": "375 g",
-    "prix_ht": 10.08,
+    "prix_ht": 9.9,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -401,7 +401,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Coffret découverte de 3 bombes de bain, Cozy & Fresh",
     "categorie": "soins-du-corps",
     "volume": "125 g",
-    "prix_ht": 10.08,
+    "prix_ht": 9.9,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -423,7 +423,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Bombe de bain, néroli et orange",
     "categorie": "soins-du-corps",
     "volume": "125 g",
-    "prix_ht": 3.5,
+    "prix_ht": 3.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -444,7 +444,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Bombe de bain, bergamote et pin",
     "categorie": "soins-du-corps",
     "volume": "125 g",
-    "prix_ht": 3.5,
+    "prix_ht": 3.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -465,7 +465,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Bombe de bain, vanille et cannelle",
     "categorie": "soins-du-corps",
     "volume": "125 g",
-    "prix_ht": 3.5,
+    "prix_ht": 3.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -486,7 +486,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Bombe de bain, eucalyptus et menthe sauvage",
     "categorie": "soins-du-corps",
     "volume": "125 g",
-    "prix_ht": 3.5,
+    "prix_ht": 3.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -507,7 +507,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sel de bain minéral à l'écorce d'orange et à la vanille douce",
     "categorie": "soins-du-corps",
     "volume": "500 g",
-    "prix_ht": 7.58,
+    "prix_ht": 7.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -528,7 +528,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sels de bain au magnésium et à la lavande",
     "categorie": "soins-du-corps",
     "volume": "500 g",
-    "prix_ht": 9.08,
+    "prix_ht": 8.9,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -549,7 +549,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sels de bain minéraux au santal et au patchouli",
     "categorie": "soins-du-corps",
     "volume": "500 g",
-    "prix_ht": 7.58,
+    "prix_ht": 7.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -570,7 +570,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sels de bain minéraux crémeux à la noix de coco et à l'ambre chaud",
     "categorie": "soins-du-corps",
     "volume": "500 g",
-    "prix_ht": 7.58,
+    "prix_ht": 7.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -592,7 +592,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Brume texturisante anti-frisottis pour cheveux bouclés",
     "categorie": "soins-du-cheveu",
     "volume": "125 ml",
-    "prix_ht": 7.33,
+    "prix_ht": 7.2,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -611,7 +611,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum à 0,3 % de PDRN issu de spicules et de centella asiatica",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 13.08,
+    "prix_ht": 12.8,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -633,7 +633,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Soin 3 en 1 pour cheveux bouclés",
     "categorie": "soins-du-cheveu",
     "volume": "200 ml",
-    "prix_ht": 9.75,
+    "prix_ht": 9.6,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -652,7 +652,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Shampoing pour cheveux bouclés",
     "categorie": "soins-du-cheveu",
     "volume": "390 ml",
-    "prix_ht": 11.08,
+    "prix_ht": 10.9,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -671,7 +671,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum à la vitamine C (sachet d'essai)",
     "categorie": "soins-du-visage",
     "volume": "2 ml",
-    "prix_ht": 0.79,
+    "prix_ht": 0.8,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -694,7 +694,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Shampooing volumateur à la kératine (sachet d'essai)",
     "categorie": "soins-du-cheveu",
     "volume": "5 ml",
-    "prix_ht": 0.79,
+    "prix_ht": 0.8,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -719,7 +719,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Après-shampooing volumateur à la kératine (sachet d'essai)",
     "categorie": "soins-du-cheveu",
     "volume": "5 ml",
-    "prix_ht": 0.79,
+    "prix_ht": 0.8,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -744,7 +744,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Masque capillaire réparateur intensif à la kératine (sachet d'essai)",
     "categorie": "soins-du-cheveu",
     "volume": "5 ml",
-    "prix_ht": 0.79,
+    "prix_ht": 0.8,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -769,7 +769,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum perfecteur de pigment (sachet d'essai)",
     "categorie": "soins-du-visage",
     "volume": "2 ml",
-    "prix_ht": 0.79,
+    "prix_ht": 0.8,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -794,7 +794,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de nuit Ceramide Barrier (sachet d'essai)",
     "categorie": "soins-du-visage",
     "volume": "2 ml",
-    "prix_ht": 0.79,
+    "prix_ht": 0.8,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -818,7 +818,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème Peptide Ageless Jour et Nuit (sachet d'essai)",
     "categorie": "soins-du-visage",
     "volume": "2 ml",
-    "prix_ht": 0.79,
+    "prix_ht": 0.8,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -843,7 +843,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum anti-âge aux peptides (sachet d'essai)",
     "categorie": "soins-du-visage",
     "volume": "2 ml",
-    "prix_ht": 0.79,
+    "prix_ht": 0.8,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -868,7 +868,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum Collagène Boost (sachet d'essai)",
     "categorie": "soins-du-visage",
     "volume": "2 ml",
-    "prix_ht": 0.79,
+    "prix_ht": 0.8,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -892,7 +892,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Nettoyant à base d'huile et de lait pour peaux sensibles (sachet d'essai)",
     "categorie": "soins-du-visage",
     "volume": "2 ml",
-    "prix_ht": 0.79,
+    "prix_ht": 0.8,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Organic"
@@ -917,7 +917,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Masque pour les lèvres à l'hydrogel hyaluronique",
     "categorie": "soins-du-visage",
     "volume": "7 g",
-    "prix_ht": 17.25,
+    "prix_ht": 17.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -939,7 +939,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Coffret cadeau aux peptides anti-âge",
     "categorie": "collection-box",
     "volume": "95 ml",
-    "prix_ht": 40.25,
+    "prix_ht": 39.5,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -963,7 +963,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Kit de manucure et pédicure pour salon de beauté",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 119.03,
+    "prix_ht": 116.7,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -987,11 +987,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel lavant pour bébé",
     "categorie": "soins-du-corps",
     "volume": "390 ml",
-    "prix_ht": 10.75,
+    "prix_ht": 10.5,
     "prix_conseilles": {
       "milieu": 28,
-      "bio": 45,
-      "luxe": 58
+      "bio": 44,
+      "luxe": 57
     },
     "certifications": [
       "Sans gluten",
@@ -1018,11 +1018,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Huile corporelle Omega 6-9 pour une peau éclatante",
     "categorie": "soins-du-corps",
     "volume": "145 ml",
-    "prix_ht": 15.17,
+    "prix_ht": 14.9,
     "prix_conseilles": {
-      "milieu": 40,
-      "bio": 64,
-      "luxe": 82
+      "milieu": 39,
+      "bio": 63,
+      "luxe": 80
     },
     "certifications": [
       "Sans gluten",
@@ -1048,11 +1048,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Volcan islandais Exfoliant pour le visage et le corps",
     "categorie": "soins-du-corps",
     "volume": "170 ml",
-    "prix_ht": 12.67,
+    "prix_ht": 12.4,
     "prix_conseilles": {
       "milieu": 33,
-      "bio": 53,
-      "luxe": 68
+      "bio": 52,
+      "luxe": 67
     },
     "certifications": [
       "Sans gluten",
@@ -1077,11 +1077,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Exfoliant éclaircissant pour le visage et le corps à l'acide kojique",
     "categorie": "soins-du-corps",
     "volume": "150 ml",
-    "prix_ht": 10.08,
+    "prix_ht": 9.9,
     "prix_conseilles": {
-      "milieu": 27,
+      "milieu": 26,
       "bio": 42,
-      "luxe": 54
+      "luxe": 53
     },
     "certifications": [
       "Sans gluten",
@@ -1107,11 +1107,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Bougie en cire de soja, Mousse",
     "categorie": "bougies",
     "volume": "100 ml",
-    "prix_ht": 9,
+    "prix_ht": 8.8,
     "prix_conseilles": {
-      "milieu": 24,
-      "bio": 38,
-      "luxe": 49
+      "milieu": 23,
+      "bio": 37,
+      "luxe": 48
     },
     "certifications": [],
     "star_features": [
@@ -1133,11 +1133,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Bougie en cire de soja, Fleur sauvage",
     "categorie": "bougies",
     "volume": "100 ml",
-    "prix_ht": 9,
+    "prix_ht": 8.8,
     "prix_conseilles": {
-      "milieu": 24,
-      "bio": 38,
-      "luxe": 49
+      "milieu": 23,
+      "bio": 37,
+      "luxe": 48
     },
     "certifications": [],
     "star_features": [
@@ -1159,11 +1159,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Bougie en cire de soja, Lavande",
     "categorie": "bougies",
     "volume": "100 ml",
-    "prix_ht": 9,
+    "prix_ht": 8.8,
     "prix_conseilles": {
-      "milieu": 24,
-      "bio": 38,
-      "luxe": 49
+      "milieu": 23,
+      "bio": 37,
+      "luxe": 48
     },
     "certifications": [],
     "star_features": [
@@ -1185,11 +1185,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Bougie en cire de soja, Bruyère",
     "categorie": "bougies",
     "volume": "100 ml",
-    "prix_ht": 9,
+    "prix_ht": 8.8,
     "prix_conseilles": {
-      "milieu": 24,
-      "bio": 38,
-      "luxe": 49
+      "milieu": 23,
+      "bio": 37,
+      "luxe": 48
     },
     "certifications": [],
     "star_features": [
@@ -1211,11 +1211,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Mousse lavante pour bébé",
     "categorie": "soins-du-corps",
     "volume": "150 ml",
-    "prix_ht": 10.33,
+    "prix_ht": 10.1,
     "prix_conseilles": {
       "milieu": 27,
-      "bio": 43,
-      "luxe": 56
+      "bio": 42,
+      "luxe": 55
     },
     "certifications": [
       "Sans gluten",
@@ -1242,11 +1242,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Lotion pour le corps bébé",
     "categorie": "soins-du-corps",
     "volume": "190 ml",
-    "prix_ht": 10.5,
+    "prix_ht": 10.3,
     "prix_conseilles": {
-      "milieu": 28,
-      "bio": 44,
-      "luxe": 57
+      "milieu": 27,
+      "bio": 43,
+      "luxe": 56
     },
     "certifications": [
       "Sans gluten",
@@ -1273,11 +1273,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème pour le corps pour peaux sensibles",
     "categorie": "soins-du-corps",
     "volume": "190 ml",
-    "prix_ht": 12.42,
+    "prix_ht": 12.2,
     "prix_conseilles": {
-      "milieu": 33,
-      "bio": 52,
-      "luxe": 67
+      "milieu": 32,
+      "bio": 51,
+      "luxe": 66
     },
     "certifications": [
       "Sans gluten",
@@ -1303,11 +1303,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème pour le corps 5% urée + 2% panthénol",
     "categorie": "soins-du-corps",
     "volume": "280 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": {
-      "milieu": 36,
-      "bio": 57,
-      "luxe": 74
+      "milieu": 35,
+      "bio": 56,
+      "luxe": 72
     },
     "certifications": [],
     "star_features": [
@@ -1329,11 +1329,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème pour le corps 5% urée + 2% panthénol",
     "categorie": "soins-du-corps",
     "volume": "280 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": {
-      "milieu": 36,
-      "bio": 57,
-      "luxe": 74
+      "milieu": 35,
+      "bio": 56,
+      "luxe": 72
     },
     "certifications": [],
     "star_features": [
@@ -1355,11 +1355,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum corporel Silk Skin, ambre boisé et cuir",
     "categorie": "soins-du-corps",
     "volume": "270 ml",
-    "prix_ht": 9.75,
+    "prix_ht": 9.6,
     "prix_conseilles": {
-      "milieu": 26,
-      "bio": 41,
-      "luxe": 53
+      "milieu": 25,
+      "bio": 40,
+      "luxe": 52
     },
     "certifications": [
       "Sans gluten",
@@ -1385,11 +1385,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum corporel Silk Skin, épices et bois de santal",
     "categorie": "soins-du-corps",
     "volume": "270 ml",
-    "prix_ht": 10.08,
+    "prix_ht": 9.9,
     "prix_conseilles": {
-      "milieu": 27,
+      "milieu": 26,
       "bio": 42,
-      "luxe": 54
+      "luxe": 53
     },
     "certifications": [
       "Sans gluten",
@@ -1415,11 +1415,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème pour les mains Silk Skin, épices et bois de santal",
     "categorie": "soins-du-corps",
     "volume": "270 ml",
-    "prix_ht": 10.58,
+    "prix_ht": 10.4,
     "prix_conseilles": {
-      "milieu": 28,
+      "milieu": 27,
       "bio": 44,
-      "luxe": 57
+      "luxe": 56
     },
     "certifications": [
       "Sans gluten",
@@ -1446,11 +1446,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème pour les mains Silk Skin, ambre boisé et cuir",
     "categorie": "soins-du-corps",
     "volume": "270 ml",
-    "prix_ht": 10.58,
+    "prix_ht": 10.4,
     "prix_conseilles": {
-      "milieu": 28,
+      "milieu": 27,
       "bio": 44,
-      "luxe": 57
+      "luxe": 56
     },
     "certifications": [
       "Sans gluten",
@@ -1476,11 +1476,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel lavant mains & corps, pamplemousse",
     "categorie": "soins-du-corps",
     "volume": "490 ml",
-    "prix_ht": 8.5,
+    "prix_ht": 8.3,
     "prix_conseilles": {
       "milieu": 22,
-      "bio": 36,
-      "luxe": 46
+      "bio": 35,
+      "luxe": 45
     },
     "certifications": [
       "Sans gluten",
@@ -1507,11 +1507,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel lavant mains & corps, pamplemousse",
     "categorie": "soins-du-corps",
     "volume": "490 ml",
-    "prix_ht": 8.5,
+    "prix_ht": 8.3,
     "prix_conseilles": {
       "milieu": 22,
-      "bio": 36,
-      "luxe": 46
+      "bio": 35,
+      "luxe": 45
     },
     "certifications": [
       "Sans gluten",
@@ -1568,11 +1568,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel lavant mains & corps, CÈDRE & MENTHE POIVRÉE",
     "categorie": "soins-du-corps",
     "volume": "490 ml",
-    "prix_ht": 8.33,
+    "prix_ht": 8.2,
     "prix_conseilles": {
       "milieu": 22,
-      "bio": 35,
-      "luxe": 45
+      "bio": 34,
+      "luxe": 44
     },
     "certifications": [
       "Sans gluten",
@@ -1599,11 +1599,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel lavant mains & corps, CARDAMONE & GINGEMBRE",
     "categorie": "soins-du-corps",
     "volume": "490 ml",
-    "prix_ht": 8.33,
+    "prix_ht": 8.2,
     "prix_conseilles": {
       "milieu": 22,
-      "bio": 35,
-      "luxe": 45
+      "bio": 34,
+      "luxe": 44
     },
     "certifications": [
       "Sans gluten",
@@ -1630,11 +1630,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Hand & Body Wash, Patchouli & Amber Vanilla",
     "categorie": "soins-du-corps",
     "volume": "490 ml",
-    "prix_ht": 8.33,
+    "prix_ht": 8.2,
     "prix_conseilles": {
       "milieu": 22,
-      "bio": 35,
-      "luxe": 45
+      "bio": 34,
+      "luxe": 44
     },
     "certifications": [
       "Sans gluten",
@@ -1661,11 +1661,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel lavant mains & corps, CARDAMONE & GINGEMBRE",
     "categorie": "soins-du-corps",
     "volume": "490 ml",
-    "prix_ht": 8.33,
+    "prix_ht": 8.2,
     "prix_conseilles": {
       "milieu": 22,
-      "bio": 35,
-      "luxe": 45
+      "bio": 34,
+      "luxe": 44
     },
     "certifications": [
       "Sans gluten",
@@ -1692,11 +1692,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel lavant mains & corps, CÈDRE & MENTHE POIVRÉE",
     "categorie": "soins-du-corps",
     "volume": "490 ml",
-    "prix_ht": 8.33,
+    "prix_ht": 8.2,
     "prix_conseilles": {
       "milieu": 22,
-      "bio": 35,
-      "luxe": 45
+      "bio": 34,
+      "luxe": 44
     },
     "certifications": [
       "Sans gluten",
@@ -1723,11 +1723,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel lavant mains & corps, Ambre & Patchouli",
     "categorie": "soins-du-corps",
     "volume": "490 ml",
-    "prix_ht": 8.33,
+    "prix_ht": 8.2,
     "prix_conseilles": {
       "milieu": 22,
-      "bio": 35,
-      "luxe": 45
+      "bio": 34,
+      "luxe": 44
     },
     "certifications": [
       "Sans gluten",
@@ -1754,11 +1754,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Nettoyant 2 en 1 pour les cheveux et le corps pour les hommes",
     "categorie": "soins-du-corps",
     "volume": "490 ml",
-    "prix_ht": 9.92,
+    "prix_ht": 9.7,
     "prix_conseilles": {
       "milieu": 26,
-      "bio": 42,
-      "luxe": 54
+      "bio": 41,
+      "luxe": 52
     },
     "certifications": [
       "Sans noix",
@@ -1783,11 +1783,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Nettoyant peaux sensibles visage & corps",
     "categorie": "soins-du-corps",
     "volume": "390 ml",
-    "prix_ht": 10.42,
+    "prix_ht": 10.2,
     "prix_conseilles": {
-      "milieu": 28,
-      "bio": 44,
-      "luxe": 56
+      "milieu": 27,
+      "bio": 43,
+      "luxe": 55
     },
     "certifications": [
       "Sans gluten",
@@ -1815,11 +1815,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Shampooing doux pour bébé",
     "categorie": "soins-du-cheveu",
     "volume": "400 ml",
-    "prix_ht": 11.08,
+    "prix_ht": 10.9,
     "prix_conseilles": {
       "milieu": 29,
-      "bio": 47,
-      "luxe": 60
+      "bio": 46,
+      "luxe": 59
     },
     "certifications": [
       "Sans gluten",
@@ -1846,11 +1846,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Masque capillaire réparateur intensif à la kératine",
     "categorie": "soins-du-cheveu",
     "volume": "170 ml",
-    "prix_ht": 13.25,
+    "prix_ht": 13.7,
     "prix_conseilles": {
-      "milieu": 35,
-      "bio": 56,
-      "luxe": 72
+      "milieu": 36,
+      "bio": 58,
+      "luxe": 74
     },
     "certifications": [
       "Certifié naturel"
@@ -1874,11 +1874,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Exfoliant pour cuir chevelu Deep Cleanse, romarin et menthe",
     "categorie": "soins-du-cheveu",
     "volume": "170 ml",
-    "prix_ht": 12.92,
+    "prix_ht": 12.7,
     "prix_conseilles": {
       "milieu": 34,
-      "bio": 54,
-      "luxe": 70
+      "bio": 53,
+      "luxe": 69
     },
     "certifications": [
       "Sans gluten",
@@ -1902,11 +1902,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Shampooing volumateur à la kératine",
     "categorie": "soins-du-cheveu",
     "volume": "390 ml",
-    "prix_ht": 11.08,
+    "prix_ht": 10.9,
     "prix_conseilles": {
       "milieu": 29,
-      "bio": 47,
-      "luxe": 60
+      "bio": 46,
+      "luxe": 59
     },
     "certifications": [
       "Sans gluten",
@@ -1931,11 +1931,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Après-shampooing volumateur à la kératine",
     "categorie": "soins-du-cheveu",
     "volume": "390 ml",
-    "prix_ht": 10.42,
+    "prix_ht": 10.2,
     "prix_conseilles": {
-      "milieu": 28,
-      "bio": 44,
-      "luxe": 56
+      "milieu": 27,
+      "bio": 43,
+      "luxe": 55
     },
     "certifications": [
       "Sans gluten"
@@ -1959,11 +1959,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Après-shampooing, Smoky Green Vetiver",
     "categorie": "soins-du-cheveu",
     "volume": "370 ml",
-    "prix_ht": 10.08,
+    "prix_ht": 9.9,
     "prix_conseilles": {
-      "milieu": 27,
+      "milieu": 26,
       "bio": 42,
-      "luxe": 54
+      "luxe": 53
     },
     "certifications": [],
     "star_features": [
@@ -1985,11 +1985,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Shampooing, Smoky Green Vetiver",
     "categorie": "soins-du-cheveu",
     "volume": "400 ml",
-    "prix_ht": 10.08,
+    "prix_ht": 9.9,
     "prix_conseilles": {
-      "milieu": 27,
+      "milieu": 26,
       "bio": 42,
-      "luxe": 54
+      "luxe": 53
     },
     "certifications": [],
     "star_features": [
@@ -2011,11 +2011,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Après-shampooing, Citrus Cocktail",
     "categorie": "soins-du-cheveu",
     "volume": "370 ml",
-    "prix_ht": 10.75,
+    "prix_ht": 10.5,
     "prix_conseilles": {
       "milieu": 28,
-      "bio": 45,
-      "luxe": 58
+      "bio": 44,
+      "luxe": 57
     },
     "certifications": [],
     "star_features": [
@@ -2066,11 +2066,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Moisturising Conditioner",
     "categorie": "soins-du-cheveu",
     "volume": "290 ml",
-    "prix_ht": 8.17,
+    "prix_ht": 9.8,
     "prix_conseilles": {
       "milieu": 26,
-      "bio": 42,
-      "luxe": 54
+      "bio": 41,
+      "luxe": 53
     },
     "certifications": [
       "Sans noix",
@@ -2095,11 +2095,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Shampooing hydratant",
     "categorie": "soins-du-cheveu",
     "volume": "290 ml",
-    "prix_ht": 9.58,
+    "prix_ht": 9.4,
     "prix_conseilles": {
       "milieu": 25,
-      "bio": 40,
-      "luxe": 52
+      "bio": 39,
+      "luxe": 51
     },
     "certifications": [
       "Sans gluten",
@@ -2125,11 +2125,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème hydratante alternative au rétinol",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 10.58,
+    "prix_ht": 10.4,
     "prix_conseilles": {
-      "milieu": 28,
+      "milieu": 27,
       "bio": 44,
-      "luxe": 57
+      "luxe": 56
     },
     "certifications": [
       "Sans gluten",
@@ -2154,11 +2154,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Protection solaire SPF50 Stick, avec teinte",
     "categorie": "soins-du-visage",
     "volume": "12 g",
-    "prix_ht": 8.67,
+    "prix_ht": 10.4,
     "prix_conseilles": {
-      "milieu": 28,
+      "milieu": 27,
       "bio": 44,
-      "luxe": 57
+      "luxe": 56
     },
     "certifications": [
       "Sans gluten",
@@ -2183,11 +2183,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Nettoyant visage éclat radieux",
     "categorie": "soins-du-visage",
     "volume": "145 ml",
-    "prix_ht": 11.42,
+    "prix_ht": 11.2,
     "prix_conseilles": {
       "milieu": 30,
-      "bio": 48,
-      "luxe": 62
+      "bio": 47,
+      "luxe": 60
     },
     "certifications": [
       "Sans gluten",
@@ -2213,11 +2213,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de nuit pour peaux sensibles, sans parfum",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 12.42,
+    "prix_ht": 12.2,
     "prix_conseilles": {
-      "milieu": 33,
-      "bio": 52,
-      "luxe": 67
+      "milieu": 32,
+      "bio": 51,
+      "luxe": 66
     },
     "certifications": [
       "Sans gluten",
@@ -2243,11 +2243,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Masque à l'argile pour les pores et les points noirs",
     "categorie": "soins-du-visage",
     "volume": "90 ml",
-    "prix_ht": 13.17,
+    "prix_ht": 12.9,
     "prix_conseilles": {
-      "milieu": 35,
-      "bio": 55,
-      "luxe": 71
+      "milieu": 34,
+      "bio": 54,
+      "luxe": 70
     },
     "certifications": [
       "Sans gluten",
@@ -2273,11 +2273,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Brume Visage Prébiotique Microbiome",
     "categorie": "soins-du-visage",
     "volume": "100 ml",
-    "prix_ht": 10.58,
+    "prix_ht": 10.4,
     "prix_conseilles": {
-      "milieu": 28,
+      "milieu": 27,
       "bio": 44,
-      "luxe": 57
+      "luxe": 56
     },
     "certifications": [
       "Sans gluten",
@@ -2303,11 +2303,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Protection solaire SPF50 Stick, sans teinte",
     "categorie": "soins-du-visage",
     "volume": "12 g",
-    "prix_ht": 8.67,
+    "prix_ht": 10.4,
     "prix_conseilles": {
-      "milieu": 28,
+      "milieu": 27,
       "bio": 44,
-      "luxe": 57
+      "luxe": 56
     },
     "certifications": [
       "Sans gluten",
@@ -2332,11 +2332,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum alternatif au rétinol",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 12.17,
+    "prix_ht": 11.9,
     "prix_conseilles": {
-      "milieu": 32,
-      "bio": 51,
-      "luxe": 66
+      "milieu": 31,
+      "bio": 50,
+      "luxe": 64
     },
     "certifications": [
       "Sans gluten",
@@ -2361,11 +2361,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum contour des yeux alternatif au rétinol",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 11.08,
+    "prix_ht": 10.9,
     "prix_conseilles": {
       "milieu": 29,
-      "bio": 47,
-      "luxe": 60
+      "bio": 46,
+      "luxe": 59
     },
     "certifications": [
       "Sans gluten",
@@ -2389,11 +2389,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Soin ciblé contre les taches brunes, 1 % d'acide kojique",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 10.08,
+    "prix_ht": 9.9,
     "prix_conseilles": {
-      "milieu": 27,
+      "milieu": 26,
       "bio": 42,
-      "luxe": 54
+      "luxe": 53
     },
     "certifications": [
       "Sans gluten",
@@ -2418,11 +2418,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème pour le visage anti-taches brunes à l'acide kojique",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 10.83,
+    "prix_ht": 10.6,
     "prix_conseilles": {
-      "milieu": 29,
-      "bio": 46,
-      "luxe": 58
+      "milieu": 28,
+      "bio": 45,
+      "luxe": 57
     },
     "certifications": [
       "Sans gluten",
@@ -2447,11 +2447,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Démaquillant BiPhasic, sans parfum",
     "categorie": "soins-du-visage",
     "volume": "100 ml",
-    "prix_ht": 12.83,
+    "prix_ht": 12.6,
     "prix_conseilles": {
-      "milieu": 34,
-      "bio": 54,
-      "luxe": 69
+      "milieu": 33,
+      "bio": 53,
+      "luxe": 68
     },
     "certifications": [
       "Sans gluten",
@@ -2479,11 +2479,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème hydratante pour peaux sensibles, sans parfum",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 11.75,
+    "prix_ht": 11.5,
     "prix_conseilles": {
-      "milieu": 31,
-      "bio": 49,
-      "luxe": 63
+      "milieu": 30,
+      "bio": 48,
+      "luxe": 62
     },
     "certifications": [
       "Sans gluten",
@@ -2512,11 +2512,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de jour anti-âge",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 10.08,
+    "prix_ht": 9.9,
     "prix_conseilles": {
-      "milieu": 27,
+      "milieu": 26,
       "bio": 42,
-      "luxe": 54
+      "luxe": 53
     },
     "certifications": [
       "Sans gluten",
@@ -2543,11 +2543,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum perfecteur de pigment",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 12.67,
+    "prix_ht": 12.4,
     "prix_conseilles": {
       "milieu": 33,
-      "bio": 53,
-      "luxe": 68
+      "bio": 52,
+      "luxe": 67
     },
     "certifications": [
       "Sans gluten",
@@ -2574,11 +2574,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Tonique exfoliant à l'acide glycolique",
     "categorie": "soins-du-visage",
     "volume": "250 ml",
-    "prix_ht": 11.75,
+    "prix_ht": 11.5,
     "prix_conseilles": {
-      "milieu": 31,
-      "bio": 49,
-      "luxe": 63
+      "milieu": 30,
+      "bio": 48,
+      "luxe": 62
     },
     "certifications": [],
     "star_features": [
@@ -2600,11 +2600,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de jour hydratante",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 9.67,
+    "prix_ht": 9.5,
     "prix_conseilles": {
-      "milieu": 26,
-      "bio": 41,
-      "luxe": 52
+      "milieu": 25,
+      "bio": 40,
+      "luxe": 51
     },
     "certifications": [
       "Sans gluten",
@@ -2631,11 +2631,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Nettoyant à base d'huile et de lait pour peaux sensibles",
     "categorie": "soins-du-visage",
     "volume": "150 ml",
-    "prix_ht": 13.83,
+    "prix_ht": 13.6,
     "prix_conseilles": {
-      "milieu": 37,
-      "bio": 58,
-      "luxe": 75
+      "milieu": 36,
+      "bio": 57,
+      "luxe": 73
     },
     "certifications": [
       "Sans gluten",
@@ -2662,11 +2662,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel visage au zinc sans huile pour hommes",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 13.08,
+    "prix_ht": 12.8,
     "prix_conseilles": {
-      "milieu": 35,
-      "bio": 55,
-      "luxe": 71
+      "milieu": 34,
+      "bio": 54,
+      "luxe": 69
     },
     "certifications": [
       "Sans gluten",
@@ -2692,11 +2692,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème visage à l'acide hyaluronique pour hommes",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 13.33,
+    "prix_ht": 13.1,
     "prix_conseilles": {
       "milieu": 35,
-      "bio": 56,
-      "luxe": 72
+      "bio": 55,
+      "luxe": 71
     },
     "certifications": [
       "Sans gluten",
@@ -2723,11 +2723,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Huile à barbe adoucissante",
     "categorie": "soins-du-visage",
     "volume": "20 ml",
-    "prix_ht": 11.33,
+    "prix_ht": 11.1,
     "prix_conseilles": {
-      "milieu": 30,
-      "bio": 48,
-      "luxe": 61
+      "milieu": 29,
+      "bio": 47,
+      "luxe": 60
     },
     "certifications": [
       "Sans gluten",
@@ -2754,11 +2754,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum éclat jeunesse",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 13.5,
+    "prix_ht": 13.2,
     "prix_conseilles": {
-      "milieu": 36,
-      "bio": 57,
-      "luxe": 73
+      "milieu": 35,
+      "bio": 55,
+      "luxe": 71
     },
     "certifications": [
       "Sans gluten",
@@ -2784,11 +2784,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de nuit anti-âge",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 14.42,
+    "prix_ht": 14.1,
     "prix_conseilles": {
-      "milieu": 38,
-      "bio": 61,
-      "luxe": 78
+      "milieu": 37,
+      "bio": 59,
+      "luxe": 76
     },
     "certifications": [
       "Sans gluten",
@@ -2814,11 +2814,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de nuit Ceramide Barrier",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 14.42,
+    "prix_ht": 14.1,
     "prix_conseilles": {
-      "milieu": 38,
-      "bio": 61,
-      "luxe": 78
+      "milieu": 37,
+      "bio": 59,
+      "luxe": 76
     },
     "certifications": [
       "Sans gluten",
@@ -2845,11 +2845,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Huile visage nourrissante",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 12.67,
+    "prix_ht": 12.4,
     "prix_conseilles": {
       "milieu": 33,
-      "bio": 53,
-      "luxe": 68
+      "bio": 52,
+      "luxe": 67
     },
     "certifications": [
       "Sans gluten",
@@ -2875,11 +2875,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Acne Spot Care (édition limitée)",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 8.83,
+    "prix_ht": 10.6,
     "prix_conseilles": {
-      "milieu": 29,
-      "bio": 46,
-      "luxe": 58
+      "milieu": 28,
+      "bio": 45,
+      "luxe": 57
     },
     "certifications": [],
     "star_features": [
@@ -2900,11 +2900,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Concentré Peeling AHA",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 11.75,
+    "prix_ht": 11.5,
     "prix_conseilles": {
-      "milieu": 31,
-      "bio": 49,
-      "luxe": 63
+      "milieu": 30,
+      "bio": 48,
+      "luxe": 62
     },
     "certifications": [
       "Sans gluten",
@@ -2932,11 +2932,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum anti-âge aux peptides",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 13.08,
+    "prix_ht": 12.8,
     "prix_conseilles": {
-      "milieu": 35,
-      "bio": 55,
-      "luxe": 71
+      "milieu": 34,
+      "bio": 54,
+      "luxe": 69
     },
     "certifications": [
       "Sans gluten",
@@ -2963,11 +2963,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum à la vitamine C",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 12.83,
+    "prix_ht": 12.6,
     "prix_conseilles": {
-      "milieu": 34,
-      "bio": 54,
-      "luxe": 69
+      "milieu": 33,
+      "bio": 53,
+      "luxe": 68
     },
     "certifications": [
       "Sans gluten",
@@ -3020,11 +3020,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème contour des yeux 3 en 1",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 11.33,
+    "prix_ht": 11.1,
     "prix_conseilles": {
-      "milieu": 30,
-      "bio": 48,
-      "luxe": 61
+      "milieu": 29,
+      "bio": 47,
+      "luxe": 60
     },
     "certifications": [
       "Sans gluten",
@@ -3049,11 +3049,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Mousse nettoyante",
     "categorie": "soins-du-visage",
     "volume": "150 ml",
-    "prix_ht": 9.75,
+    "prix_ht": 9.6,
     "prix_conseilles": {
-      "milieu": 26,
-      "bio": 41,
-      "luxe": 53
+      "milieu": 25,
+      "bio": 40,
+      "luxe": 52
     },
     "certifications": [
       "Sans gluten",
@@ -3080,11 +3080,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de jour anti-âge",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 13.5,
+    "prix_ht": 13.2,
     "prix_conseilles": {
-      "milieu": 36,
-      "bio": 57,
-      "luxe": 73
+      "milieu": 35,
+      "bio": 55,
+      "luxe": 71
     },
     "certifications": [
       "Sans gluten",
@@ -3111,11 +3111,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel hydratant à la niacinamide",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 11.25,
+    "prix_ht": 11.0,
     "prix_conseilles": {
-      "milieu": 30,
-      "bio": 47,
-      "luxe": 61
+      "milieu": 29,
+      "bio": 46,
+      "luxe": 59
     },
     "certifications": [],
     "star_features": [
@@ -3137,11 +3137,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Huile apaisante pour le visage",
     "categorie": "soins-du-visage",
     "volume": "20 ml",
-    "prix_ht": 15.83,
+    "prix_ht": 15.55,
     "prix_conseilles": {
-      "milieu": 42,
-      "bio": 66,
-      "luxe": 86
+      "milieu": 41,
+      "bio": 65,
+      "luxe": 84
     },
     "certifications": [
       "Sans gluten",
@@ -3167,11 +3167,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel Booster à la caféine",
     "categorie": "soins-du-visage",
     "volume": "20 ml",
-    "prix_ht": 9.92,
+    "prix_ht": 9.7,
     "prix_conseilles": {
       "milieu": 26,
-      "bio": 42,
-      "luxe": 54
+      "bio": 41,
+      "luxe": 52
     },
     "certifications": [
       "Sans gluten",
@@ -3198,11 +3198,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel hydratant non gras",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 13.08,
+    "prix_ht": 12.8,
     "prix_conseilles": {
-      "milieu": 35,
-      "bio": 55,
-      "luxe": 71
+      "milieu": 34,
+      "bio": 54,
+      "luxe": 69
     },
     "certifications": [
       "Sans gluten",
@@ -3229,11 +3229,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum hydratant",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 12.75,
+    "prix_ht": 12.5,
     "prix_conseilles": {
-      "milieu": 34,
-      "bio": 54,
-      "luxe": 69
+      "milieu": 33,
+      "bio": 53,
+      "luxe": 68
     },
     "certifications": [
       "Sans gluten",
@@ -3260,11 +3260,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel Booster au ginkgo antioxydant",
     "categorie": "soins-du-visage",
     "volume": "20 ml",
-    "prix_ht": 9.5,
+    "prix_ht": 9.35,
     "prix_conseilles": {
       "milieu": 25,
-      "bio": 40,
-      "luxe": 51
+      "bio": 39,
+      "luxe": 50
     },
     "certifications": [
       "Sans gluten",
@@ -3292,11 +3292,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de jour hydratante",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 13.33,
+    "prix_ht": 13.1,
     "prix_conseilles": {
       "milieu": 35,
-      "bio": 56,
-      "luxe": 72
+      "bio": 55,
+      "luxe": 71
     },
     "certifications": [
       "Sans gluten",
@@ -3353,11 +3353,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème apaisante pour les yeux",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 11.42,
+    "prix_ht": 11.2,
     "prix_conseilles": {
       "milieu": 30,
-      "bio": 48,
-      "luxe": 62
+      "bio": 47,
+      "luxe": 60
     },
     "certifications": [
       "Sans gluten",
@@ -3411,11 +3411,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum hydratant",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 12.75,
+    "prix_ht": 12.5,
     "prix_conseilles": {
-      "milieu": 34,
-      "bio": 54,
-      "luxe": 69
+      "milieu": 33,
+      "bio": 53,
+      "luxe": 68
     },
     "certifications": [
       "Sans gluten",
@@ -3442,11 +3442,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel hydratant non gras",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 13.08,
+    "prix_ht": 12.8,
     "prix_conseilles": {
-      "milieu": 35,
-      "bio": 55,
-      "luxe": 71
+      "milieu": 34,
+      "bio": 54,
+      "luxe": 69
     },
     "certifications": [
       "Sans gluten",
@@ -3473,11 +3473,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème contour des yeux éclaircissante",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 10.58,
+    "prix_ht": 10.4,
     "prix_conseilles": {
-      "milieu": 28,
+      "milieu": 27,
       "bio": 44,
-      "luxe": 57
+      "luxe": 56
     },
     "certifications": [
       "Sans gluten",
@@ -3502,11 +3502,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème riche nourrissante, sans parfum",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 13.17,
+    "prix_ht": 12.9,
     "prix_conseilles": {
-      "milieu": 35,
-      "bio": 55,
-      "luxe": 71
+      "milieu": 34,
+      "bio": 54,
+      "luxe": 70
     },
     "certifications": [
       "Sans gluten",
@@ -3533,11 +3533,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de jour légère et hydratante",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 12.67,
+    "prix_ht": 12.4,
     "prix_conseilles": {
       "milieu": 33,
-      "bio": 53,
-      "luxe": 68
+      "bio": 52,
+      "luxe": 67
     },
     "certifications": [
       "Sans gluten",
@@ -3564,11 +3564,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de jour hydratante",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 13.33,
+    "prix_ht": 13.1,
     "prix_conseilles": {
       "milieu": 35,
-      "bio": 56,
-      "luxe": 72
+      "bio": 55,
+      "luxe": 71
     },
     "certifications": [
       "Sans gluten",
@@ -3595,11 +3595,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Tonique purifiant",
     "categorie": "soins-du-visage",
     "volume": "200 ml",
-    "prix_ht": 9.08,
+    "prix_ht": 8.9,
     "prix_conseilles": {
-      "milieu": 24,
-      "bio": 38,
-      "luxe": 49
+      "milieu": 23,
+      "bio": 37,
+      "luxe": 48
     },
     "certifications": [
       "Sans gluten",
@@ -3628,11 +3628,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Tonique hydratant",
     "categorie": "soins-du-visage",
     "volume": "200 ml",
-    "prix_ht": 9.08,
+    "prix_ht": 8.9,
     "prix_conseilles": {
-      "milieu": 24,
-      "bio": 38,
-      "luxe": 49
+      "milieu": 23,
+      "bio": 37,
+      "luxe": 48
     },
     "certifications": [
       "Sans gluten",
@@ -3660,11 +3660,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Eau micellaire nettoyante",
     "categorie": "soins-du-visage",
     "volume": "200 ml",
-    "prix_ht": 8.17,
+    "prix_ht": 8.0,
     "prix_conseilles": {
-      "milieu": 22,
+      "milieu": 21,
       "bio": 34,
-      "luxe": 44
+      "luxe": 43
     },
     "certifications": [
       "Sans gluten",
@@ -3692,11 +3692,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème de jour anti-âge",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 13.5,
+    "prix_ht": 13.2,
     "prix_conseilles": {
-      "milieu": 36,
-      "bio": 57,
-      "luxe": 73
+      "milieu": 35,
+      "bio": 55,
+      "luxe": 71
     },
     "certifications": [
       "Sans gluten",
@@ -3723,11 +3723,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème contour des yeux apaisante",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 11.33,
+    "prix_ht": 11.1,
     "prix_conseilles": {
-      "milieu": 30,
-      "bio": 48,
-      "luxe": 61
+      "milieu": 29,
+      "bio": 47,
+      "luxe": 60
     },
     "certifications": [
       "Sans gluten",
@@ -3753,11 +3753,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Mousse purifiante",
     "categorie": "soins-du-visage",
     "volume": "190 ml",
-    "prix_ht": 11,
+    "prix_ht": 10.8,
     "prix_conseilles": {
       "milieu": 29,
-      "bio": 46,
-      "luxe": 59
+      "bio": 45,
+      "luxe": 58
     },
     "certifications": [
       "Sans gluten",
@@ -3783,11 +3783,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel clarifiant",
     "categorie": "soins-du-visage",
     "volume": "200 ml",
-    "prix_ht": 9.75,
+    "prix_ht": 9.6,
     "prix_conseilles": {
-      "milieu": 26,
-      "bio": 41,
-      "luxe": 53
+      "milieu": 25,
+      "bio": 40,
+      "luxe": 52
     },
     "certifications": [
       "Sans gluten",
@@ -3813,11 +3813,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Lait nettoyant doux",
     "categorie": "soins-du-visage",
     "volume": "190 ml",
-    "prix_ht": 9.75,
+    "prix_ht": 9.6,
     "prix_conseilles": {
-      "milieu": 26,
-      "bio": 41,
-      "luxe": 53
+      "milieu": 25,
+      "bio": 40,
+      "luxe": 52
     },
     "certifications": [
       "Sans gluten",
@@ -3844,11 +3844,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Huile visage nourrissante",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 11.33,
+    "prix_ht": 11.1,
     "prix_conseilles": {
-      "milieu": 30,
-      "bio": 48,
-      "luxe": 61
+      "milieu": 29,
+      "bio": 47,
+      "luxe": 60
     },
     "certifications": [
       "Sans gluten",
@@ -3874,11 +3874,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Le Duo Réparation & Brillance",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 17.33,
+    "prix_ht": 20.8,
     "prix_conseilles": {
-      "milieu": 56,
-      "bio": 89,
-      "luxe": 115
+      "milieu": 55,
+      "bio": 87,
+      "luxe": 112
     },
     "certifications": [],
     "star_features": [
@@ -3898,11 +3898,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Coffret Renaissance Capillaire",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 17.33,
+    "prix_ht": 20.8,
     "prix_conseilles": {
-      "milieu": 56,
-      "bio": 89,
-      "luxe": 115
+      "milieu": 55,
+      "bio": 87,
+      "luxe": 112
     },
     "certifications": [],
     "star_features": [
@@ -3946,11 +3946,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Duo Performance Anti-Âge",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 22.67,
+    "prix_ht": 25.0,
     "prix_conseilles": {
-      "milieu": 60,
-      "bio": 95,
-      "luxe": 122
+      "milieu": 66,
+      "bio": 105,
+      "luxe": 135
     },
     "certifications": [],
     "star_features": [
@@ -3972,11 +3972,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Duo de routine contre les taches brunes",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 22.67,
+    "prix_ht": 25.0,
     "prix_conseilles": {
-      "milieu": 60,
-      "bio": 95,
-      "luxe": 122
+      "milieu": 66,
+      "bio": 105,
+      "luxe": 135
     },
     "certifications": [],
     "star_features": [
@@ -3998,11 +3998,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Le duo d'hydratation ultime",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 22.67,
+    "prix_ht": 25.0,
     "prix_conseilles": {
-      "milieu": 60,
-      "bio": 95,
-      "luxe": 122
+      "milieu": 66,
+      "bio": 105,
+      "luxe": 135
     },
     "certifications": [],
     "star_features": [
@@ -4024,11 +4024,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de collection pour le teint clair",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 31.67,
+    "prix_ht": 35.0,
     "prix_conseilles": {
-      "milieu": 84,
-      "bio": 133,
-      "luxe": 171
+      "milieu": 92,
+      "bio": 147,
+      "luxe": 189
     },
     "certifications": [],
     "star_features": [
@@ -4049,11 +4049,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de collection Eclat intemporel",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 35.67,
+    "prix_ht": 35.0,
     "prix_conseilles": {
-      "milieu": 94,
-      "bio": 150,
-      "luxe": 193
+      "milieu": 92,
+      "bio": 147,
+      "luxe": 189
     },
     "certifications": [],
     "star_features": [
@@ -4075,11 +4075,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de collection Éclat rajeunissant",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 35.67,
+    "prix_ht": 35.0,
     "prix_conseilles": {
-      "milieu": 94,
-      "bio": 150,
-      "luxe": 193
+      "milieu": 92,
+      "bio": 147,
+      "luxe": 189
     },
     "certifications": [],
     "star_features": [
@@ -4101,11 +4101,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de collection du trio anti-âge",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 42.83,
+    "prix_ht": 42.0,
     "prix_conseilles": {
-      "milieu": 113,
-      "bio": 180,
-      "luxe": 231
+      "milieu": 111,
+      "bio": 176,
+      "luxe": 227
     },
     "certifications": [],
     "star_features": [
@@ -4127,11 +4127,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de la collection Luminous Skin",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 35,
+    "prix_ht": 42.0,
     "prix_conseilles": {
-      "milieu": 113,
-      "bio": 180,
-      "luxe": 231
+      "milieu": 111,
+      "bio": 176,
+      "luxe": 227
     },
     "certifications": [],
     "star_features": [
@@ -4153,11 +4153,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de collection Trio Glowy Skin",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 35.67,
+    "prix_ht": 35.0,
     "prix_conseilles": {
-      "milieu": 94,
-      "bio": 150,
-      "luxe": 193
+      "milieu": 92,
+      "bio": 147,
+      "luxe": 189
     },
     "certifications": [],
     "star_features": [
@@ -4178,11 +4178,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de collection Hydratation profonde",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 37.75,
+    "prix_ht": 37.0,
     "prix_conseilles": {
-      "milieu": 100,
-      "bio": 159,
-      "luxe": 204
+      "milieu": 98,
+      "bio": 155,
+      "luxe": 200
     },
     "certifications": [],
     "star_features": [
@@ -4205,11 +4205,11 @@ export const PRODUCTS: Product[] = [
     "nom": "La Boîte de Collection Ultime pour le Renouveau",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 37.75,
+    "prix_ht": 37.0,
     "prix_conseilles": {
-      "milieu": 100,
-      "bio": 159,
-      "luxe": 204
+      "milieu": 98,
+      "bio": 155,
+      "luxe": 200
     },
     "certifications": [],
     "star_features": [
@@ -4230,11 +4230,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de Collection de Routine de Nuit au Collagène",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 35,
+    "prix_ht": 42.0,
     "prix_conseilles": {
-      "milieu": 113,
-      "bio": 180,
-      "luxe": 231
+      "milieu": 111,
+      "bio": 176,
+      "luxe": 227
     },
     "certifications": [],
     "star_features": [
@@ -4255,11 +4255,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de collection Éclat quotidien",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 35.67,
+    "prix_ht": 35.0,
     "prix_conseilles": {
-      "milieu": 94,
-      "bio": 150,
-      "luxe": 193
+      "milieu": 92,
+      "bio": 147,
+      "luxe": 189
     },
     "certifications": [],
     "star_features": [
@@ -4282,11 +4282,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de collection Rituel d'hydratation",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 37.75,
+    "prix_ht": 37.0,
     "prix_conseilles": {
-      "milieu": 100,
-      "bio": 159,
-      "luxe": 204
+      "milieu": 98,
+      "bio": 155,
+      "luxe": 200
     },
     "certifications": [],
     "star_features": [
@@ -4307,11 +4307,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîtier de collection Boost Serum",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 35,
+    "prix_ht": 42.0,
     "prix_conseilles": {
-      "milieu": 113,
-      "bio": 180,
-      "luxe": 231
+      "milieu": 111,
+      "bio": 176,
+      "luxe": 227
     },
     "certifications": [],
     "star_features": [
@@ -4334,11 +4334,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de collection Acné Care",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 29.17,
+    "prix_ht": 35.0,
     "prix_conseilles": {
-      "milieu": 94,
-      "bio": 150,
-      "luxe": 193
+      "milieu": 92,
+      "bio": 147,
+      "luxe": 189
     },
     "certifications": [],
     "star_features": [
@@ -4360,11 +4360,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Boîte de collection anti-âge",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 39.75,
+    "prix_ht": 39.0,
     "prix_conseilles": {
-      "milieu": 105,
-      "bio": 167,
-      "luxe": 215
+      "milieu": 103,
+      "bio": 164,
+      "luxe": 211
     },
     "certifications": [],
     "star_features": [
@@ -4386,11 +4386,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Shampooing pour cuir chevelu sensible",
     "categorie": "soins-du-cheveu",
     "volume": "400 ml",
-    "prix_ht": 11.42,
+    "prix_ht": 11.2,
     "prix_conseilles": {
       "milieu": 24,
-      "bio": 38,
-      "luxe": 52
+      "bio": 37,
+      "luxe": 51
     },
     "certifications": [
       "Testé dermatologiquement",
@@ -4418,11 +4418,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Brume capillaire sans rinçage Keratin Shine",
     "categorie": "soins-du-cheveu",
     "volume": "100 ml",
-    "prix_ht": 10.58,
+    "prix_ht": 10.4,
     "prix_conseilles": {
       "milieu": 22,
-      "bio": 35,
-      "luxe": 48
+      "bio": 34,
+      "luxe": 47
     },
     "certifications": [],
     "star_features": [
@@ -4443,11 +4443,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Huile fortifiante pour cheveux et cuir chevelu au romarin",
     "categorie": "soins-du-cheveu",
     "volume": "30 ml",
-    "prix_ht": 9.92,
+    "prix_ht": 9.7,
     "prix_conseilles": {
       "milieu": 21,
-      "bio": 34,
-      "luxe": 46
+      "bio": 33,
+      "luxe": 45
     },
     "certifications": [
       "Sans gluten",
@@ -4471,11 +4471,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum naturel à base d'huile alternatif au rétinol",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 13.5,
+    "prix_ht": 13.2,
     "prix_conseilles": {
-      "milieu": 36,
-      "bio": 57,
-      "luxe": 73
+      "milieu": 35,
+      "bio": 55,
+      "luxe": 71
     },
     "certifications": [
       "Sans gluten",
@@ -4501,11 +4501,11 @@ export const PRODUCTS: Product[] = [
     "nom": "Huile visage tout-en-un",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 12.67,
+    "prix_ht": 12.4,
     "prix_conseilles": {
-      "milieu": 33,
-      "bio": 52,
-      "luxe": 67
+      "milieu": 32,
+      "bio": 51,
+      "luxe": 66
     },
     "certifications": [
       "Végétalien",
@@ -4529,7 +4529,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Mascara allongeant et volumisant",
     "categorie": "maquillage",
     "volume": "6 ml",
-    "prix_ht": 11.08,
+    "prix_ht": 10.9,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4550,7 +4550,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Anti-cernes correcteur : 25 Medium Neutral",
     "categorie": "maquillage",
     "volume": "4 ml",
-    "prix_ht": 11.25,
+    "prix_ht": 11.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4571,7 +4571,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Anti-cernes correcteur : 05 Clair froid",
     "categorie": "maquillage",
     "volume": "4 ml",
-    "prix_ht": 11.25,
+    "prix_ht": 11.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4592,7 +4592,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Anti-cernes correcteur : 35 Deep Neutral",
     "categorie": "maquillage",
     "volume": "4 ml",
-    "prix_ht": 11.25,
+    "prix_ht": 11.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4613,7 +4613,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Anti-cernes correcteur : 15 Medium Cool",
     "categorie": "maquillage",
     "volume": "4 ml",
-    "prix_ht": 11.25,
+    "prix_ht": 11.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4634,7 +4634,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Anti-cernes correcteur : 20 Moyen chaud",
     "categorie": "maquillage",
     "volume": "4 ml",
-    "prix_ht": 11.25,
+    "prix_ht": 11.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4655,7 +4655,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Anti-cernes correcteur : 10 Clair Chaud",
     "categorie": "maquillage",
     "volume": "4 ml",
-    "prix_ht": 11.25,
+    "prix_ht": 11.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4676,7 +4676,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Anti-cernes correcteur : 30 Tan Neutral",
     "categorie": "maquillage",
     "volume": "4 ml",
-    "prix_ht": 11.25,
+    "prix_ht": 11.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4697,7 +4697,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Fond de teint aux peptides, 25 Moyen chaud",
     "categorie": "maquillage",
     "volume": "30 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4718,7 +4718,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Fond de teint aux peptides, 45 Foncé chaud",
     "categorie": "maquillage",
     "volume": "30 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4739,7 +4739,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Fond de teint aux peptides, 15 Light Cool",
     "categorie": "maquillage",
     "volume": "30 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4760,7 +4760,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Fond de teint aux peptides, teinte 10 Clair chaud",
     "categorie": "maquillage",
     "volume": "30 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4781,7 +4781,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Fond de teint aux peptides, teinte 20 Medium Neutral",
     "categorie": "maquillage",
     "volume": "30 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4802,7 +4802,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Fond de teint aux peptides, 30 Tan Neutral",
     "categorie": "maquillage",
     "volume": "30 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4823,7 +4823,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Fond de teint aux peptides, 35 Hâlé chaud",
     "categorie": "maquillage",
     "volume": "30 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4844,7 +4844,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Fond de teint aux peptides, 40 Deep Neutral",
     "categorie": "maquillage",
     "volume": "30 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4865,7 +4865,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Fond de teint aux peptides, 50 Deep Cool",
     "categorie": "maquillage",
     "volume": "30 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4886,7 +4886,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Fond de teint aux peptides, 05 Clair neutre",
     "categorie": "maquillage",
     "volume": "30 ml",
-    "prix_ht": 13.67,
+    "prix_ht": 13.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4907,7 +4907,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Rouge à lèvres mat, nude terracotta",
     "categorie": "maquillage",
     "volume": "4 g",
-    "prix_ht": 13.5,
+    "prix_ht": 13.2,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -4928,7 +4928,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Rouge à lèvres mat, vieux rose",
     "categorie": "maquillage",
     "volume": "4 g",
-    "prix_ht": 13.5,
+    "prix_ht": 13.2,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6360,7 +6360,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Stick correcteur de teint aux céramides (SPF 30) : 20 Clair",
     "categorie": "maquillage",
     "volume": "12 g",
-    "prix_ht": 11.42,
+    "prix_ht": 11.2,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6380,7 +6380,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Stick correcteur de teint aux céramides (SPF 30) : 25 Moyen",
     "categorie": "maquillage",
     "volume": "12 g",
-    "prix_ht": 11.42,
+    "prix_ht": 11.2,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6400,7 +6400,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Stick correcteur de teint aux céramides (SPF 30) : 30 Hâlé",
     "categorie": "maquillage",
     "volume": "12 g",
-    "prix_ht": 11.42,
+    "prix_ht": 11.2,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6420,7 +6420,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Stick correcteur de teint aux céramides (SPF 30) : 35 Foncé",
     "categorie": "maquillage",
     "volume": "12 g",
-    "prix_ht": 11.42,
+    "prix_ht": 11.2,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6440,7 +6440,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Shampooing nourrissant et volumateur",
     "categorie": "soins-du-cheveu",
     "volume": "290 ml",
-    "prix_ht": 7.17,
+    "prix_ht": 8.6,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6460,7 +6460,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Shampoing sec en spray « Quick Refresh »",
     "categorie": "soins-du-cheveu",
     "volume": "100 ml",
-    "prix_ht": 9.67,
+    "prix_ht": 9.5,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -6478,7 +6478,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum exfoliant pour le cuir chevelu",
     "categorie": "soins-du-cheveu",
     "volume": "30 ml",
-    "prix_ht": 11.08,
+    "prix_ht": 10.9,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6498,7 +6498,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Déodorant à bille sans aluminium",
     "categorie": "soins-du-corps",
     "volume": "50 ml",
-    "prix_ht": 10.5,
+    "prix_ht": 10.3,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -6516,7 +6516,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Déodorant à bille sans aluminium",
     "categorie": "soins-du-corps",
     "volume": "50 ml",
-    "prix_ht": 10.5,
+    "prix_ht": 10.3,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -6534,7 +6534,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Huile apaisante pour le visage",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 12.17,
+    "prix_ht": 14.6,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Organic"
@@ -6554,7 +6554,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème Peptide Ageless Jour et Nuit",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 10.42,
+    "prix_ht": 10.2,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6574,7 +6574,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème contour des yeux anti-âge aux peptides",
     "categorie": "soins-du-visage",
     "volume": "15 ml",
-    "prix_ht": 7.58,
+    "prix_ht": 7.4,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6594,7 +6594,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème hydratante anti-imperfections",
     "categorie": "soins-du-visage",
     "volume": "50 ml",
-    "prix_ht": 11.08,
+    "prix_ht": 10.9,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6614,7 +6614,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel Booster au ginkgo antioxydant",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 8.5,
+    "prix_ht": 8.35,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6634,7 +6634,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel Booster à la caféine",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 10.5,
+    "prix_ht": 10.3,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6654,7 +6654,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Gel Double Hydratation Boost + HA",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 10.58,
+    "prix_ht": 10.4,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6674,7 +6674,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Nettoyant purifiant anti-imperfections pour le visage",
     "categorie": "soins-du-visage",
     "volume": "140 ml",
-    "prix_ht": 11.42,
+    "prix_ht": 11.2,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6694,7 +6694,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Crème solaire teintée SPF 30",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 10.58,
+    "prix_ht": 12.7,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6714,7 +6714,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum Gelée Prébiotique Bioactif",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 11.5,
+    "prix_ht": 11.3,
     "prix_conseilles": null,
     "certifications": [
       "Ecocert COSMOS Natural"
@@ -6734,7 +6734,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sérum aux exosomes et à la niacinamide",
     "categorie": "soins-du-visage",
     "volume": "30 ml",
-    "prix_ht": 11.83,
+    "prix_ht": 11.6,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [],
@@ -6752,7 +6752,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Duo Renouveau Derma",
     "categorie": "collection-box",
     "volume": "430 ml",
-    "prix_ht": 21.08,
+    "prix_ht": 25.3,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6775,7 +6775,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Duo cheveux brillants",
     "categorie": "collection-box",
     "volume": "580 ml",
-    "prix_ht": 16.58,
+    "prix_ht": 19.9,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6798,7 +6798,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Coffret de soins pour peaux à imperfections",
     "categorie": "collection-box",
     "volume": "560 ml",
-    "prix_ht": 67.75,
+    "prix_ht": 66.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6823,7 +6823,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Coffret spa luxe",
     "categorie": "collection-box",
     "volume": "3060 ml",
-    "prix_ht": 118.01,
+    "prix_ht": 115.7,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6846,7 +6846,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Collection de routines sans rétinol",
     "categorie": "collection-box",
     "volume": "315 ml",
-    "prix_ht": 57.08,
+    "prix_ht": 56.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6869,7 +6869,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Collection pour le corps « Peau douce et soyeuse »",
     "categorie": "collection-box",
     "volume": "1455 ml",
-    "prix_ht": 57.92,
+    "prix_ht": 46.9,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6891,7 +6891,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Collection professionnelle pour salons de coiffure",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 75.48,
+    "prix_ht": 74.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6914,7 +6914,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Ensemble Performance ultime",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 251.31,
+    "prix_ht": 246.4,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6937,7 +6937,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Ensemble de soins anti-âge pour la peau",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 188.28,
+    "prix_ht": 184.6,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6962,7 +6962,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Ensemble de soins cliniques pharmaceutiques",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 154.11,
+    "prix_ht": 151.1,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -6986,7 +6986,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Ensemble de soins pour peaux sensibles",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 59.87,
+    "prix_ht": 58.7,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -7009,7 +7009,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Ensemble pour esthéticienne en salon de beauté",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 105.15,
+    "prix_ht": 103.1,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -7032,7 +7032,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Gamme de soins capillaires Keratin Boost",
     "categorie": "collection-box",
     "volume": "1050 ml",
-    "prix_ht": 35,
+    "prix_ht": 34.3,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -7080,7 +7080,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Les indispensables du fitness et du bien-être",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 125.45,
+    "prix_ht": 123.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -7103,7 +7103,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Lot de produits essentiels pour les cheveux",
     "categorie": "collection-box",
     "volume": "980 ml",
-    "prix_ht": 33.25,
+    "prix_ht": 32.6,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -7128,7 +7128,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Lot « Cheveux brillants »",
     "categorie": "collection-box",
     "volume": "970 ml",
-    "prix_ht": 31.08,
+    "prix_ht": 42.2,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -7151,7 +7151,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Lot éclaircissant à l'acide kojique",
     "categorie": "collection-box",
     "volume": "950 ml",
-    "prix_ht": 55.58,
+    "prix_ht": 54.5,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -7174,7 +7174,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Pack des meilleures ventes de tous les temps",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 180.53,
+    "prix_ht": 177.0,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -7197,7 +7197,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Sélection de maquilleurs spécialisés dans la beauté naturelle",
     "categorie": "collection-box",
     "volume": "342 ml",
-    "prix_ht": 253.25,
+    "prix_ht": 248.3,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -7220,7 +7220,7 @@ export const PRODUCTS: Product[] = [
     "nom": "La collection complète, seconde sélection",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 836.21,
+    "prix_ht": 1003.45,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
@@ -7243,7 +7243,7 @@ export const PRODUCTS: Product[] = [
     "nom": "Trousse de toilette pour homme",
     "categorie": "collection-box",
     "volume": "",
-    "prix_ht": 78.38,
+    "prix_ht": 76.85,
     "prix_conseilles": null,
     "certifications": [],
     "star_features": [
