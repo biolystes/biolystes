@@ -14,6 +14,7 @@ import { LabDropdown, LAB_ENTREES } from "@lystes/features/solutions/LabDropdown
 /* biolystes.com (19/11/2026, JP) : la pastille « Fresh drops » remplace la bascule
    à côté du logo ; E-commerce et Agents IA sont dans son panneau (AGENTS.md). */
 import { FreshDrops } from "@/components/FreshDrops";
+import { GROUPES_MENU, MenuGroupe } from "@/components/MenuGroupes";
 
 interface HeaderProps {
   minimal?: boolean;
@@ -99,28 +100,11 @@ export function BasculeCible({ light, dans = "entete" }: { light: boolean; dans?
    normal ») : les pages du menu principal, en ordinateur comme dans le menu du
    téléphone. Liens absolus, servis par le cadre des pages du pied de page
    (src/pages/pied/CadrePied.tsx). /tarifs n'y figure pas, volontairement. */
+/* 02/12/2026, JP : Innovation, Ressources et Services deviennent des menus
+   groupés (src/components/MenuGroupes.tsx) ; restent seuls À propos et Avis. */
 const MENU_BIOLYSTES = [
-  /* /a-propos : lystes.ai/entreprise reprise pour Biolystes (14/10/2026),
-     à la place d'« Entreprise » dans le menu de lystes.ai. */
-  /* /agents-ia (14/10/2026, JP) : aussi dans le menu, en plus de la bascule
-     à côté du logo. Le menu du téléphone l’a déjà par la bascule. */
-  { to: "/agents-ia", libelle: "Agents IA" },
-  /* /innovation (14/10/2026, JP) : « Toujours plus d’innovation ». */
-  { to: "/innovation", libelle: "Innovation" },
-  /* /formules-et-ingredients et /standard-de-beaute-propre (13/11/2026, JP) :
-     « les rajouter dans le menu ». Libellés courts, pour que dix entrées tiennent
-     dans l'en-tête ; les titres complets sont ceux des pages. */
-  { to: "/formules-et-ingredients", libelle: "Formules" },
-  { to: "/standard-de-beaute-propre", libelle: "Beauté propre" },
   { to: "/a-propos", libelle: "À propos" },
-  { to: "/faq", libelle: "FAQ" }, /* 13/11/2026, JP : « Questions fréquentes » devient « FAQ » */
-  /* /avis (21/10/2026, JP) : les avis des anciennes clientes. */
   { to: "/avis", libelle: "Avis" },
-  /* /meetup et /goodies (06/11/2026, JP) : lieux d'événements et goodies,
-       aussi dans le menu, en ordinateur comme dans celui du téléphone. */
-  { to: "/meetup", libelle: "Meetup" },
-  { to: "/goodies", libelle: "Goodies" },
-  { to: "/rp", libelle: "RP" },
 ];
 
 export function Header({ minimal = false, overlay = false, topBar }: HeaderProps) {
@@ -202,6 +186,7 @@ export function Header({ minimal = false, overlay = false, topBar }: HeaderProps
                 {/* biolystes.com (13/10/2026, JP) : ni « Entreprise », ni « Équipes
                     IA », ni « Lab », ni « Tarifs ». La langue reste, cachée par
                     AFFICHER_LANGUE. */}
+                {GROUPES_MENU.map((g) => <MenuGroupe key={g.libelle} groupe={g} light={light} />)}
                 {MENU_BIOLYSTES.map((l) => (
                   <LienSite key={l.to} to={l.to} aria-current={vraiChemin === l.to ? "page" : undefined} className={`text-[13px] min-[1700px]:text-sm font-medium whitespace-nowrap transition-colors px-3 min-[1366px]:px-2 min-[1700px]:px-4 py-2 rounded-full ${
                     light
@@ -307,7 +292,18 @@ export function Header({ minimal = false, overlay = false, topBar }: HeaderProps
             <Link to="/agents-ia" replace={false} onClick={() => setMobileMenuOpen(false)} className="block border-b border-white/14 py-4 px-1.5 text-[16px] font-medium">
               Agents IA
             </Link>
-            {MENU_BIOLYSTES.filter((l) => l.to !== "/agents-ia").map((l) => (
+            {GROUPES_MENU.map((g) => (
+              <div key={g.libelle} className="border-b border-white/14 py-3 px-1.5">
+                <p className="text-[12px] uppercase tracking-wide text-white/50 mb-1">{g.libelle}</p>
+                {g.entrees.filter((e) => e.to !== "/agents-ia").map(({ to, libelle, icone: Icone }) => (
+                  <LienSite key={to} to={to} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 py-2.5 text-[16px] font-medium">
+                    <Icone className="w-[18px] h-[18px] text-white/70" strokeWidth={1.6} />
+                    {libelle}
+                  </LienSite>
+                ))}
+              </div>
+            ))}
+            {MENU_BIOLYSTES.map((l) => (
               <LienSite key={l.to} to={l.to} onClick={() => setMobileMenuOpen(false)} className="block border-b border-white/14 py-4 px-1.5 text-[16px] font-medium">
                 {l.libelle}
               </LienSite>

@@ -67,7 +67,7 @@ const columns: FooterColumn[] = [
          borne Lystes à la beauté. Une page qu'on n'atteint plus ne dit plus
          rien de faux. L'entrée revient le jour où il y a des articles. */
       { key: "footer.macApp", fr: "Application Mac", to: "/application" },
-      { key: "footer.faq", fr: "FAQ", to: "/faq" },
+      { key: "footer.faq", fr: "Questions fréquentes", to: "/faq" },
       { key: "footer.helpCenter", fr: "Centre d'aide", to: "/aide" },
       { key: "footer.documentation", fr: "Documentation", to: "/docs" },
       /* Les pages de doc dont le parcours est vérifié en production. Les
@@ -118,7 +118,7 @@ const colonnesBiolystes: FooterColumn[] = [
       { fr: "Beauté propre", to: BIOLYSTES + "/standard-de-beaute-propre", external: false },
       { fr: "La livraison", to: BIOLYSTES + "/livraison", external: false },
       { fr: "Le catalogue", to: BIOLYSTES + "/#section-catalogue", external: false },
-      { fr: "FAQ", to: BIOLYSTES + "/faq", external: false }, /* 13/11/2026, JP */
+      { fr: "Questions fréquentes", to: BIOLYSTES + "/faq", external: false }, /* 13/11/2026, JP */
       { fr: "Avis", to: BIOLYSTES + "/avis", external: false },
     ],
   },
