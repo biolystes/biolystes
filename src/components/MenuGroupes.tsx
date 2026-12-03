@@ -59,7 +59,7 @@ export const GROUPES_MENU: Groupe[] = [
   {
     libelle: "Ressources", image: imgSoin.url, legende: "Des formules propres et transparentes",
     entrees: [
-      { to: "/avis", libelle: "Avis client", detail: "Les témoignages de nos clientes", icone: MessageSquare },
+      { to: "/avis", libelle: "Témoignages clients", detail: "Les témoignages de nos clientes", icone: MessageSquare },
       { to: "/formules-et-ingredients", libelle: "Formules", detail: "Nos formules et ingrédients", icone: FlaskConical },
       { to: "/standard-de-beaute-propre", libelle: "Beauté propre", detail: "Notre standard et nos engagements", icone: Leaf },
     ],
