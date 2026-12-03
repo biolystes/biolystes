@@ -2,7 +2,7 @@
    Ressources et Services, avec icônes à gauche et une photo à droite. */
 import { useEffect, useRef, useState } from "react";
 import { Link as LienSite, useLocation } from "react-router-dom";
-import { Bot, ChevronDown, FlaskConical, Leaf, HelpCircle, Sparkles, CalendarHeart, Gift, Newspaper, type LucideIcon } from "lucide-react";
+import { Bot, ChevronDown, FlaskConical, Leaf, Sparkles, CalendarHeart, Gift, Newspaper, type LucideIcon } from "lucide-react";
 import imgIa from "@/assets/fresh-drops-ia-poster.webp";
 import imgGoodies from "@/assets/fresh-drops-goodies.webp";
 import imgSoin from "@/assets/entreprise/soin-biolystes.jpg.asset.json";
@@ -23,7 +23,6 @@ export const GROUPES_MENU: Groupe[] = [
     entrees: [
       { to: "/formules-et-ingredients", libelle: "Formules", detail: "Nos formules et ingrédients", icone: FlaskConical },
       { to: "/standard-de-beaute-propre", libelle: "Beauté propre", detail: "Notre standard et nos engagements", icone: Leaf },
-      { to: "/faq", libelle: "Questions fréquentes", detail: "Toutes les réponses à vos questions", icone: HelpCircle },
     ],
   },
   {

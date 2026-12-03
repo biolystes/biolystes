@@ -101,9 +101,11 @@ export function BasculeCible({ light, dans = "entete" }: { light: boolean; dans?
    téléphone. Liens absolus, servis par le cadre des pages du pied de page
    (src/pages/pied/CadrePied.tsx). /tarifs n'y figure pas, volontairement. */
 /* 02/12/2026, JP : Innovation, Ressources et Services deviennent des menus
-   groupés (src/components/MenuGroupes.tsx) ; restent seuls À propos et Avis. */
+   groupés (src/components/MenuGroupes.tsx) ; Questions fréquentes reste un lien
+   direct avec À propos et Avis (03/12/2026). */
 const MENU_BIOLYSTES = [
   { to: "/a-propos", libelle: "À propos" },
+  { to: "/faq", libelle: "Questions fréquentes" },
   { to: "/avis", libelle: "Avis" },
 ];
 
