@@ -12,7 +12,8 @@
 
    Ce module (hors de src : il tourne dans Node) est importé par vite.config.ts ET par le test
    (src/test/articles-json.test.ts) : aucune dépendance au navigateur. */
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import path from "node:path";
 import type { Plugin } from "vite";
 import type { Article, Bloc } from "../src/actus/articles";
@@ -133,8 +134,18 @@ async function chargerArticles(racine: string): Promise<{ articles: Article[]; t
     }],
   });
   const code = r.outputFiles[0].text;
-  const mod = await import(/* @vite-ignore */ "data:text/javascript;base64," + Buffer.from(code).toString("base64"));
-  return { articles: mod.articles, typo: mod.typo };
+  /* Un fichier temporaire plutôt qu'une URL data: : le serveur de l'aperçu ne charge pas ce schéma. */
+  const dossier = path.join(racine, "node_modules", ".cache", "articles-json");
+  mkdirSync(dossier, { recursive: true });
+  const fichier = path.join(dossier, `articles-${Date.now()}-${Math.random().toString(36).slice(2)}.mjs`);
+  writeFileSync(fichier, code);
+  let mod: { articles: unknown; typo: unknown };
+  try {
+    mod = await import(/* @vite-ignore */ pathToFileURL(fichier).href);
+  } finally {
+    rmSync(fichier, { force: true });
+  }
+  return { articles: mod.articles as Article[], typo: mod.typo as (t: string) => string };
 }
 
 export function articlesJsonVite(): Plugin {
