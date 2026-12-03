@@ -1,5 +1,7 @@
 # Project rules
 
+- Render desktop and mobile header entries from the same ordered collection, so grouped menus and direct links cannot drift in order.
+
 - Keep the public magazines catalogue in local price-free data and its page in the shared public frame; never import Lystes dashboard checkout or publisher prices into the public bundle.
 - Keep RP filtering (readership, editorial positioning, audience bands) in the local magazines data module and render it with the catalogue's filter-bar look, so the page logic stays testable and visually consistent.
 

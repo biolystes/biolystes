@@ -109,6 +109,12 @@ const MENU_BIOLYSTES = [
   { to: "/avis", libelle: "Avis" },
 ];
 
+const MENU_ORDONNE = [
+  ...MENU_BIOLYSTES.slice(0, 1),
+  ...GROUPES_MENU,
+  ...MENU_BIOLYSTES.slice(1),
+];
+
 export function Header({ minimal = false, overlay = false, topBar }: HeaderProps) {
 
   const { pathname } = useLocation();
@@ -188,8 +194,9 @@ export function Header({ minimal = false, overlay = false, topBar }: HeaderProps
                 {/* biolystes.com (13/10/2026, JP) : ni « Entreprise », ni « Équipes
                     IA », ni « Lab », ni « Tarifs ». La langue reste, cachée par
                     AFFICHER_LANGUE. */}
-                {GROUPES_MENU.map((g) => <MenuGroupe key={g.libelle} groupe={g} light={light} />)}
-                {MENU_BIOLYSTES.map((l) => (
+                {MENU_ORDONNE.map((l) => "entrees" in l ? (
+                  <MenuGroupe key={l.libelle} groupe={l} light={light} />
+                ) : (
                   <LienSite key={l.to} to={l.to} aria-current={vraiChemin === l.to ? "page" : undefined} className={`text-[13px] min-[1700px]:text-sm font-medium whitespace-nowrap transition-colors px-3 min-[1366px]:px-2 min-[1700px]:px-4 py-2 rounded-full ${
                     light
                       ? "text-white/85 hover:bg-white/10 hover:text-white"
@@ -294,18 +301,17 @@ export function Header({ minimal = false, overlay = false, topBar }: HeaderProps
             <Link to="/agents-ia" replace={false} onClick={() => setMobileMenuOpen(false)} className="block border-b border-white/14 py-4 px-1.5 text-[16px] font-medium">
               Agents IA
             </Link>
-            {GROUPES_MENU.map((g) => (
-              <div key={g.libelle} className="border-b border-white/14 py-3 px-1.5">
-                <p className="text-[12px] uppercase tracking-wide text-white/50 mb-1">{g.libelle}</p>
-                {g.entrees.filter((e) => e.to !== "/agents-ia").map(({ to, libelle, icone: Icone }) => (
+            {MENU_ORDONNE.map((l) => "entrees" in l ? (
+              <div key={l.libelle} className="border-b border-white/14 py-3 px-1.5">
+                <p className="text-[12px] uppercase tracking-wide text-white/50 mb-1">{l.libelle}</p>
+                {l.entrees.filter((e) => e.to !== "/agents-ia").map(({ to, libelle, icone: Icone }) => (
                   <LienSite key={to} to={to} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 py-2.5 text-[16px] font-medium">
                     <Icone className="w-[18px] h-[18px] text-white/70" strokeWidth={1.6} />
                     {libelle}
                   </LienSite>
                 ))}
               </div>
-            ))}
-            {MENU_BIOLYSTES.map((l) => (
+            ) : (
               <LienSite key={l.to} to={l.to} onClick={() => setMobileMenuOpen(false)} className="block border-b border-white/14 py-4 px-1.5 text-[16px] font-medium">
                 {l.libelle}
               </LienSite>

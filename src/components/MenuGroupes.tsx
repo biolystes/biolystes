@@ -12,17 +12,10 @@ export type Groupe = { libelle: string; image: string; legende: string; entrees:
 
 export const GROUPES_MENU: Groupe[] = [
   {
-    libelle: "Innovation", image: imgIa, legende: "L'IA au service de votre marque",
+    libelle: "Solution", image: imgIa, legende: "L'IA au service de votre marque",
     entrees: [
       { to: "/agents-ia", libelle: "Agents IA", detail: "Vos équipes IA pour vendre et créer", icone: Bot },
       { to: "/innovation", libelle: "Innovation", detail: "Toujours plus d'innovation", icone: Sparkles },
-    ],
-  },
-  {
-    libelle: "Ressources", image: imgSoin.url, legende: "Des formules propres et transparentes",
-    entrees: [
-      { to: "/formules-et-ingredients", libelle: "Formules", detail: "Nos formules et ingrédients", icone: FlaskConical },
-      { to: "/standard-de-beaute-propre", libelle: "Beauté propre", detail: "Notre standard et nos engagements", icone: Leaf },
     ],
   },
   {
@@ -31,6 +24,13 @@ export const GROUPES_MENU: Groupe[] = [
       { to: "/meetup", libelle: "Meetup", detail: "Des lieux pour vos événements", icone: CalendarHeart },
       { to: "/goodies", libelle: "Goodies", detail: "Objets et emballages à votre logo", icone: Gift },
       { to: "/rp", libelle: "RP", detail: "Articles de presse et e-réputation", icone: Newspaper },
+    ],
+  },
+  {
+    libelle: "Ressources", image: imgSoin.url, legende: "Des formules propres et transparentes",
+    entrees: [
+      { to: "/formules-et-ingredients", libelle: "Formules", detail: "Nos formules et ingrédients", icone: FlaskConical },
+      { to: "/standard-de-beaute-propre", libelle: "Beauté propre", detail: "Notre standard et nos engagements", icone: Leaf },
     ],
   },
 ];
