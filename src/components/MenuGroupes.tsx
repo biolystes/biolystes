@@ -16,7 +16,7 @@ export type Groupe = { libelle: string; image: string; legende: string; scan?: b
 
 export const GROUPES_MENU: Groupe[] = [
   {
-    libelle: "Solution", image: visageScan.url, scan: true, legende: "L'IA au service de votre marque",
+    libelle: "Solution", image: visageScan.url, scan: true, legende: "Est-ce la solution ?",
     entrees: [
       { to: "/agents-ia", libelle: "Agents IA", detail: "Vos équipes IA pour vendre et créer", icone: Bot },
       { to: "/innovation", libelle: "Innovation", detail: "Toujours plus d'innovation", icone: Sparkles },
