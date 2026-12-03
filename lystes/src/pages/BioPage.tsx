@@ -28,6 +28,7 @@ import TemoignagesClientes from "@/components/avis/TemoignagesClientes";
 import { Header } from "@lystes/components/landing/Header";
 import { TopBar } from "@lystes/components/landing/TopBar";
 import { Footer } from "@lystes/components/landing/Footer";
+import { NotreVision } from "@/components/NotreVision";
 import { useSansMotSeul } from "@lystes/hooks/useSansMotSeul";
 import { CommeSurAccueil } from "@lystes/features/solutions/CommeSurAccueil";
 import { Button } from "@lystes/components/ui/button";
@@ -986,6 +987,7 @@ export default function DecouvertePage() {
       </section>
 
       {/* ═══ PIED DE PAGE ═══ : celui de l’accueil (JP, 12/10/2026). */}
+      <NotreVision />
       <Footer marque="biolystes" />
     </div>
   );

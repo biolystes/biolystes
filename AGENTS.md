@@ -29,3 +29,5 @@
 - Label the /faq link « Questions fréquentes » in the menu and the footer (JP, 02/12/2026); re-apply after `lystes/` is resynced.
 - List an ingredient family as « absent de chaque formule » on `/standard-de-beaute-propre` only when `src/test/pages-standard-propre.test.ts` checks it against the INCI list of every product in the synced catalogue; a claim without a failing test behind it does not go on the page.
 - Keep the home header's « Fresh drops » pill in `src/components/FreshDrops.tsx` (identity: white, black, #f3f4f5, one font, no shadow, no green; panel = 6-slide slider + the `articles` of « L'actualité » + E-commerce / Agents IA / Toutes les actus links), and keep its wiring in `BasculeCible` of `lystes/src/components/landing/Header.tsx` (import of `@/components/FreshDrops`, the old « E-commerce | Agents IA » pill no longer rendered); re-apply that wiring after `lystes/` is resynced, so the two entries stay reachable from the panel.
+
+- Keep the home « Notre vision » block (from Lystes AI) in `src/components/NotreVision.tsx`, mounted just above the Footer in `lystes/src/pages/BioPage.tsx`; re-apply that mount after `lystes/` is resynced.
