@@ -1,18 +1,22 @@
 /* Menus groupés de l'en-tête biolystes.com (02/12/2026, JP) : Innovation,
    Ressources et Services, avec icônes à gauche et une photo à droite. */
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link as LienSite, useLocation } from "react-router-dom";
 import { Bot, ChevronDown, FlaskConical, Leaf, Sparkles, CalendarHeart, Gift, Newspaper, MessageSquare, type LucideIcon } from "lucide-react";
-import imgIa from "@/assets/fresh-drops-ia-poster.webp";
 import imgGoodies from "@/assets/fresh-drops-goodies.webp";
 import imgSoin from "@/assets/entreprise/soin-biolystes.jpg.asset.json";
+import visageScan from "@/assets/visage-diagnostic.jpg.asset.json";
+
+/* Le scan du visage (maillage animé du Diagnostiqueur IA), chargé seulement à l'ouverture du menu Solution. */
+const FaceMeshScanner = lazy(() =>
+  import("@lystes/features/landing-particuliers/components/diagnostic/FaceMeshScanner").then((m) => ({ default: m.FaceMeshScanner })));
 
 export type Entree = { to: string; libelle: string; detail: string; icone: LucideIcon };
-export type Groupe = { libelle: string; image: string; legende: string; entrees: Entree[] };
+export type Groupe = { libelle: string; image: string; legende: string; scan?: boolean; entrees: Entree[] };
 
 export const GROUPES_MENU: Groupe[] = [
   {
-    libelle: "Solution", image: imgIa, legende: "L'IA au service de votre marque",
+    libelle: "Solution", image: visageScan.url, scan: true, legende: "L'IA au service de votre marque",
     entrees: [
       { to: "/agents-ia", libelle: "Agents IA", detail: "Vos équipes IA pour vendre et créer", icone: Bot },
       { to: "/innovation", libelle: "Innovation", detail: "Toujours plus d'innovation", icone: Sparkles },
@@ -76,7 +80,15 @@ export function MenuGroupe({ groupe, light }: { groupe: Groupe; light: boolean }
               ))}
             </ul>
             <div className="relative shrink-0 overflow-hidden" style={{ width: 190, minHeight: 200, borderRadius: 16 }}>
-              <img src={groupe.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              {groupe.scan ? (
+                <div className="absolute inset-0 [&>*]:w-full [&>*]:h-full">
+                  <Suspense fallback={<img src={groupe.image} alt="" className="w-full h-full object-cover" />}>
+                    <FaceMeshScanner imageUrl={groupe.image} />
+                  </Suspense>
+                </div>
+              ) : (
+                <img src={groupe.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              )}
               <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.1) 55%, transparent)" }} />
               <p className="absolute bottom-3 left-3 right-3 text-[13px] leading-snug text-white font-medium">{groupe.legende}</p>
             </div>
