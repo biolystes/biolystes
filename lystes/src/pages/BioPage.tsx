@@ -962,29 +962,6 @@ export default function DecouvertePage() {
       {/* ═══ LES AVIS DES ANCIENNES CLIENTES (biolystes.com, JP, 21/10/2026) ═══ */}
       <TemoignagesClientes versAvis />
 
-      {/* ═══ 10. JE ME LANCE ═══ */}
-      <section id="section-lance" ref={setRef("lance")} className="bg-secondary py-12 md:py-16">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <EnteteSection surtitre="Passez à l’action"
-            noir="Prêt à lancer" gris={"votre marque\u00a0?"}
-            texte="Découvrez notre catalogue, composez votre gamme parmi nos formulations certifiées, et testez vos produits avant de vous engager." />
-
-
-
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4}
-            className="mt-16 flex flex-wrap justify-center gap-4">
-            <a href={CTA_URL} target="_blank" rel="noopener noreferrer" className="btn-startup">
-              <span>Prendre rendez-vous</span>
-              <span className="arrow-circle"><ArrowRight className="w-3.5 h-3.5" /></span>
-            </a>
-            <a href={INSCRIPTION_URL} target="_blank" rel="noopener noreferrer" className="btn-outline">
-              <span>S’inscrire</span>
-              <span className="arrow-circle"><ArrowRight className="w-3.5 h-3.5" /></span>
-            </a>
-          </motion.div>
-        </div>
-      </section>
 
       {/* ═══ PIED DE PAGE ═══ : celui de l’accueil (JP, 12/10/2026). */}
       <NotreVision />
