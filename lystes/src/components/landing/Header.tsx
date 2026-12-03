@@ -102,11 +102,10 @@ export function BasculeCible({ light, dans = "entete" }: { light: boolean; dans?
    (src/pages/pied/CadrePied.tsx). /tarifs n'y figure pas, volontairement. */
 /* 02/12/2026, JP : Innovation, Ressources et Services deviennent des menus
    groupés (src/components/MenuGroupes.tsx) ; Questions fréquentes reste un lien
-   direct avec À propos et Avis (03/12/2026). */
+   direct avec À propos ; Avis client ouvre Ressources (03/12/2026). */
 const MENU_BIOLYSTES = [
   { to: "/a-propos", libelle: "À propos" },
   { to: "/faq", libelle: "Questions fréquentes" },
-  { to: "/avis", libelle: "Avis" },
 ];
 
 const MENU_ORDONNE = [
