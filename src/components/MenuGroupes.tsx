@@ -6,13 +6,39 @@ import { Bot, ChevronDown, FlaskConical, Leaf, Sparkles, CalendarHeart, Gift, Ne
 import imgGoodies from "@/assets/fresh-drops-goodies.webp";
 import imgSoin from "@/assets/entreprise/soin-biolystes.jpg.asset.json";
 import visageScan from "@/assets/visage-diagnostic.jpg.asset.json";
+import v2 from "@/assets/backstage/backstage_2.mp4.asset.json";
+import v3 from "@/assets/backstage/backstage_3.mp4.asset.json";
+import v4 from "@/assets/backstage/backstage_4.mp4.asset.json";
 
 /* Le scan du visage (maillage animé du Diagnostiqueur IA), chargé seulement à l'ouverture du menu Solution. */
 const FaceMeshScanner = lazy(() =>
   import("@lystes/features/landing-particuliers/components/diagnostic/FaceMeshScanner").then((m) => ({ default: m.FaceMeshScanner })));
 
+/* Les trois vidéos de la carte Backstage de /meetup, dans le même ordre. */
+const VIDEOS_BACKSTAGE = [v4.url, v2.url, v3.url];
+
+/* Diaporama muet des vidéos Backstage, pour la photo d'un menu : chaque vidéo
+   enchaîne sur la suivante ; sans animation, la photo du menu reste affichée. */
+function DiaporamaBackstage({ image }: { image: string }) {
+  const [i, setI] = useState(0);
+  const [reduit, setReduit] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduit(mq.matches);
+    const f = (e: MediaQueryListEvent) => setReduit(e.matches);
+    mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
+  }, []);
+  if (reduit) return <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover" />;
+  return (
+    <video key={VIDEOS_BACKSTAGE[i]} src={VIDEOS_BACKSTAGE[i]} autoPlay muted playsInline preload="metadata"
+      onEnded={() => setI((k) => (k + 1) % VIDEOS_BACKSTAGE.length)}
+      className="absolute inset-0 w-full h-full object-cover" />
+  );
+}
+
 export type Entree = { to: string; libelle: string; detail: string; icone: LucideIcon };
-export type Groupe = { libelle: string; image: string; legende: string; scan?: boolean; entrees: Entree[] };
+export type Groupe = { libelle: string; image: string; legende: string; scan?: boolean; backstage?: boolean; entrees: Entree[] };
 
 export const GROUPES_MENU: Groupe[] = [
   {
@@ -23,7 +49,7 @@ export const GROUPES_MENU: Groupe[] = [
     ],
   },
   {
-    libelle: "Services", image: imgGoodies, legende: "Faites rayonner votre marque",
+    libelle: "Services", image: imgGoodies, legende: "Faites rayonner votre marque", backstage: true,
     entrees: [
       { to: "/meetup", libelle: "Meetup", detail: "Des lieux pour vos événements", icone: CalendarHeart },
       { to: "/goodies", libelle: "Goodies", detail: "Objets et emballages à votre logo", icone: Gift },
@@ -86,6 +112,8 @@ export function MenuGroupe({ groupe, light }: { groupe: Groupe; light: boolean }
                     <FaceMeshScanner imageUrl={groupe.image} />
                   </Suspense>
                 </div>
+              ) : groupe.backstage ? (
+                <DiaporamaBackstage image={groupe.image} />
               ) : (
                 <img src={groupe.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
               )}
