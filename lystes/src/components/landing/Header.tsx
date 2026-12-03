@@ -177,7 +177,7 @@ export function Header({ minimal = false, overlay = false, topBar }: HeaderProps
               <img
                 src="https://sjvxyiqiacpwskglgxkf.supabase.co/storage/v1/object/public/logo/lystes.PNG"
                 alt="Lystes AI"
-                className={`h-[46px] max-h-[54px] w-auto animate-spin-slow ${light ? "brightness-0 invert" : ""}`}
+                className={`h-[44px] w-[44px] shrink-0 aspect-square object-contain animate-spin-slow ${light ? "brightness-0 invert" : ""}`}
               />
             </Link>
             <BasculeCible light={light} />

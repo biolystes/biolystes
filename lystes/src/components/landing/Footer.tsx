@@ -190,7 +190,7 @@ export function Footer({ marque = "lystes" }: { marque?: "lystes" | "biolystes" 
           <div className="max-w-sm">
 
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <img src={LOGO_URL} alt="Lystes AI" className="h-[46px] max-h-[54px] w-auto animate-spin-slow lystes-footer-logo" />
+              <img src={LOGO_URL} alt="Lystes AI" className="h-[44px] w-[44px] shrink-0 aspect-square object-contain animate-spin-slow lystes-footer-logo" />
               
             </Link>
             <p className="text-sm text-muted-foreground mt-4 leading-relaxed">
