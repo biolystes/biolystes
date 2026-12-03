@@ -104,14 +104,13 @@ export function BasculeCible({ light, dans = "entete" }: { light: boolean; dans?
    groupés (src/components/MenuGroupes.tsx) ; Questions fréquentes reste un lien
    direct avec À propos ; Avis client ouvre Ressources (03/12/2026). */
 const MENU_BIOLYSTES = [
-  { to: "/a-propos", libelle: "À propos" },
   { to: "/faq", libelle: "Questions fréquentes" },
+  { to: "/a-propos", libelle: "À propos" },
 ];
 
 const MENU_ORDONNE = [
-  ...MENU_BIOLYSTES.slice(0, 1),
   ...GROUPES_MENU,
-  ...MENU_BIOLYSTES.slice(1),
+  ...MENU_BIOLYSTES,
 ];
 
 export function Header({ minimal = false, overlay = false, topBar }: HeaderProps) {
