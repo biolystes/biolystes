@@ -16,7 +16,7 @@ export type Groupe = { libelle: string; image: string; legende: string; scan?: b
 
 export const GROUPES_MENU: Groupe[] = [
   {
-    libelle: "Solutions", image: visageScan.url, scan: true, legende: "Est-ce la solution ?",
+    libelle: "Solutions", image: visageScan.url, scan: true, legende: "",
     entrees: [
       { to: "/agents-ia", libelle: "Agents IA", detail: "Vos équipes IA pour vendre et créer", icone: Bot },
       { to: "/innovation", libelle: "Innovation", detail: "Toujours plus d'innovation", icone: Sparkles },
@@ -89,8 +89,10 @@ export function MenuGroupe({ groupe, light }: { groupe: Groupe; light: boolean }
               ) : (
                 <img src={groupe.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
               )}
+              {groupe.legende && (<>
               <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.1) 55%, transparent)" }} />
               <p className="absolute bottom-3 left-3 right-3 text-[13px] leading-snug text-white font-medium">{groupe.legende}</p>
+              </>)}
             </div>
           </div>
         </div>
