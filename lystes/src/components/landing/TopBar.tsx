@@ -55,8 +55,8 @@ export function TopBar() {
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-neutral-950 sm:h-2 sm:w-2" />
           </span>
           <span className="min-w-0 [text-wrap:balance]">
-            <span className="font-semibold">{t("Démo")}{deuxPoints}</span>{" "}
-            <span className="text-neutral-950/90">{t("Ajoutez « lystes.ai/ » au début de l’URL d’un produit.")}</span>
+            <span className="font-semibold">{t("Gratuit")}{deuxPoints}</span>{" "}
+            <span className="text-neutral-950/90">{t("Quel est la meilleur routine au monde ?")}</span>
           </span>
         </span>
         <button
@@ -70,7 +70,7 @@ export function TopBar() {
           ) : (
             <Copy className="h-2.5 w-2.5" strokeWidth={2} />
           )}
-          {copied ? t("Copié") : t("Copier")}
+          {copied ? t("Copié") : t("Découvrez")}
         </button>
       </div>
     </div>
