@@ -919,6 +919,17 @@ const CSS = `
     -webkit-mask-image:linear-gradient(to bottom, transparent 0%, transparent 10%, rgba(0,0,0,.4) 22%, #000 40%);
     mask-image:linear-gradient(to bottom, transparent 0%, transparent 10%, rgba(0,0,0,.4) 22%, #000 40%); }
 }
+/* 07/12/2026 (JP, biolystes.com, téléphone seulement) : tout le bloc du héros
+   (sur-titre, titre, boutons, preuves, bulles) descend d'un seul tenant dans
+   le vide du bas. La dernière bulle s'arrête à ~24 px de la fin de la photo
+   (avant : ~60 px). Le texte garde sa distance au fil : le padding du bas
+   baisse d'autant que le fil descend (36 px). Seule la page /bio (lyh--bio). */
+@media (max-width:720px){
+  .lyh.lyh--bio.lyh--fil .lyh-chat,
+  body:has(#lystes-widget-btn) .lyh.lyh--bio.lyh--fil .lyh-chat{ bottom:8px; }
+  .lyh.lyh--bio.lyh--fil .lyh-inner,
+  body:has(#lystes-widget-btn) .lyh.lyh--bio.lyh--fil .lyh-inner{ padding-bottom:230px !important; }
+}
 /* Variante : peu de liens, tous visibles d'un coup, sans flèches ni masque ;
    ils passent à la ligne sur téléphone au lieu d'être coupés. */
 .lyh--variante .lyh-install-row{ width:auto !important; max-width:100%; }
