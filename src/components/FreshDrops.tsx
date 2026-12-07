@@ -65,11 +65,11 @@ function lesSlides(): Slide[] {
   const hr = articles.find((a) => a.slug === SLUG_HR);
   const liste: Slide[] = [];
   if (hr) liste.push({ cle: "hr", titre: "Biolystes s’associe à HR & Associés", bouton: "Lire l’article", to: lien(hr), image: hr.image, alt: hr.alt });
+  liste.push({ cle: "ia", mention: "LYSTES × BIOLYSTES", titre: "Biolystes lance une IA pour atteindre le plein potentiel de vente.", bouton: "Découvrir notre IA", to: "https://lystes.ai/", externe: true, image: "", alt: "Une femme regarde son téléphone", video: VIDEO_HERO_LYSTES, affiche: afficheIa });
   liste.push({ cle: "goodies", titre: "Désormais, créez vos goodies avec Biolystes", bouton: "Découvrir les goodies", to: "/goodies", image: imgGoodies, alt: "Goodies personnalisés pour vos événements" });
   liste.push({ cle: "meetup", titre: "Louez des espaces à l’heure pour vos meet-up parties", bouton: "Voir les lieux", to: "/meetup", image: imgMeetup, alt: "Un appartement parisien à louer à l’heure pour un meet-up" });
   liste.push({ cle: "events", titre: "Organisez vos events de lancement", bouton: "Prendre rendez-vous", to: LIEN_RDV, externe: true, image: "", alt: "Un event de lancement de marque en coulisses", video: videoBackstage.url, affiche: afficheEvents });
   liste.push({ cle: "presse", titre: "Marie Claire devient partenaire de Biolystes.", bouton: "Découvrez nos partenaires", to: "/rp", image: photoPresse.url, alt: "Une femme appliquant un soin sur son visage" });
-  liste.push({ cle: "ia", mention: "LYSTES × BIOLYSTES", titre: "Biolystes lance une IA pour atteindre le plein potentiel de vente.", bouton: "Découvrir notre IA", to: "https://lystes.ai/", externe: true, image: "", alt: "Une femme regarde son téléphone", video: VIDEO_HERO_LYSTES, affiche: afficheIa });
   return liste;
 }
 
