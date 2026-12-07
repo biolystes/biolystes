@@ -626,7 +626,7 @@ export default function DecouvertePage() {
       {/* ═══ 1. JE DÉCOUVRE ═══ */}
       <section id="section-decouvre" ref={setRef("decouvre")} className="pb-0">
         <HomeHeroVideo variante={heroVariante} />
-        <div className="max-w-4xl mx-auto px-6 text-center pt-8">
+        <div className="max-w-4xl mx-auto px-6 text-center pt-2 md:pt-8">
         {/* Certifications carousel */}
         <div className="overflow-hidden py-4 mt-2">
           <motion.div
@@ -651,7 +651,7 @@ export default function DecouvertePage() {
           étages de l’accueil (VisionEtages), seul le contenu change
           (vision/etapesBio.ts). 14/10/2026 (JP) : remonté juste sous la
           bande des logos de certification. */}
-      <section id="section-comprend" ref={setRef("comprend")} className="pt-12 md:pt-16 bg-background px-4 sm:px-6 lg:px-0">
+      <section id="section-comprend" ref={setRef("comprend")} className="pt-4 md:pt-16 bg-background px-4 sm:px-6 lg:px-0 max-md:[&>.biolystes-ai-scope>.wrap]:!mt-0">
         <VisionEtagesBloc secteur="bio" />
       </section>
 
