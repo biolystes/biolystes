@@ -19,3 +19,4 @@
 - [x] Passer les libellés « Sans / Avec e-commerce » à 7 px ; vérifier à 1440 et 375 px.
 - [x] Rendre « Produit en plus » explicite : Design y a droit aussi (mêmes 39 €), et la mention « paiement unique » doit être visible ; vérifier à 1440 et 375 px et par un test.- [x] 21/10/2026 : le Pack Basic (1 ou 2 produits, sans produit en plus, prix et échéancier de l’ancien Duo) remplace les Packs Solo et Duo dans /tarifs (tableau à quatre packs), l’onboarding, les CGV et l’assistant de chat ; vérifier à 1440, 430 et 375 px.
 - [x] 26/10/2026 : /nouveautes (catalogue caché sans prix, noindex, sans mot de passe, accroche avec nombre calculé, bouton WhatsApp « Parler à une experte » vers Cléa +33 6 46 85 51 72 ; /catalogue-complet-7q4m redirige vers /nouveautes) — vérifiée à 375 px et ordinateur, publiée.
+- [ ] Photo Valthéa : remplacer la photo « crème de nuit réparatrice » par la photo fournie (main tenant le sérum), sur l'accueil et sur /agents-ia ; vérifier à l'écran.
