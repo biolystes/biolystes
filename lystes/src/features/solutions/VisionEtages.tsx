@@ -1667,8 +1667,10 @@ export default function VisionEtages({ secteur = "ecommerce", tete, scene, texte
   const [onglet, setOnglet] = useState(0);
   const [etape, setEtape] = useState(0);
   const [tour, setTour] = useState(0);
-  /* Mouvement réduit : la visite ne part pas seule, « Suivant » la mène. */
-  const [enPause, setEnPause] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  /* Mouvement réduit : la visite ne part pas seule, « Suivant » la mène.
+     /bio : la visite démarre en pause (JP, 07/12/2026 : « par défaut ça doit
+     être en pause »), le bouton de lecture la lance. */
+  const [enPause, setEnPause] = useState(() => bio || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [survol, setSurvol] = useState(false);
   const [vu, setVu] = useState(false);
   const [fiche, setFiche] = useState<MesureFiche | null>(null);
@@ -2116,7 +2118,7 @@ export default function VisionEtages({ secteur = "ecommerce", tete, scene, texte
               {courant.points.map((p) => <li key={p}>{p}</li>)}
             </ul>
           )}
-          <div className={"lyv-tabs" + (corpo ? " lyv-tabs-4" : "")} role="tablist" aria-label={bio ? "Les étapes de création de votre marque" : "Les étages de Lystes"}>
+          <div className={"lyv-tabs" + (corpo ? " lyv-tabs-4" : "") + (bio ? " lyv-tabs-bio" : "")} role="tablist" aria-label={bio ? "Les étapes de création de votre marque" : "Les étages de Lystes"}>
             {ONGLETS.map((o, i) => (
               <button
                 key={o.id}
@@ -2415,6 +2417,15 @@ const CSS = `
   background:#2b2b2e; color:#a3a3a3; font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; transition:background .22s ease, color .22s ease; }
 .lyv-tabs button.on .lyv-tabn{ background:#000; color:#fff; }
 .lyv-tabc{ display:none; }
+
+/* /bio : six onglets. La pilule prend la largeur de ses libellés et se centre,
+   au lieu de s'étaler sur toute la colonne (JP, 07/12/2026 : « le menu est trop
+   large », « plus compacte »). Les boutons ne se partagent plus la largeur. */
+@media (min-width:768px){
+  .lyv-tabs-bio{ width:fit-content; max-width:100%; margin-left:auto; margin-right:auto; padding:5px; gap:2px; }
+  .lyv-tabs-bio button{ flex:0 0 auto; padding:0 12px; height:36px; font-size:13px; gap:.4em; }
+  .lyv-tabs-bio .lyv-tabn{ width:18px; height:18px; border-radius:5px; font-size:10px; }
+}
 
 /* La scène d'un étage, composée comme une diapo du deck : le texte et la
    liste à gauche, centrés sur la hauteur du visuel, le visuel à droite
