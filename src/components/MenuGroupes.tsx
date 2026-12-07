@@ -1,6 +1,6 @@
 /* Menus groupés de l'en-tête biolystes.com (02/12/2026, JP) : Innovation,
    Ressources et Services, avec icônes à gauche et une photo à droite. */
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link as LienSite, useLocation } from "react-router-dom";
 import { Bot, ChevronDown, FlaskConical, Leaf, Sparkles, CalendarHeart, Gift, Newspaper, MessageSquare, type LucideIcon } from "lucide-react";
 import imgGoodies from "@/assets/fresh-drops-goodies.webp";
@@ -40,11 +40,31 @@ function DiaporamaBackstage({ image }: { image: string }) {
 export type Entree = { to: string; libelle: string; detail: string; icone: LucideIcon };
 export type Groupe = { libelle: string; image: string; legende: string; scan?: boolean; backstage?: boolean; entrees: Entree[] };
 
+/* Entrée de menu : une adresse absolue (https://lystes.ai) est un lien sortant et
+   s'ouvre dans un nouvel onglet ; une adresse courte reste dans le site. */
+const ADRESSE_EXTERNE = /^https?:\/\//i;
+
+export function LienEntree({ to, className, onClick, courant, children }:
+  { to: string; className?: string; onClick?: () => void; courant?: boolean; children: ReactNode }) {
+  if (ADRESSE_EXTERNE.test(to)) {
+    return (
+      <a href={to} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <LienSite to={to} aria-current={courant ? "page" : undefined} className={className} onClick={onClick}>
+      {children}
+    </LienSite>
+  );
+}
+
 export const GROUPES_MENU: Groupe[] = [
   {
     libelle: "Solutions", image: visageScan.url, scan: true, legende: "",
     entrees: [
-      { to: "/agents-ia", libelle: "Agents IA", detail: "Vos équipes IA pour vendre et créer", icone: Bot },
+      { to: "https://lystes.ai", libelle: "Agents IA", detail: "Vos équipes IA pour vendre et créer", icone: Bot },
       { to: "/innovation", libelle: "Innovation", detail: "Toujours plus d'innovation", icone: Sparkles },
     ],
   },
@@ -92,7 +112,7 @@ export function MenuGroupe({ groupe, light }: { groupe: Groupe; light: boolean }
             <ul className="flex flex-col gap-1 py-1" style={{ flex: 1, minWidth: 0 }}>
               {groupe.entrees.map(({ to, libelle, detail, icone: Icone }) => (
                 <li key={to}>
-                  <LienSite to={to} aria-current={pathname === to ? "page" : undefined}
+                  <LienEntree to={to} courant={pathname === to}
                     className="group flex items-center gap-3 rounded-2xl p-2.5 hover:bg-[#f3f4f5] transition-colors">
                     <span className="flex w-9 h-9 shrink-0 items-center justify-center rounded-xl bg-[#f3f4f5] group-hover:bg-white">
                       <Icone className="w-[18px] h-[18px]" strokeWidth={1.6} />
@@ -101,7 +121,7 @@ export function MenuGroupe({ groupe, light }: { groupe: Groupe; light: boolean }
                       <span className="block text-[14px] font-medium leading-tight">{libelle}</span>
                       <span className="block text-[12px] text-foreground/55 leading-snug mt-0.5">{detail}</span>
                     </span>
-                  </LienSite>
+                  </LienEntree>
                 </li>
               ))}
             </ul>

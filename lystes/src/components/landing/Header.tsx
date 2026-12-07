@@ -14,7 +14,7 @@ import { LabDropdown, LAB_ENTREES } from "@lystes/features/solutions/LabDropdown
 /* biolystes.com (19/11/2026, JP) : la pastille « Fresh drops » remplace la bascule
    à côté du logo ; E-commerce et Agents IA sont dans son panneau (AGENTS.md). */
 import { FreshDrops } from "@/components/FreshDrops";
-import { GROUPES_MENU, MenuGroupe } from "@/components/MenuGroupes";
+import { GROUPES_MENU, LienEntree, MenuGroupe } from "@/components/MenuGroupes";
 
 interface HeaderProps {
   minimal?: boolean;
@@ -296,17 +296,14 @@ export function Header({ minimal = false, overlay = false, topBar }: HeaderProps
             <Link to="/" replace={false} onClick={() => setMobileMenuOpen(false)} className="block border-b border-white/14 py-4 px-1.5 text-[16px] font-medium">
               E-commerce
             </Link>
-            <Link to="/agents-ia" replace={false} onClick={() => setMobileMenuOpen(false)} className="block border-b border-white/14 py-4 px-1.5 text-[16px] font-medium">
-              Agents IA
-            </Link>
             {MENU_ORDONNE.map((l) => "entrees" in l ? (
               <div key={l.libelle} className="border-b border-white/14 py-3 px-1.5">
                 <p className="text-[12px] uppercase tracking-wide text-white/50 mb-1">{l.libelle}</p>
-                {l.entrees.filter((e) => e.to !== "/agents-ia").map(({ to, libelle, icone: Icone }) => (
-                  <LienSite key={to} to={to} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 py-2.5 text-[16px] font-medium">
+                {l.entrees.map(({ to, libelle, icone: Icone }) => (
+                  <LienEntree key={to} to={to} onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 py-2.5 text-[16px] font-medium">
                     <Icone className="w-[18px] h-[18px] text-white/70" strokeWidth={1.6} />
                     {libelle}
-                  </LienSite>
+                  </LienEntree>
                 ))}
               </div>
             ) : (

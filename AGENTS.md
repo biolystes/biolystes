@@ -32,3 +32,4 @@
 
 - Keep the home « Notre vision » block (from Lystes AI) in `src/components/NotreVision.tsx`, mounted just above the Footer in `lystes/src/pages/BioPage.tsx`; re-apply that mount after `lystes/` is resynced.
 - Keep the spinning logo in lystes landing Header and Footer at an equal fixed width and height (44px, matching the `img.animate-spin-slow` max-width), so it never renders oval; re-apply after `lystes/` is resynced.
+- Render header menu entries through `LienEntree` in `src/components/MenuGroupes.tsx`, which opens absolute addresses in a new tab, and keep the mobile panel in `lystes/src/components/landing/Header.tsx` free of a hardcoded Agents IA link and of the `/agents-ia` filter; re-apply after `lystes/` is resynced, so desktop and mobile cannot drift.
