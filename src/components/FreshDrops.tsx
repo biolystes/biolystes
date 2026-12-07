@@ -9,19 +9,15 @@
    police), aucun vert, aucun dégradé, AUCUNE ombre (ni box-shadow, ni text-shadow,
    ni halo).
 
-   Panneau (mise en page validée par JP le 19/11/2026) : à gauche un slider de
-   6 nouveautés (partenariat HR & Associés, goodies, meet-up, events de lancement en vidéo, presse, IA en vidéo), à droite « Les
-   dernières actus » (articles de « L'actualité » : articles.ts, source de /blog/articles.json),
-   en bas E-commerce, Agents IA et Toutes les actus (l'ancienne bascule reste
-   accessible). « N » = slides + articles listés, calculé, jamais écrit en dur.
+   Panneau : uniquement les 6 nouveautés en diaporama, avec un bouton à
+   flèche et un indicateur actif allongé. « N » = nombre de slides.
 
    Ce fichier vit dans src/ : le dossier lystes/ est écrasé à chaque
    resynchronisation, seul le branchement dans lystes/.../Header.tsx est à
    réappliquer (AGENTS.md). Styles préfixés « fd- », sans dépendre du thème. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link as LienSite } from "react-router-dom";
-import { Link } from "@lystes/lib/lien-lystes";
-import { articles, dateLisible, typo, type Article, type Bloc } from "@/actus/articles";
+import { articles, type Article } from "@/actus/articles";
 import imgGoodies from "@/assets/fresh-drops-goodies.webp";
 import imgMeetup from "@/assets/fresh-drops-meetup.webp";
 /* Vidéo de la carte « Backstage » de /meetup et /goodies (CarteBackstage.tsx) : la première de sa liste (salle, deux femmes assises, narcisses). */
@@ -44,19 +40,6 @@ const lien = (a: Article) => a.url ?? `/blog/${a.slug}`;
 const DUREE_YEUX = 3600;
 const DUREE_TAG = 4800;
 
-/** Temps de lecture : le même calcul que /blog/articles.json (scripts/articles-json.ts), la source du panneau « L'actualité ». */
-function texteDuBloc(b: Bloc): string {
-  switch (b.t) {
-    case "p": case "h2": case "note": return b.texte;
-    case "liste": return b.items.join(" ");
-    case "cartes": return b.items.map((c) => `${c.titre} ${c.texte}`).join(" ");
-    case "chiffre": return `${b.valeur} ${b.texte} ${b.note || ""}`;
-    case "comparaison": return [...b.gauche.items, ...b.droite.items].join(" ");
-  }
-}
-const minutes = (a: Article) =>
-  Math.max(1, Math.round([a.chapo, ...a.corps.map(texteDuBloc)].join(" ").split(/\s+/).filter(Boolean).length / 200));
-
 const SLUG_HR = "partenariat-hr-associes";
 type Slide = { cle: string; titre: string; bouton: string; to: string; image: string; alt: string; video?: string; affiche?: string; externe?: boolean; mention?: string };
 
@@ -74,7 +57,7 @@ function lesSlides(): Slide[] {
 }
 
 const CSS = `
-.fd-root{position:relative;display:inline-flex;font-family:inherit}
+.fd-root{--fd-ink:#000;--fd-paper:#fff;position:relative;display:inline-flex;font-family:inherit}
 .fd-btn{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:9999px;padding:5px 6px;margin:0;cursor:pointer;font:inherit;outline:none;box-shadow:none;text-shadow:none;background:rgba(0,0,0,.06);color:rgba(0,0,0,.55)}
 .fd-btn.fd-clair{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
 .fd-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -98,50 +81,39 @@ const CSS = `
 @media (max-width:640px){.fd-btn{padding:3px 4px;gap:2px}.fd-act{height:19px;padding:0 7px;font-size:10px}.fd-slot{height:19px;margin-right:1px}.fd-tag{height:15px;padding:0 5px;font-size:9.5px}.fd-tag svg{display:none}}
 @media (max-width:359px){.fd-long{display:none}.fd-short{display:inline}}
 
-.fd-panel{font-family:inherit;position:fixed;z-index:2147483000;width:760px;max-width:calc(100vw - 24px);box-sizing:border-box;border-radius:24px;background:#fff;border:1px solid rgba(0,0,0,.1);padding:12px;color:#1d1d1f;animation:fd-pop .18s ease-out;transform-origin:top left}
+.fd-panel{font-family:inherit;position:fixed;z-index:2147483000;width:480px;max-width:calc(100vw - 24px);box-sizing:border-box;border-radius:24px;background:#fff;border:1px solid rgba(0,0,0,.1);padding:12px;color:#1d1d1f;animation:fd-pop .18s ease-out;transform-origin:top left}
 @keyframes fd-pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fd-panel{animation:none}}
-.fd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.fd-slider{position:relative;contain:paint;min-width:0;min-height:380px;border-radius:18px;background:#e8e9ea;overflow:hidden}
+.fd-grid{display:block}
+.fd-slider{position:relative;contain:paint;min-width:0;aspect-ratio:1;max-height:calc(100dvh - 160px);border-radius:18px;background:#e8e9ea;overflow:hidden}
 .fd-piste{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .fd-piste::-webkit-scrollbar{display:none}
 .fd-slide{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start;color:#fff}
 .fd-slide>img,.fd-slide>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .fd-slide:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.66));pointer-events:none}
-.fd-slide-txt{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:0 20px 46px}
-.fd-slide h3{margin:0;max-width:92%;font-family:inherit;font-size:18px;line-height:24px;font-weight:600;color:#fff;text-wrap:balance}
+.fd-slide-txt{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:0 24px 76px}
+.fd-slide h3{margin:0;max-width:92%;font-family:inherit;font-size:20px;line-height:27px;font-weight:600;color:#fff;text-wrap:balance}
 .fd-mention{margin:0 0 -8px;font-size:11px;line-height:14px;font-weight:700;letter-spacing:1px;color:#fff}
-.fd-bouton{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:9999px;background:#fff;color:#000;font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
+.fd-bouton{display:inline-flex;align-items:center;gap:16px;min-height:46px;max-width:100%;padding:5px 5px 5px 20px;border-radius:9999px;background:#fff;color:#000;font-size:15px;font-weight:500;text-decoration:none;}
 .fd-bouton:hover,.fd-bouton:focus-visible{background:#f3f4f5;outline:none}
+.fd-bouton-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--fd-ink);color:var(--fd-paper)}
+.fd-bouton-arrow svg{width:20px;height:20px}
 .fd-pied-slider{position:absolute;z-index:2;left:20px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 .fd-pied-slider button{pointer-events:auto}
 .fd-points{display:flex;gap:6px}
-.fd-point{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
-.fd-point[aria-current=true]{background:#fff}
+.fd-point{width:7px;height:7px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.5);cursor:pointer;transition:width .2s ease}
+.fd-point[aria-current=true]{width:24px;background:#fff}
 .fd-fleches{display:flex;gap:6px}
-.fd-fleche{display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#fff;color:#000;cursor:pointer}
+.fd-fleche{display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#fff;color:#000;cursor:pointer}
 .fd-fleche:hover,.fd-fleche:focus-visible{background:#f3f4f5;outline:none}
 .fd-fleche svg{width:14px;height:14px}
-.fd-side{display:flex;flex-direction:column;min-width:0;padding:4px 0 0}
-.fd-title{margin:4px 0 10px;font-size:13px;font-weight:600;color:#6e6e73}
-.fd-list{display:flex;flex-direction:column;gap:4px;max-height:392px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.2) transparent}
-.fd-item{display:flex;align-items:center;gap:12px;padding:6px;border-radius:14px;text-decoration:none;color:#1d1d1f;transition:background .15s}
-.fd-item:hover,.fd-item:focus-visible{background:#f3f4f5;outline:none}
-.fd-thumb{flex:0 0 72px;width:72px;height:48px;border-radius:10px;overflow:hidden;background:#f3f4f5}
-.fd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.fd-t{display:-webkit-box;font-size:14px;line-height:18px;font-weight:500;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
-.fd-item small{display:block;margin-top:2px;font-size:11.5px;line-height:14px;color:#6e6e73}
-.fd-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.fd-foot a{display:flex;align-items:center;justify-content:center;padding:12px 6px;border-radius:9999px;background:#f3f4f5;font-size:14px;font-weight:500;color:#1d1d1f;text-decoration:none;white-space:nowrap}
-.fd-foot a:hover,.fd-foot a:focus-visible{background:#e8e9ea;outline:none}
 @media (max-width:640px){
- .fd-panel{padding:8px;border-radius:20px}
- .fd-grid{grid-template-columns:1fr;gap:12px}
- .fd-list{max-height:30vh}
- .fd-slider{min-height:340px}
- .fd-foot{gap:6px}
- .fd-foot a{font-size:13px;padding:11px 4px}
+ .fd-panel{padding:10px;border-radius:24px}
+ .fd-slide-txt{padding:0 18px 70px;gap:14px}
+ .fd-slide h3{font-size:18px;line-height:24px;max-width:100%}
+ .fd-bouton{font-size:13px;gap:10px;padding-left:16px}
 }
+
 `;
 
 type Props = { light?: boolean; dans?: "entete" | "hero" };
@@ -159,10 +131,7 @@ export function FreshDrops({ light = false }: Props) {
   const tag = useRef<HTMLSpanElement>(null);
   const yeuxRef = useRef<HTMLSpanElement>(null);
 
-  /* La liste de droite : les articles de « L'actualité » (articles.ts, du plus récent
-     au plus ancien, comme /blog/articles.json), sans l'article déjà en slide. */
-  const liste = [...articles].sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0)).filter((a) => a.slug !== SLUG_HR);
-  const n = slides.length + liste.length;
+  const n = slides.length;
 
   /* Boucle : yeux, puis « N New », en boucle. Sans animation si l'utilisateur
      l'a désactivée : « N New » reste affiché. */
@@ -188,7 +157,7 @@ export function FreshDrops({ light = false }: Props) {
     const b = bouton.current;
     if (!b) return;
     const r = b.getBoundingClientRect();
-    const largeur = Math.min(760, window.innerWidth - 24);
+    const largeur = Math.min(480, window.innerWidth - 24);
     const gauche = Math.max(12, Math.min(r.left - 4, window.innerWidth - largeur - 12));
     setPos({ top: Math.round(r.bottom + 8), left: Math.round(gauche) });
   }, []);
@@ -297,9 +266,9 @@ export function FreshDrops({ light = false }: Props) {
                       {s.mention && <p className="fd-mention">{s.mention}</p>}
                       <h3>{s.titre}</h3>
                       {s.externe ? (
-                        <a href={s.to} target="_blank" rel="noopener noreferrer" className="fd-bouton" onClick={ferme} tabIndex={i === actif ? 0 : -1}>{s.bouton}</a>
+                        <a href={s.to} target="_blank" rel="noopener noreferrer" className="fd-bouton" onClick={ferme} tabIndex={i === actif ? 0 : -1}>{s.bouton}<span className="fd-bouton-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span></a>
                       ) : (
-                        <LienSite to={s.to} className="fd-bouton" onClick={ferme} tabIndex={i === actif ? 0 : -1}>{s.bouton}</LienSite>
+                        <LienSite to={s.to} className="fd-bouton" onClick={ferme} tabIndex={i === actif ? 0 : -1}>{s.bouton}<span className="fd-bouton-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span></LienSite>
                       )}
                     </div>
                   </div>
@@ -321,25 +290,6 @@ export function FreshDrops({ light = false }: Props) {
                 </div>
               </div>
             </div>
-            <div className="fd-side">
-              <p className="fd-title">Les dernières actus</p>
-              <div className="fd-list">
-                {liste.map((a) => (
-                  <LienSite key={a.slug} to={lien(a)} className="fd-item" onClick={ferme}>
-                    <span className="fd-thumb"><img src={a.image} alt="" loading="lazy" /></span>
-                    <span>
-                      <span className="fd-t">{typo(a.titre)}</span>
-                      <small>{dateLisible(a.date)} · {minutes(a)} min de lecture</small>
-                    </span>
-                  </LienSite>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="fd-foot">
-            <Link to="/" replace={false} onClick={ferme}>E-commerce</Link>
-            <Link to="/agents-ia" replace={false} onClick={ferme}>Agents IA</Link>
-            <LienSite to="/blog" onClick={ferme}>Toutes les actus</LienSite>
           </div>
         </div>
       )}
