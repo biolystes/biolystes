@@ -301,7 +301,7 @@
 .biolystes-ai-scope .bento-pill-accent { background: var(--ink); color: #fff; }
 .biolystes-ai-scope .pill-rail { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .biolystes-ai-scope .pill-axe { margin-top: 18px; background: #fff; border-radius: 9999px; padding: 8px 16px; display: flex; justify-content: space-between; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); }
-.biolystes-ai-scope .bande { margin-top: 40px; background: var(--paper); }
+.biolystes-ai-scope .bande { margin-top: 0; background: var(--paper); }
 .biolystes-ai-scope .bande > .wrap { padding-top: 52px; padding-bottom: 52px; }
 .biolystes-ai-scope .boite { background: var(--paper); padding: 56px; border-radius: 28px; }
 @media (max-width: 640px) { .biolystes-ai-scope .boite { padding: 30px; } }

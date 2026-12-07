@@ -16,7 +16,7 @@ import boutiqueClient from "@lystes/assets/bio/ecommerce-step-eclose.jpg";
  *  - grille de sélection : packshots du catalogue (public/bio-selection) ;
  *  - fiche INCI : la bergamote et la vraie liste INCI d'un produit ;
  *  - logo et branding : la planche NURA skincare ;
- *  - packaging : quatre photos Cléa Skincare (public/bio-packaging) ;
+ *  - packaging : quatre photos fournies par JP (public/bio-packaging) ;
  *  - envoi : les colis reçus par nos clientes, repris de /biolystes/rdv
  *    (Amarsi, 235th, Jolie Peau) et le colis Éclose ;
  *  - ecommerce-step-eclose : la boutique Éclose Paris (ecloseparis.com) ;
@@ -204,14 +204,13 @@ export const ONGLETS_BIO: OngletBio[] = [
         mission: "l’étui et l’étiquette de chaque produit, à vos couleurs",
         role: "Nous dessinons le packaging de chaque produit : l’étui et l’étiquette, à vos couleurs.",
         unique: "",
-        /* Les photos Cléa Skincare fournies par JP (13/10/2026) : trois à la
-           fois sur ordinateur, une et demie sur téléphone ; elles avancent
-           d'une à la fois, la salle de bain en dernier. */
-        media: { type: "diapos", src: "", trio: true, intervalle: 3000, legende: ["Cléa Skincare", ", le packaging de la gamme"], diapos: [
-          PHOTO("/bio-packaging/clea-mise-en-scene.webp", ["", ""], "50% 55%"),
-          PHOTO("/bio-packaging/clea-etui-flacon.webp", ["", ""], "50% 45%"),
-          PHOTO("/bio-packaging/clea-contour-yeux.webp", ["", ""], "50% 50%"),
-          PHOTO("/bio-packaging/clea-salle-de-bain.webp", ["", ""], "50% 60%"),
+        /* Les photos fournies par JP (07/12/2026) : trois à la fois sur
+           ordinateur, une et demie sur téléphone ; elles avancent d'une à la fois. */
+        media: { type: "diapos", src: "", trio: true, intervalle: 3000, legende: ["YUNISKIN", ", le packaging de la gamme"], diapos: [
+          PHOTO("/bio-packaging/yuniskin-serum.webp", ["", ""], "50% 55%"),
+          PHOTO("/bio-packaging/yuniskin-bouquet.webp", ["", ""], "50% 45%"),
+          PHOTO("/bio-packaging/yuniskin-panier.webp", ["", ""], "50% 50%"),
+          PHOTO("/bio-packaging/yuniskin-affiche.webp", ["", ""], "50% 60%"),
         ] },
         duree: 9000,
       },
