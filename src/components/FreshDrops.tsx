@@ -9,7 +9,7 @@
    police), aucun vert, aucun dégradé, AUCUNE ombre (ni box-shadow, ni text-shadow,
    ni halo).
 
-   Panneau : uniquement les 6 nouveautés en diaporama, avec un bouton à
+   Panneau : uniquement les nouveautés en diaporama, avec un bouton à
    flèche et un indicateur actif allongé. « N » = nombre de slides.
 
    Ce fichier vit dans src/ : le dossier lystes/ est écrasé à chaque
@@ -43,12 +43,13 @@ const DUREE_TAG = 4800;
 const SLUG_HR = "partenariat-hr-associes";
 type Slide = { cle: string; titre: string; bouton: string; to: string; image: string; alt: string; video?: string; affiche?: string; externe?: boolean; mention?: string };
 
-/** Les 5 nouveautés du slider. Pages réelles du site : /goodies et /meetup (menu). */
+/** Les nouveautés du slider. La vidéo diagnostic reprend celle de l'accueil. */
 function lesSlides(): Slide[] {
   const hr = articles.find((a) => a.slug === SLUG_HR);
   const liste: Slide[] = [];
   if (hr) liste.push({ cle: "hr", titre: "Biolystes s’associe à HR & Associés", bouton: "Lire l’article", to: lien(hr), image: hr.image, alt: hr.alt });
   liste.push({ cle: "ia", mention: "LYSTES × BIOLYSTES", titre: "Biolystes lance une IA pour atteindre le plein potentiel de vente.", bouton: "Découvrir notre IA", to: "https://lystes.ai/", externe: true, image: "", alt: "Une femme regarde son téléphone", video: VIDEO_HERO_LYSTES, affiche: afficheIa });
+  liste.push({ cle: "diagnostics", mention: "NOUVEAU · BIOLYSTES AI", titre: "Trouver la meilleure routine au monde", bouton: "Découvrir le diagnostic", to: "https://lystes.ai/diagnostics", externe: true, image: "", alt: "Une femme aux cheveux blonds applique un soin sur son visage", video: "/videos/bio-exp/diagnostic-peau.mp4", affiche: "/videos/bio-exp/diagnostic-peau.webp" });
   liste.push({ cle: "goodies", titre: "Désormais, créez vos goodies avec Biolystes", bouton: "Découvrir les goodies", to: "/goodies", image: imgGoodies, alt: "Goodies personnalisés pour vos événements" });
   liste.push({ cle: "meetup", titre: "Louez des espaces à l’heure pour vos meet-up parties", bouton: "Voir les lieux", to: "/meetup", image: imgMeetup, alt: "Un appartement parisien à louer à l’heure pour un meet-up" });
   liste.push({ cle: "events", titre: "Organisez vos events de lancement", bouton: "Prendre rendez-vous", to: LIEN_RDV, externe: true, image: "", alt: "Un event de lancement de marque en coulisses", video: videoBackstage.url, affiche: afficheEvents });
