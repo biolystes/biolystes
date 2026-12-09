@@ -240,7 +240,7 @@ function VideoCycler({ videos }: { videos: SlideVideo[] }) {
     return () => clearInterval(timer);
   }, [videos.length]);
   return (
-    <div className="mx-auto mt-4 w-[220px] md:mt-0 md:absolute md:-right-16 md:bottom-20 bg-secondary rounded-xl p-3 shadow-lg">
+    <div className="absolute right-3 bottom-3 w-[104px] md:-right-16 md:bottom-20 md:w-[220px] bg-secondary rounded-xl p-3 shadow-lg">
       <div className="overflow-hidden rounded-lg">
         <motion.div className="flex" animate={{ x: `-${idx * 100}%` }} transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}>
           {videos.map((video) => (
@@ -390,7 +390,7 @@ function SalonSlides() {
   return (
     <div role="region" aria-roledescription="carrousel" aria-label="Salon et cosmétiques en marque blanche">
       <div ref={emblaRef} className="overflow-hidden -mx-16">
-        <div className="flex touch-pan-y">
+        <div className="flex items-start touch-pan-y">
           {slides.map((slide, index) => (
             <div key={slide.image} role="group" aria-roledescription="diapositive" aria-label={`${index + 1} sur 2`} className="min-w-0 shrink-0 grow-0 basis-full px-16 py-4">
               <div className="relative max-w-[944px] mx-auto">

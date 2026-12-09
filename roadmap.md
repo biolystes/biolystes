@@ -22,3 +22,5 @@
 - [x] Photo Valthéa : la photo « crème de nuit réparatrice » est remplacée par la photo fournie (main tenant le sérum) ; carte de l'accueil vérifiée à l'écran, fichier servi identique à la nouvelle photo (les cartes de /agents-ia utilisent la même URL).
 - [x] Accueil : supprimer la bande blanche de 40 px au-dessus du titre « De combien augmenterait… » ; vérifié à l'écran sur l'accueil et /agents-ia.
 - [x] Photos Cléa : remplacer toutes les photos Cléa Skincare restantes par les photos fournies (gabarit des pages Agents IA et accueil, étape packaging des étapes de l'accueil et /tarifs) ; aucune photo Cléa restante sur les deux pages, test des étapes vert.
+- [x] Accueil mobile : hauteur du carrousel de salons réduite, plus d'espace blanc sous la photo (vignette vidéo posée sur la photo au lieu d'empiler dessous) ; vérifié à 393 px et 1440 px.
+- [x] Accueil : le paragraphe sous « De combien augmenterait… » dit que Cléa accompagne l'optimisation des ventes et implémente nos solutions d'IA ; vérifié à 393 px et 1440 px.
