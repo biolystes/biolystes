@@ -2107,6 +2107,7 @@ export default function VisionEtages({ secteur = "ecommerce", tete, scene, texte
       {createPortal(
         <div className="lyv lyv-tete lyv-tete-centre">
           <style>{CSS}</style>
+          {bio && <p className="lyv-surtitre">COMMENT ÇA MARCHE&nbsp;?</p>}
           <h2 className="lyv-titre" aria-live="polite">
             {ordiSeulement(courant.probleme[0])}<span className="lyv-elu">{courant.probleme[1]}</span>{ordiSeulement(courant.probleme[2])}
           </h2>
@@ -2391,6 +2392,7 @@ const CSS = `
 .lyv-tete-centre{ text-align:center; }
 .lyv-tete-centre .lyv-chapeau{ max-width:780px; margin-left:auto; margin-right:auto; }
 .lyv-tete-centre .lyv-elu{ padding:0 6px; margin:0 -6px; }
+.lyv-surtitre{ margin:0 0 14px; color:var(--lyv-gris); font-size:12px; line-height:1.4; font-weight:600; letter-spacing:.14em; }
 .lyv .lyv-titre{ font-family:'Bricolage Grotesque','SF Pro Display',Inter,sans-serif; font-size:36px; line-height:1.1;
   letter-spacing:-.025em; color:#171717; text-wrap:auto; max-width:623px; margin:1px auto; }
 .lyv-elu{ background:linear-gradient(transparent 12%, var(--lyv-elu) 12%, var(--lyv-elu) 94%, transparent 94%);
