@@ -763,7 +763,7 @@ ${variante.ctaClair ? `.lyh--variante .lyh-btn-black{ background:#fff; color:#00
                 /* biolystes.com : un seul appel à l’action, le rendez-vous. */
                 <>
                   <span className="hidden min-[721px]:inline">Prendre rendez-vous</span>
-                  <span className="min-[721px]:hidden">Prendre rdv</span>
+                  <span className="min-[721px]:hidden">Prendre rendez-vous</span>
                 </>
               )}
             </span>
