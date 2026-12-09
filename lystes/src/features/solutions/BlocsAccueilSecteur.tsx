@@ -12,6 +12,7 @@ import { FaceMeshScanner } from "@lystes/features/landing-particuliers/component
 import diagnosticFace from "@lystes/features/landing-particuliers/pages/diagnostic-agent/assets/diagnostic-face.jpg";
 import { getHomeLocale } from "@lystes/i18n/home-locale";
 import { ArrowRight } from "lucide-react";
+import BeneficesCosmetiques from "@/components/BeneficesCosmetiques";
 
 /**
  * Les blocs de l'accueil montés sur une page de marque blanche, filtrés sur
@@ -198,8 +199,10 @@ export default function BlocsAccueilSecteur({ secteur }: { secteur: Secteur }) {
           </div>
         </div>
       )}
-      {/* 3. Le carrousel « De combien augmenterait… » */}
-      <div dangerouslySetInnerHTML={{ __html: blocs.bande }} />
+      {/* 3. Les bénéfices IA : version cosmétique sur Biolystes, gabarit générique ailleurs. */}
+      {secteur === "cosmetique"
+        ? <BeneficesCosmetiques />
+        : <div dangerouslySetInnerHTML={{ __html: blocs.bande }} />}
       {/* 4. Les créateurs, sur le secteur de la page */}
       <HomeCreatorsGallery sansGeneration secteur={reglage.createurs} langue={lang} enteteCommun={reglage.enteteCommun} sansOnglets={reglage.sansOnglets} />
       {/* 5. L'organigramme */}

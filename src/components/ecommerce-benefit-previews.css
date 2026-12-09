@@ -1,0 +1,63 @@
+.benefit-preview{position:relative;width:100%;height:379px;overflow:hidden;background:hsl(var(--muted));border:0;border-radius:8px;isolation:isolate}
+.benefit-preview-canvas{position:absolute;top:0;left:0;width:973px;height:616px;transform-origin:0 0;overflow:hidden;color:hsl(var(--foreground));background:hsl(var(--background));font-family:'Bricolage Grotesque',sans-serif}
+.benefit-preview-canvas>iframe{width:973px;height:616px;border:0;display:block}
+.biolystes-ai-scope .cartes6>.carte-benefice-large{width:625.82px;flex-basis:625.82px}
+/* La fiche Blaire est contrainte par sa hauteur : sa largeur suit donc le format
+   1286×962 du canevas pour qu'aucune marge latérale n'apparaisse dans la carte. */
+.biolystes-ai-scope .cartes6>.carte-produit-large{width:calc(379px * 1286 / 962 + 36px);flex-basis:calc(379px * 1286 / 962 + 36px)}
+.biolystes-ai-scope .cartes6>div{display:flex;flex-direction:column}
+.biolystes-ai-scope .cartes6>div>.wf{height:379px;flex-shrink:0}
+.biolystes-ai-scope .benefit-preview p{color:inherit}
+.biolystes-ai-scope .benefit-preview .vg-surface p{font-size:10px;line-height:1.4}
+.biolystes-ai-scope .benefit-preview .vg-surface .vg-reference{font-size:9px}
+.biolystes-ai-scope .benefit-preview .vg-copilote p{font-size:16px;line-height:1.5}
+.biolystes-ai-scope .benefit-preview .vg-copilote .vg-saisie>p{font-size:15px}
+.biolystes-ai-scope .benefit-preview svg{width:20px;height:20px;color:inherit}
+.biolystes-ai-scope .benefit-preview .vg-surface svg.vg-svg-courbe{width:100%;height:100%}
+.biolystes-ai-scope .benefit-preview .vg-surface svg.vg-mini{width:100%;height:38px}
+.biolystes-ai-scope .benefit-preview .vg-chiffres-reference svg.vg-mini{width:56px;height:20px}
+.biolystes-ai-scope .benefit-preview header{padding:0}
+.benefit-preview .vg-surface{height:616px;font-family:'Bricolage Grotesque',sans-serif}
+.benefit-preview .vg-surface h2,.benefit-preview .vg-surface h3{font-family:inherit;font-style:normal}
+.benefit-preview .vg-analystes-accueil{padding:18px;display:flex;flex-direction:column}
+.benefit-preview .vg-analystes-accueil .vg-filtres{margin:10px 0}
+.benefit-preview .vg-analystes-accueil .vg-analyse-plaque{gap:18px;padding:12px;height:497px;min-height:0;grid-template-rows:98px minmax(0,1fr)}
+.benefit-preview .vg-analystes-accueil .vg-courbe,.benefit-preview .vg-analystes-accueil .vg-classement{min-height:0}
+.biolystes-ai-scope .benefit-preview .vg-analystes-accueil .vg-courbe h3{font-size:18px;line-height:1.25;margin:0}
+.benefit-preview .vg-chiffres-reference article{padding:12px}
+.benefit-preview .vg-analystes-accueil .vg-graphique{height:112px;margin-top:59px}
+.benefit-preview .vg-analystes-accueil .vg-courbe{padding:0 12px 8px;display:flex;flex-direction:column}
+.benefit-preview .vg-analystes-accueil .vg-classement{padding:14px}
+.benefit-preview .vg-analystes-accueil .vg-rangs{margin-top:24px;gap:12px;grid-template-rows:repeat(5,minmax(40px,1fr))}
+.benefit-preview .vg-analystes-accueil .vg-rangs>div{min-height:0}
+.benefit-preview .vg-analystes-accueil .vg-rangs img{height:44px;width:38px}
+.biolystes-ai-scope .benefit-preview .vg-analystes-accueil .vg-rangs p{font-size:8px}
+.benefit-preview .vg-copilote{padding:24px}
+.benefit-preview .vg-copilote .vg-indicateurs{margin-top:16px}
+.benefit-preview .vg-copilote .vg-indicateurs article{padding:16px;border:0;background:hsl(var(--background));border-radius:8px}
+.benefit-preview .vg-copilote .vg-indicateurs strong{margin:6px 0 12px}
+.benefit-preview .vg-copilote .vg-chat-onglets{margin:24px 0 16px}
+.benefit-preview .vg-copilote .vg-saisie{min-height:160px;padding:22px}
+.benefit-preview[data-benefit-preview="product"]{background:hsl(var(--background))}
+.benefit-preview[data-benefit-preview="product"] .benefit-preview-canvas{width:1286px;height:962px}
+.benefit-preview[data-benefit-preview="product"] iframe{width:1286px;height:962px}
+/* Même hauteur que les photos voisines ; les courbes restent des miniatures
+   et ne s'étirent jamais pour remplir l'espace disponible. */
+.biolystes-ai-scope #benefit-copilot-slot{flex:0 0 379px;height:379px;display:flex;min-height:0}
+.biolystes-ai-scope #benefit-copilot-slot>.benefit-preview{flex:1 1 auto;height:379px;min-height:0}
+.benefit-preview[data-benefit-preview="copilot"] .vg-surface{height:100%;display:flex;flex-direction:column}
+.benefit-preview[data-benefit-preview="copilot"] .vg-indicateurs{flex:0 0 220px;min-height:0}
+.benefit-preview[data-benefit-preview="copilot"] .vg-indicateurs article{display:flex;flex-direction:column}
+.benefit-preview[data-benefit-preview="copilot"] .vg-indicateurs .vg-mini{flex:0 0 38px;min-height:38px;height:38px;margin-top:auto}
+.benefit-preview[data-benefit-preview="copilot"] .vg-saisie{flex:1 1 auto;min-height:190px;max-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+@media(max-width:700px){
+ .benefit-preview .vg-analystes-accueil .vg-analyse-plaque{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+ .benefit-preview .vg-chiffres-reference{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .benefit-preview .vg-analystes-accueil .vg-filtres{flex-wrap:nowrap;gap:18px}
+ .benefit-preview .vg-analystes-accueil .vg-classement{padding:14px}
+ .benefit-preview .vg-analystes-accueil .vg-rangs{grid-template-columns:1fr}
+ .benefit-preview .vg-copilote .vg-ligne{flex-wrap:nowrap}
+ .benefit-preview .vg-copilote .vg-onglets{gap:22px}
+ .benefit-preview .vg-copilote .vg-chat-onglets{justify-content:flex-end;gap:18px;font-size:16px}
+ .benefit-preview .vg-copilote .vg-saisie-bas{margin-top:31.5px;gap:20px}
+}

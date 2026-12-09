@@ -292,7 +292,7 @@ function chargeCerveauCorporate() {
 
 /* Le fragment d'adresse que lit le moteur : du JSON en UTF-8, en base 64
    (même encodage que CerveauConstellation). */
-function adresseCerveau(corporate = false): string {
+export function adresseCerveau(corporate = false): string {
   const octets = new TextEncoder().encode(JSON.stringify(corporate ? chargeCerveauCorporate() : chargeCerveau()));
   let binaire = "";
   for (let i = 0; i < octets.length; i += 8192) binaire += String.fromCharCode(...octets.subarray(i, i + 8192));

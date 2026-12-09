@@ -1,0 +1,47 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { VueAnalystes, VueCopilote } from "@lystes/features/solutions/vision/VuesGestion";
+import { adresseCerveau } from "@lystes/features/solutions/vision/VisiteEquipes";
+
+export type BenefitPreviewKind = "product" | "brain" | "analysts" | "copilot";
+
+/** Aperçus de la section bénéfices, repris de Lystes AI et limités à la cosmétique. */
+export default function EcommerceBenefitPreview({ kind }: { kind: BenefitPreviewKind }) {
+  const root = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const brainUrl = useMemo(() => kind === "brain" ? adresseCerveau() : "", [kind]);
+
+  useEffect(() => {
+    const element = root.current;
+    const content = canvas.current;
+    if (!element || !content) return;
+    const resize = () => {
+      const scale = kind === "product"
+        ? Math.min(element.clientWidth / 1286, element.clientHeight / 962)
+        : element.clientWidth / 973;
+      content.style.transform = `scale(${scale})`;
+      content.style.left = kind === "product" ? `${(element.clientWidth - 1286 * scale) / 2}px` : "0px";
+      if (kind === "copilot") content.style.height = `${element.clientHeight / scale}px`;
+    };
+    resize();
+    const sizes = new ResizeObserver(resize);
+    sizes.observe(element);
+    const visibility = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.1 });
+    visibility.observe(element);
+    return () => { sizes.disconnect(); visibility.disconnect(); };
+  }, [kind]);
+
+  return <div ref={root} className="benefit-preview" data-benefit-preview={kind}>
+    <div ref={canvas} className="benefit-preview-canvas">
+      {visible && <>
+        {kind === "brain" && <iframe src={brainUrl} title="Le cerveau IA de votre marque cosmétique" allow="fullscreen" />}
+        {kind === "analysts" && <VueAnalystes cosmetique />}
+        {kind === "copilot" && <VueCopilote cosmetique />}
+        {kind === "product" && <iframe
+          src="/demo-eclose/index.html?landing=1&loop=1&v=20261209-benefices-cosmetiques"
+          title="Éclose Paris : fiche soin et conseil IA avant l’achat"
+        />}
+      </>}
+    </div>
+  </div>;
+}
