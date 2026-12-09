@@ -57,13 +57,13 @@ export default function EcommerceBenefitPreview({ kind }: { kind: BenefitPreview
               src: huileVideo.url,
               kind: "video",
               poster: huilePoster.url,
-              nom: "Huile corporelle<br>pour une peau éclatante",
-              desc: "Riche en oméga 6 et 9, cette huile renforce la barrière cutanée, retient l’hydratation et rend la peau plus souple.",
+              nom: "Cure beauté quotidienne<br>éclat et vitalité",
+              desc: "Une formule quotidienne de vitamines et minéraux qui soutient la peau de l’intérieur, en complément des soins appliqués.",
               prix: "",
               scenario: "eclose",
               conversation: [
                 { qui: "cliente", texte: "J’aimerais en savoir un peu plus sur le produit. Est-ce qu’il est bio ?" },
-                { qui: "agent", texte: "La fiche ne mentionne pas de certification bio. Riche en oméga 6 et 9, cette huile renforce la barrière cutanée et retient l’hydratation." },
+                { qui: "agent", texte: "La fiche ne mentionne pas de certification bio. Cette cure apporte des vitamines et des minéraux qui soutiennent la peau de l’intérieur." },
               ],
               photo,
             }, window.location.origin);

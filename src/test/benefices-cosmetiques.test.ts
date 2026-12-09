@@ -50,6 +50,15 @@ describe("bénéfices IA cosmétiques", () => {
     expect(apercus).toContain('qui: "agent"');
   });
 
+  it("nomme et décrit le produit montré dans la vidéo", () => {
+    expect(apercus).toContain('nom: "Cure beauté quotidienne<br>éclat et vitalité"');
+    expect(apercus).toContain(
+      'desc: "Une formule quotidienne de vitamines et minéraux qui soutient la peau de l’intérieur, en complément des soins appliqués."',
+    );
+    expect(apercus).not.toContain("Huile corporelle");
+    expect(apercus).not.toContain("oméga 6 et 9");
+  });
+
   it("remplace la photo du produit par sa vidéo", () => {
     expect(apercus).toContain('kind: "video"');
     expect(apercus).toContain("src: huileVideo.url");

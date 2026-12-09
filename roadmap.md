@@ -28,3 +28,4 @@
 - [x] Bénéfices IA : rétablir les largeurs variées sur mobile, les points de navigation, la hauteur commune de 379 px et la conversation animée de la fiche produit ; vérifié à 393 px et 1440 px, tests verts.
 - [x] Photos d’avis : remplacer les six emplacements par les quatre photos Lystes AI téléversées (crème corps, exfoliant, huile corps et gommage), avec les répétitions prévues par le défilement ; chargement vérifié à 375 et 1440 px, tests verts.
 - [x] 09/12/2026 : fiche produit des bénéfices — la photo du produit laisse place à sa vidéo en boucle sans son (image d'attente, fixe en animation réduite) ; vérifié à l'écran et par test. Ouvert : l'étiquette « Seed · seed.com » visible sur le pot, en attente de la décision de JP.
+- [x] 09/12/2026 : fiche produit des bénéfices — le texte suit la vidéo : « Cure beauté quotidienne — éclat et vitalité » et sa description, réponse de l'agent alignée ; vérifié à 393 et 1440 px, tests verts.
