@@ -24,3 +24,4 @@
 - [x] Photos Cléa : remplacer toutes les photos Cléa Skincare restantes par les photos fournies (gabarit des pages Agents IA et accueil, étape packaging des étapes de l'accueil et /tarifs) ; aucune photo Cléa restante sur les deux pages, test des étapes vert.
 - [x] Accueil mobile : hauteur du carrousel de salons réduite, plus d'espace blanc sous la photo (vignette vidéo posée sur la photo au lieu d'empiler dessous) ; vérifié à 393 px et 1440 px.
 - [x] Accueil : l’ancien carrousel « De combien augmenterait… » est remplacé par « Ce qu’apporte concrètement Biolystes AI à votre marque » ; 11 cartes exclusivement cosmétiques, sans Cléa ni contenu mode, quatre grands aperçus et navigation vérifiés à 393 et 1440 px, tests verts.
+- [x] 09/12/2026 : bloc « Notre vision » — libellé « NOTRE VISION » en petit surtitre au-dessus du grand titre en Instrument Serif, tailles responsives (393/375/1440 vérifiés).

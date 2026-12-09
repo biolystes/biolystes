@@ -13,10 +13,10 @@ const IMAGES = [
 const CSS = `
 .nv{width:100%;overflow:hidden;font-family:Inter,sans-serif;color:#121212}
 .nv-wrap{max-width:1400px;margin:0 auto;padding:clamp(4rem,2rem + 6vw,8rem) 24px 0}
-.nv-two{display:grid;grid-template-columns:1fr;gap:1.5rem}
-@media (min-width:900px){.nv-two{grid-template-columns:1fr 1.35fr;gap:3rem}}
-.nv .nv-t{margin:0;font-family:Inter,sans-serif;font-weight:400;font-size:45px;line-height:1.05;letter-spacing:-.02em;color:#121212}
+.nv .nv-t{margin:0;font-family:Inter,sans-serif;font-weight:400;font-size:clamp(1.75rem,1.25rem + 2.2vw,3.1rem);line-height:1.08;letter-spacing:-.015em;color:#121212}
 .nv .nv-t i,.nv .nv-t em{font-style:italic}
+.nv h2.nv-t{margin:0 0 .9rem;font-size:.75rem;font-weight:500;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:#5a5a5a}
+.nv h3.nv-t{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:0;line-height:1.12}
 .nv .nv-p{margin:1.5rem 0 0;max-width:46rem;font-size:clamp(1rem,.9rem + .4vw,1.25rem);line-height:1.6;color:#121212}
 .nv-pin{display:flex;overflow-x:auto;padding:clamp(2rem,1rem + 3vw,4rem) 0;scrollbar-width:none}
 .nv-pin::-webkit-scrollbar{display:none}
@@ -32,12 +32,10 @@ export function NotreVision() {
       <div className="nv-wrap">
         <div className="nv-two">
           <h2 className="nv-t">Notre <i>vision</i></h2>
-          <div>
-            <h3 className="nv-t">Chaque projet devient une <em>marque</em>.</h3>
-            <p className="nv-p">
-              Biolystes imagine un monde où lancer sa marque de cosmétiques n'est plus réservé à ceux qui ont un laboratoire, un stock et des années devant eux. Une idée, une communauté, une envie suffisent : nous apportons les produits, l'identité, la boutique et l'accompagnement pour la faire vivre.
-            </p>
-          </div>
+          <h3 className="nv-t">Chaque projet devient une <em>marque</em>.</h3>
+          <p className="nv-p">
+            Biolystes imagine un monde où lancer sa marque de cosmétiques n'est plus réservé à ceux qui ont un laboratoire, un stock et des années devant eux. Une idée, une communauté, une envie suffisent : nous apportons les produits, l'identité, la boutique et l'accompagnement pour la faire vivre.
+          </p>
         </div>
       </div>
       <div className="nv-pin">
