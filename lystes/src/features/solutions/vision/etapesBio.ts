@@ -101,9 +101,7 @@ export const ENTETE_BIO = {
      ainsi sur deux lignes ; JP, 14/10/2026). */
   probleme: ["Votre gamme cosmétique[ bio & végane], ", "sans stock", " en\u00a010\u00a0jours."] as const,
   texte:
-    "Pour obtenir une formulation d’excellence, les laboratoires imposent des stocks massifs et des délais de 7 à 9\u00a0mois. " +
-    "Conséquence\u00a0: votre capital reste immobilisé dans le stock au détriment du marketing, et vous perdez une année dans la construction de votre crédibilité.\u00a0" +
-    "Biolystes supprime ces\u00a0contraintes.",
+    "Biolystes vous permet de lancer votre propre marque de cosmétiques bio et véganes, clé en main, sans stock ni logistique. Nous vous accompagnons à chaque étape : le choix de vos produits, la création de votre marque, votre boutique en ligne, vos contenus pour les réseaux, jusqu'à l'envoi des commandes à vos clientes.",
   /* Une ligne chacun à 375 px, une icône au trait devant ; la réponse au
      titre en premier. */
   icones: [PackageX, FlaskConical, ShieldCheck] as LucideIcon[],
