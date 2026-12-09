@@ -3,8 +3,9 @@ import { useTranslation } from "react-i18next";
 import { getJsxT } from "@lystes/i18n/jsx-locale";
 
 /**
- * Destination du bouton « Découvrez » du bandeau (JP, 07/12/2026).
- * Le bandeau ne copie plus rien : il ouvre le diagnostic Lystes AI.
+ * Destination du bouton « Tester notre IA » du bandeau (JP, 07/12/2026 ;
+ * libellé changé le 09/12/2026). Le bandeau ne copie plus rien : il ouvre le
+ * diagnostic Lystes AI.
  */
 const LIEN_DIAGNOSTIC = "https://lystes.ai/diagnostics";
 
@@ -40,11 +41,11 @@ export function TopBar() {
           href={LIEN_DIAGNOSTIC}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${t("Découvrez")} ${LIEN_DIAGNOSTIC}`}
+          aria-label={`${t("Tester notre IA")} ${LIEN_DIAGNOSTIC}`}
           className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-neutral-950 px-2 py-1.5 text-[9px] font-semibold leading-none text-white transition-colors hover:bg-neutral-950/90 sm:px-[11px] sm:py-2 sm:text-[10px]"
         >
           <ArrowUpRight className="h-2.5 w-2.5" strokeWidth={2} />
-          {t("Découvrez")}
+          {t("Tester notre IA")}
         </a>
       </div>
     </div>
