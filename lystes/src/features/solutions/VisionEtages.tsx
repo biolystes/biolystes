@@ -2822,7 +2822,7 @@ const CSS = `
 }
 @media (max-width:720px){
   .lyv .lyv-titre{ font-size:24px; line-height:1.15; }
-  .lyv-chapeau{ font-size:14px; line-height:1.6; }
+  .lyv-chapeau{ font-size:11px; line-height:1.6; }
   .lyv .lyv-accroche{ font-size:27px; }
   .lyv-s-chapeau{ font-size:15px; }
   .lyv-benefices li{ font-size:16px; white-space:normal; }
