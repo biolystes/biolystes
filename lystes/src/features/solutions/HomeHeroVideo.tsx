@@ -981,7 +981,7 @@ const CSS = `
 .lyh-chip img{ opacity:0; transition:opacity 500ms; }
 .lyh-chip img.on{ opacity:1; }
 .lyh-aitag{ position:absolute; top:-3px; right:-3px; z-index:5; background:#194cff; color:#fff; font-size:7px; font-weight:600; padding:3px 3px; border-radius:6px; letter-spacing:1px; text-transform:uppercase; }
-@media (max-width:850px){ .lyh-chip{ width:26px; height:26px; border-width:2px; border-radius:6px; } .lyh-chip.second{ margin-left:-8px; } .lyh-chips{ margin:0 2px; } .lyh-aitag{ font-size:7px; padding:1px 4px; } }
+@media (max-width:850px){ .lyh-chip{ width:26px; height:26px; border-width:2px; border-radius:6px; } .lyh-chip.second{ margin-left:-8px; } .lyh-chips{ margin:0 2px 0 8px; } .lyh-aitag{ font-size:7px; padding:1px 4px; } }
 
  /* 560 px au plus : les deux boutons tiennent sur une ligne, le champ d'essai
     passe à la ligne suivante. Sans cette borne, le bouton Shopify poussait
