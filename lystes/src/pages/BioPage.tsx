@@ -103,10 +103,10 @@ export function HomeExperienceCarousel() {
 }
 
 /* JP, 14/10/2026 : le bouton catalogue devient partout « Prendre
-   rendez-vous », « et le second bouton s'inscrire ». Bouton plein : le
-   rendez-vous ; bouton à contour : l'inscription de l'espace client. */
+   rendez-vous ». JP, 09/12/2026 : le second bouton « S'inscrire » est retiré
+   des blocs de l'accueil, seul le rendez-vous reste. Bouton plein : le
+   rendez-vous. */
 const CTA_URL = "https://biolystes.pro/rdv";
-const INSCRIPTION_URL = "https://biolystes.pro/inscription";
 /* Wirtzkin (JP, 14/10/2026, retouche Lovable sur biolystes.com) : fichiers
    du projet Lovable de biolystes.com, servis par son adresse. */
 const wirtzkinCentre = { url: "https://www.biolystes.com/__l5e/assets-v1/f10ac6cf-d682-457d-8cdb-8f8e1cc4c042/wirtzkin-centre.png" };
@@ -922,10 +922,6 @@ export default function DecouvertePage() {
             className="mt-10 flex flex-wrap justify-center gap-4">
             <a href={CTA_URL} target="_blank" rel="noopener noreferrer" className="btn-startup">
               <span>Prendre rendez-vous</span>
-              <span className="arrow-circle"><ArrowRight className="w-3.5 h-3.5" /></span>
-            </a>
-            <a href={INSCRIPTION_URL} target="_blank" rel="noopener noreferrer" className="btn-outline">
-              <span>S’inscrire</span>
               <span className="arrow-circle"><ArrowRight className="w-3.5 h-3.5" /></span>
             </a>
           </motion.div>
