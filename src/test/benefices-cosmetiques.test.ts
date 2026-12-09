@@ -50,6 +50,25 @@ describe("bénéfices IA cosmétiques", () => {
     expect(apercus).toContain('qui: "agent"');
   });
 
+  it("remplace la photo du produit par sa vidéo", () => {
+    expect(apercus).toContain('kind: "video"');
+    expect(apercus).toContain("src: huileVideo.url");
+    expect(apercus).toContain("poster: huilePoster.url");
+    expect(apercus).not.toContain("kind: \"image\"");
+    for (const pointer of [
+      "src/assets/huile-corporelle-video.mp4.asset.json",
+      "src/assets/huile-corporelle-poster.jpg.asset.json",
+    ]) {
+      const asset = JSON.parse(readFileSync(pointer, "utf8"));
+      expect(asset.url).toMatch(/^\/__l5e\/assets-v1\//);
+    }
+    /* La démo pose l'image d'attente et reste fixe en animation réduite. */
+    const demo = readFileSync("public/demo-eclose-benefices/eclose.js", "utf8");
+    expect(demo).toContain("el.poster = d.poster");
+    expect(demo).toContain("prefers-reduced-motion: reduce");
+    expect(demo).toContain("autoplay: !reduit");
+  });
+
   it("utilise les quatre photos d’avis fournies depuis Lystes AI", () => {
     const avis = html.split('<div class="wf wf-avis">')[1]?.split('<h4>')[0] ?? "";
     for (const photo of ["avis-creme-corps.webp", "avis-exfoliant.webp", "avis-huile-corps.webp", "avis-gommage.webp"]) {

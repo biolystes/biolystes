@@ -237,10 +237,14 @@ window.addEventListener("message", (e) => {
   }
   const ancien = document.querySelector(".galerie .packshot");
   if (!ancien) return;
+  /* 09/12/2026 : une vidéo garde son image d'attente, ne flotte pas par-dessus
+     son propre mouvement, et reste fixe si l'animation réduite est demandée. */
+  const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const el = d.kind === "video"
-    ? Object.assign(document.createElement("video"), { src: d.src, autoplay: true, muted: true, loop: true, playsInline: true })
+    ? Object.assign(document.createElement("video"), { src: d.src, autoplay: !reduit, muted: true, loop: !reduit, playsInline: true, preload: "metadata" })
     : Object.assign(document.createElement("img"), { src: d.src, alt: "" });
-  el.className = ancien.className;
+  if (d.kind === "video" && typeof d.poster === "string") el.poster = d.poster;
+  el.className = d.kind === "video" ? "packshot" : ancien.className;
   const aria = ancien.getAttribute("aria-label");
   if (aria) el.setAttribute("aria-label", aria);
   ancien.replaceWith(el);

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { VueCopilote } from "@lystes/features/solutions/vision/VuesGestion";
 import { adresseCerveau } from "@lystes/features/solutions/vision/VisiteEquipes";
+import huileVideo from "@/assets/huile-corporelle-video.mp4.asset.json";
+import huilePoster from "@/assets/huile-corporelle-poster.jpg.asset.json";
 import BeneficesAnalystes from "./BeneficesAnalystes";
 
 export type BenefitPreviewKind = "product" | "brain" | "analysts" | "copilot";
@@ -45,14 +47,16 @@ export default function EcommerceBenefitPreview({ kind }: { kind: BenefitPreview
         {kind === "analysts" && <BeneficesAnalystes />}
         {kind === "copilot" && <VueCopilote cosmetique />}
         {kind === "product" && <iframe
-          src="/demo-eclose-benefices/index.html?landing=1&loop=1&v=20261209-conversation"
+          src="/demo-eclose-benefices/index.html?landing=1&loop=1&v=20261209-video"
           title="Éclose Paris : fiche soin et conversation IA avant l’achat"
           onLoad={(event) => {
             const photo = "/demo-eclose/img/produit.webp";
             event.currentTarget.contentWindow?.postMessage({
               type: "lh-media",
-              src: photo,
-              kind: "image",
+              /* 09/12/2026 : la photo du produit laisse place à sa vidéo, en boucle et sans son. */
+              src: huileVideo.url,
+              kind: "video",
+              poster: huilePoster.url,
               nom: "Huile corporelle<br>pour une peau éclatante",
               desc: "Riche en oméga 6 et 9, cette huile renforce la barrière cutanée, retient l’hydratation et rend la peau plus souple.",
               prix: "",
