@@ -45,8 +45,25 @@ export default function EcommerceBenefitPreview({ kind }: { kind: BenefitPreview
         {kind === "analysts" && <BeneficesAnalystes />}
         {kind === "copilot" && <VueCopilote cosmetique />}
         {kind === "product" && <iframe
-          src="/demo-eclose/index.html?landing=1&loop=1&v=20261209-benefices-cosmetiques"
-          title="Éclose Paris : fiche soin et conseil IA avant l’achat"
+          src="/demo-eclose-benefices/index.html?landing=1&loop=1&v=20261209-conversation"
+          title="Éclose Paris : fiche soin et conversation IA avant l’achat"
+          onLoad={(event) => {
+            const photo = "/demo-eclose/img/produit.webp";
+            event.currentTarget.contentWindow?.postMessage({
+              type: "lh-media",
+              src: photo,
+              kind: "image",
+              nom: "Huile corporelle<br>pour une peau éclatante",
+              desc: "Riche en oméga 6 et 9, cette huile renforce la barrière cutanée, retient l’hydratation et rend la peau plus souple.",
+              prix: "",
+              scenario: "eclose",
+              conversation: [
+                { qui: "cliente", texte: "J’aimerais en savoir un peu plus sur le produit. Est-ce qu’il est bio ?" },
+                { qui: "agent", texte: "La fiche ne mentionne pas de certification bio. Riche en oméga 6 et 9, cette huile renforce la barrière cutanée et retient l’hydratation." },
+              ],
+              photo,
+            }, window.location.origin);
+          }}
         />}
       </>}
     </div>

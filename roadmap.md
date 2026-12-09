@@ -25,3 +25,5 @@
 - [x] Accueil mobile : hauteur du carrousel de salons réduite, plus d'espace blanc sous la photo (vignette vidéo posée sur la photo au lieu d'empiler dessous) ; vérifié à 393 px et 1440 px.
 - [x] Accueil : l’ancien carrousel « De combien augmenterait… » est remplacé par « Ce qu’apporte concrètement Biolystes AI à votre marque » ; 11 cartes exclusivement cosmétiques, sans Cléa ni contenu mode, quatre grands aperçus et navigation vérifiés à 393 et 1440 px, tests verts.
 - [x] 09/12/2026 : bloc « Notre vision » — libellé « NOTRE VISION » en petit surtitre au-dessus du grand titre en Instrument Serif, tailles responsives (393/375/1440 vérifiés).
+- [x] Bénéfices IA : rétablir les largeurs variées sur mobile, les points de navigation, la hauteur commune de 379 px et la conversation animée de la fiche produit ; vérifié à 393 px et 1440 px, tests verts.
+- [ ] Photos d’avis : remplacer les visuels actuels par les photos exactes de Lystes AI — en attente de leur téléversement, le transfert direct depuis l’autre projet est refusé (403).

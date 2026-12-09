@@ -34,10 +34,20 @@ describe("bénéfices IA cosmétiques", () => {
     expect(styles).toContain("--muted:240 9% 98%");
   });
 
-  it("reprend les dimensions mobiles du carrousel Lystes AI", () => {
-    expect(montage).toContain("width: calc(100vw - 48px); flex-basis: calc(100vw - 48px)");
-    expect(montage).toContain("aspect-ratio: 973 / 616");
-    expect(montage).toContain("padding: 12px; scroll-snap-align: start");
+  it("garde des largeurs variées, les points et une hauteur commune sur mobile", () => {
+    expect(styles).toContain("width:625.82px;flex-basis:625.82px");
+    expect(styles).toContain("width:calc(379px * 1286 / 962 + 36px)");
+    expect(montage).not.toContain("width: calc(100vw - 48px)");
+    expect(montage).not.toContain("aspect-ratio: 973 / 616");
+    expect(montage).not.toContain(".cartes6-dots { display: none");
+  });
+
+  it("monte la fiche produit avec son animation de conversation", () => {
+    expect(apercus).toContain("/demo-eclose-benefices/index.html?landing=1&loop=1");
+    expect(apercus).toContain('type: "lh-media"');
+    expect(apercus).toContain("conversation: [");
+    expect(apercus).toContain('qui: "cliente"');
+    expect(apercus).toContain('qui: "agent"');
   });
 
   it("utilise le tableau de bord actuel avec des diagnostics, sans essayages", () => {

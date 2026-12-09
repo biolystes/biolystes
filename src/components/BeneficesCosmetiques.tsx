@@ -38,7 +38,6 @@ export default function BeneficesCosmetiques() {
           color: var(--ink-soft) !important;
         }
         .benefices-cosmetiques .cartes6 > div > a { display: none !important; }
-        .blocs-secteur .benefices-cosmetiques .cartes6 h4 { font-size: 12.5px; }
         @media (max-width: 767px) {
           .blocs-secteur .benefices-cosmetiques #agents-biolystes > .reveal {
             padding: 84px 0 28px !important;
@@ -46,33 +45,8 @@ export default function BeneficesCosmetiques() {
           .blocs-secteur .benefices-cosmetiques #agents-biolystes > .reveal h2 {
             font-size: 36px !important;
           }
-          /* Réglages du carrousel mobile repris de home-mobile.css (Lystes AI). */
-          .benefices-cosmetiques .cartes6 {
-            gap: 12px; padding-inline: 16px; scroll-padding-inline: 16px;
-            overscroll-behavior-x: contain;
-          }
-          .benefices-cosmetiques-montage .benefices-cosmetiques .cartes6 > div {
-            --home-benefit-height: clamp(220px, 68vw, 280px);
-            width: calc(100vw - 48px); flex-basis: calc(100vw - 48px);
-            min-width: 0; padding: 12px; scroll-snap-align: start;
-          }
-          .benefices-cosmetiques .cartes6 > div > .wf,
-          .benefices-cosmetiques .cartes6 .wf-media,
-          .benefices-cosmetiques .cartes6 .wf-portfolio,
-          .benefices-cosmetiques .cartes6 .wf-avis,
-          .benefices-cosmetiques .cartes6 .wf-split3,
-          .benefices-cosmetiques .cartes6 .benefit-preview,
-          .benefices-cosmetiques #benefit-copilot-slot > .benefit-preview,
-          .benefices-cosmetiques #benefit-copilot-slot {
-            height: var(--home-benefit-height); flex: 0 0 var(--home-benefit-height);
-          }
-          .benefices-cosmetiques .benefit-preview[data-benefit-preview="brain"],
-          .benefices-cosmetiques .benefit-preview[data-benefit-preview="analysts"] {
-            height: auto; aspect-ratio: 973 / 616; flex: 0 0 auto;
-          }
-          .benefices-cosmetiques .cartes6 > .carte-essayage-large > .wf-media { padding: 16px; }
-          .benefices-cosmetiques .cartes6 h4 { overflow-wrap: anywhere; }
-          .benefices-cosmetiques .cartes6-dots { display: none; }
+          /* Les cartes gardent leurs largeurs distinctes et leur hauteur de
+             379 px sur téléphone ; les points restent disponibles. */
         }
       `}</style>
       <div dangerouslySetInnerHTML={{ __html: bloc }} />
