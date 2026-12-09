@@ -1,3 +1,5 @@
+/* Couleurs des aperçus reprises de la page d'accueil Lystes AI. */
+.benefices-cosmetiques{--background:0 0% 100%;--foreground:0 0% 11%;--muted:240 9% 98%;--muted-foreground:0 0% 53%;--secondary:240 9% 98%;--secondary-foreground:0 0% 11%;--border:0 0% 93%;--gestion-pistache:83 70% 86%;--gestion-chart:98 43% 48%}
 .benefit-preview{position:relative;width:100%;height:379px;overflow:hidden;background:hsl(var(--muted));border:0;border-radius:8px;isolation:isolate}
 .benefit-preview-canvas{position:absolute;top:0;left:0;width:973px;height:616px;transform-origin:0 0;overflow:hidden;color:hsl(var(--foreground));background:hsl(var(--background));font-family:'Bricolage Grotesque',sans-serif}
 .benefit-preview-canvas>iframe{width:973px;height:616px;border:0;display:block}

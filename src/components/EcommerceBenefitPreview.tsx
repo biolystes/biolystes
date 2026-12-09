@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { VueAnalystes, VueCopilote } from "@lystes/features/solutions/vision/VuesGestion";
+import { VueCopilote } from "@lystes/features/solutions/vision/VuesGestion";
 import { adresseCerveau } from "@lystes/features/solutions/vision/VisiteEquipes";
+import BeneficesAnalystes from "./BeneficesAnalystes";
 
 export type BenefitPreviewKind = "product" | "brain" | "analysts" | "copilot";
 
@@ -9,7 +10,13 @@ export default function EcommerceBenefitPreview({ kind }: { kind: BenefitPreview
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const brainUrl = useMemo(() => kind === "brain" ? adresseCerveau() : "", [kind]);
+  const brainUrl = useMemo(() => {
+    if (kind !== "brain") return "";
+    return adresseCerveau().replace(
+      "/cerveau-carte/index.html",
+      "/cerveau-carte-benefices/index.html?tour=1&visite=pistache",
+    );
+  }, [kind]);
 
   useEffect(() => {
     const element = root.current;
@@ -35,7 +42,7 @@ export default function EcommerceBenefitPreview({ kind }: { kind: BenefitPreview
     <div ref={canvas} className="benefit-preview-canvas">
       {visible && <>
         {kind === "brain" && <iframe src={brainUrl} title="Le cerveau IA de votre marque cosmétique" allow="fullscreen" />}
-        {kind === "analysts" && <VueAnalystes cosmetique />}
+        {kind === "analysts" && <BeneficesAnalystes />}
         {kind === "copilot" && <VueCopilote cosmetique />}
         {kind === "product" && <iframe
           src="/demo-eclose/index.html?landing=1&loop=1&v=20261209-benefices-cosmetiques"
