@@ -166,7 +166,7 @@ const BIO_HERO: HeroVariante = {
   /* 13/10/2026 (JP, capture de référence) : surtitre court. */
   eyebrow: "Mise en place en 10 jours ouvrés",
   /* Sans deux-points (JP, 13/10/2026). */
-  titre: "Lancez votre marque\ncosmétique bio et végane",
+  titre: "Lancez votre marque\ncosmétique \n bio et végane",
   phrases: [
     "soins du visage",
     "soins anti-âge",
