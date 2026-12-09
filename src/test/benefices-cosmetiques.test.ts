@@ -50,6 +50,15 @@ describe("bénéfices IA cosmétiques", () => {
     expect(apercus).toContain('qui: "agent"');
   });
 
+  it("utilise les quatre photos d’avis fournies depuis Lystes AI", () => {
+    const avis = html.split('<div class="wf wf-avis">')[1]?.split('<h4>')[0] ?? "";
+    for (const photo of ["avis-creme-corps.webp", "avis-exfoliant.webp", "avis-huile-corps.webp", "avis-gommage.webp"]) {
+      expect(avis).toContain(photo);
+    }
+    expect(avis.match(/<img /g)).toHaveLength(6);
+    expect(avis).not.toContain("/images/clients/valthea-");
+  });
+
   it("utilise le tableau de bord actuel avec des diagnostics, sans essayages", () => {
     expect(analystes).toContain("vg-analystes-accueil");
     expect(analystes).toContain("Biolystes AI · démonstration");
