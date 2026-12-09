@@ -33,9 +33,9 @@ export function NotreVision() {
         <div className="nv-two">
           <h2 className="nv-t">Notre <i>vision</i></h2>
           <div>
-            <h3 className="nv-t">Chaque visiteur <em>accompagné</em>.</h3>
+            <h3 className="nv-t">Chaque projet devient une <em>marque</em>.</h3>
             <p className="nv-p">
-              Biolystes imagine un monde où aucune fiche produit n'est laissée sans réponse, où chaque client est guidé, rassuré et converti par une équipe IA à l'image de la marque. Le conseil, l'essayage, la photo, l'après-vente : une équipe entière derrière chaque produit.
+              Biolystes imagine un monde où lancer sa marque de cosmétiques n'est plus réservé à ceux qui ont un laboratoire, un stock et des années devant eux. Une idée, une communauté, une envie suffisent : nous apportons les produits, l'identité, la boutique et l'accompagnement pour la faire vivre.
             </p>
           </div>
         </div>
