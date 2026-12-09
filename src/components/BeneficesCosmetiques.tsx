@@ -27,6 +27,11 @@ export default function BeneficesCosmetiques() {
       <style>{stylesVues}</style>
       <style>{stylesApercus}</style>
       <style>{`
+        /* Le scanner garde les proportions de sa photo (jamais étiré). */
+        .benefices-cosmetiques #diagnostic-facemesh-slot canvas {
+          width: auto !important; height: auto !important;
+          max-width: 100% !important; max-height: 100% !important;
+        }
         .blocs-secteur .benefices-cosmetiques #agents-biolystes > .reveal h2 {
           font-size: clamp(36px, 5vw, 56px) !important;
           font-weight: 300 !important;
