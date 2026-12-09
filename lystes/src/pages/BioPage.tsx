@@ -157,7 +157,7 @@ const FIL_CONCEPT: MsgFil[] = [
    sur l’accueil, et un seul renvoi y mène plus bas. Les fins du titre sont
    les gammes réellement présentes au catalogue du laboratoire (moisson du
    10/10/2026) ; le parfum n’y figure pas, il n’est donc pas annoncé. */
-const BIO_HERO = (onProjet: (projet: string) => void): HeroVariante => ({
+const BIO_HERO: HeroVariante = {
   /* La conversation sur la vidéo, comme sur l'accueil (JP, 13/10/2026) ; elle
      n'est plus un bloc à part dans la section Catalogue. */
   fil: { messages: FIL_CONCEPT, agent: AGENT_SELECTION },
@@ -188,22 +188,16 @@ const BIO_HERO = (onProjet: (projet: string) => void): HeroVariante => ({
   voile: "linear-gradient(100deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.40) 45%, rgba(0,0,0,.12) 100%)",
   voileMobile: "linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 50%, rgba(0,0,0,.18) 100%)",
   cta: { label: "Prendre rendez-vous", labelCourt: "Rendez-vous", href: CTA_URL, externe: true },
-  /* 13/10/2026 (JP) : un champ de projet, plus une recherche de produits.
-     Le texte part au conseiller de sélection, dans l’orbital du widget. */
-  champ: {
-    placeholder: "Décrivez votre projet…",
-    placeholderCourt: "Votre projet…",
-    bouton: "Recevoir ma sélection",
-    boutonCourt: "Sélection",
-    onSubmit: onProjet,
-  },
+  /* 09/12/2026 (JP, capture annotée) : le champ « Votre projet… » et son
+     bouton « Sélection » sont retirés du héros. Il ne reste que le bouton
+     de rendez-vous, calé à gauche. */
   liens: [
     { label: "Certifié Bio & Végan", href: "#section-qualite", icone: { paths: ["M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z", "M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"] } },
     { label: "Conforme au règlement CE 1223/2009", href: "#section-qualite", icone: { paths: ["M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"] } },
     { label: "Lancement Rapide", href: "#section-comprend", ordiSeulement: true, icone: { paths: ["M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"] } },
   ],
   texte: "Pas de stock à acheter, pas de minimum de commande. On prend tout en charge de A à Z.",
-});
+};
 const productImages = [productBox, product235th1, product235th2, product235th3];
 
 function ProductImageCycler() {
@@ -608,10 +602,7 @@ export default function DecouvertePage() {
   };
 
   const [recherche, setRecherche] = useState("");
-  /* « Recevoir ma sélection » mène désormais à la prise de rendez-vous. */
-  const heroVariante = BIO_HERO(() => {
-    window.location.href = CTA_URL;
-  });
+  const heroVariante = BIO_HERO;
 
   return (
     <div className="bio-scope min-h-screen bg-background overflow-x-hidden">

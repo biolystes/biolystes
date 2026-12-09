@@ -585,6 +585,9 @@ ${variante.ctaClair ? `.lyh--variante .lyh-btn-black{ background:#fff; color:#00
   /* Sans champ (/crea), le bouton seul garde toute la largeur. */
   .lyh.lyh--variante .lyh-btns--seul .lyh-btn-black{ flex:1 1 auto; padding:0 8px 0 22px; font-size:14px; }
   .lyh.lyh--variante .lyh-btns--seul .lyh-btn-black .lyh-cta-l{ display:inline; } .lyh.lyh--variante .lyh-btns--seul .lyh-btn-black .lyh-cta-s{ display:none; }
+  /* 09/12/2026 (JP, biolystes.com) : sur l'accueil, le bouton seul reste à sa
+     largeur, calé à gauche, au lieu de s'étaler sur toute la rangée. */
+  .lyh.lyh--bio .lyh-btns--seul .lyh-btn-black{ flex:0 0 auto; width:auto; }
   .lyh.lyh--variante .lyh-lien-shopify{ font-size:14px; gap:8px; }
   .lyh.lyh--variante .lyh-btn-logo{ width:16px; height:16px; }
   /* Preuves empilées, sur la marge du titre. */
