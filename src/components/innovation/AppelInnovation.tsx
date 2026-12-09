@@ -1,5 +1,7 @@
 /* La section « Toujours plus d’innovation » de l’accueil de biolystes.com
-   (JP, 14/10/2026), qui mène à /innovation. Posée après les blocs de
+   (JP, 14/10/2026). Son bouton ouvre lystes.ai dans une nouvelle page
+   (JP, 09/12/2026) : la destination est donc une adresse absolue, traitée
+   comme un lien sortant par LienEntree. Posée après les blocs de
    l’accueil qui parlent du site et des agents IA (BlocsAccueilSecteur), par un
    écart voulu : l’accueil est recopié de lystes.ai/bio (sync.py), l’insertion
    est réappliquée à chaque alignement par ecarts_voulus.py (voir
@@ -11,7 +13,7 @@
    14/10/2026). La section reflétait ce scanner, faute de pouvoir lancer un
    second MediaPipe. */
 import { useEffect, useRef, useState } from "react";
-import { Link as LienSite } from "react-router-dom";
+import { LienEntree } from "@/components/MenuGroupes";
 import { motion } from "framer-motion";
 import { ArrowRight, CalendarHeart, QrCode, ScanFace, type LucideIcon } from "lucide-react";
 import EnteteSection from "@lystes/components/bio/EnteteSection";
@@ -128,10 +130,10 @@ export default function AppelInnovation() {
         </div>
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}
           className="mt-10 flex flex-wrap justify-center gap-4">
-          <LienSite to="/innovation" className="btn-startup">
+          <LienEntree to="https://lystes.ai" className="btn-startup">
             <span>Découvrir nos innovations</span>
             <span className="arrow-circle"><ArrowRight className="w-3.5 h-3.5" /></span>
-          </LienSite>
+          </LienEntree>
         </motion.div>
       </div>
     </section>
