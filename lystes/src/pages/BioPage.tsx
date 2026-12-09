@@ -853,10 +853,6 @@ export default function DecouvertePage() {
               <span>Prendre rendez-vous</span>
               <span className="arrow-circle"><ArrowRight className="w-3.5 h-3.5" /></span>
             </a>
-            <a href={INSCRIPTION_URL} target="_blank" rel="noopener noreferrer" className="btn-outline">
-              <span>S’inscrire</span>
-              <span className="arrow-circle"><ArrowRight className="w-3.5 h-3.5" /></span>
-            </a>
           </motion.div>
         </div>
       </section>
