@@ -248,7 +248,7 @@ export function Header({ minimal = false, overlay = false, topBar }: HeaderProps
                   light ? "bg-white text-black" : "bg-black text-white"
                 }`}
               >
-                Rendez-vous
+                Prendre rdv
               </a>
               </>
             )}
