@@ -1,7 +1,6 @@
 /* /tarifs : page privée, non indexée et protégée par le mot de passe du catalogue.
    Gamme validée par JP le 12/12/2026 : Standard, IA et Premium, tous avec e-commerce.
-   Standard et IA conservent leurs modalités. Premium affiche seulement le prix
-   et les prestations confirmées, sans inventer abonnement, produits ni échéancier.
+   Premium reprend IA avec ses trois versements approuvés.
    Les prix viennent de src/data/offres.ts, les prestations publiques de
    src/data/offres-publiques.ts. Les contrats historiques ne sont pas modifiés. */
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
@@ -99,10 +98,7 @@ const achat = (cle: PackAchat["cle"], nom: string, contenu: string, abonnementTe
 const ACHATS: Offre[] = [
   achat("standard", "Pack Standard", "4 designs de produits + site complet + expert dédié", ABONNEMENT_DEMARRE_SITE + " Ce que ça vous donne : hébergement, livraisons, référencement, support et sécurité, sans minimum de commande."),
   achat("ia", "Pack IA", "8 designs de produits, blog IA, feed Instagram IA et notre suite de solutions IA", ABONNEMENT_DEMARRE_SITE + " Ce que ça vous donne : tout le Standard, le feed Instagram, notre suite de solutions IA et un journaliste IA qui écrit chaque mois les articles que vous demandez, sur vos sujets, sans minimum de commande."),
-  { cle: "premium", slug: "premium", nom: "Pack Premium", comprend: [...PRESTATIONS_PREMIUM],
-    contenu: "Un écosystème pour lancer une marque crédible, renforcer sa visibilité et développer sa présence digitale",
-    total: PACK_PREMIUM.prix, totalTitre: "Total du Pack Premium", mensuel: null,
-    mensuelTitre: "Les modalités de votre accompagnement", mensuelTexte: "Nombre de produits, abonnement et échéancier à confirmer lors de votre rendez-vous.", etapes: [] },
+  { ...achat("premium", "Pack Premium", "8 designs de produits, tout le Pack IA et les prestations Premium", ABONNEMENT_DEMARRE_SITE + " Tout le Pack IA et les prestations Premium."), comprend: [...COMPREND.ia, ...PRESTATIONS_PREMIUM] },
 ];
 
 /* Payer sur plusieurs mois (location avec option d'achat au contrat ; le mot
@@ -405,25 +401,25 @@ function FilInstagram() {
    compris, un tiret quand ça ne l'est pas. Les montants sont permis ici :
    la page /tarifs est l'exception voulue à la règle « aucun prix en ligne »
    (voir l'en-tête du fichier). Les règles produits viennent de
-   src/data/offres.ts ; les modalités Premium restent à confirmer. */
+   src/data/offres.ts ; Premium reprend les bénéfices IA. */
 type Cellule = string | boolean;
 const PACKS = ["Standard", "IA", "Premium"];
 const GROUPES: { titre: string; lignes: { icone: LucideIcon; label: string; valeurs: Cellule[] }[] }[] = [
   { titre: "Vos produits", lignes: [
-    { icone: PenTool, label: "Designs de produits", valeurs: ["4", "8", "À confirmer"] },
-    { icone: Palette, label: "Logo, charte et packaging", valeurs: [true, true, "À confirmer"] },
-    { icone: Camera, label: "Photos IA de vos produits", valeurs: [true, true, "À confirmer"] },
-    { icone: PackageCheck, label: "Produit en plus (paiement unique)", valeurs: ["39 €", "39 €", "À confirmer"] },
+    { icone: PenTool, label: "Designs de produits", valeurs: ["4", "8", "8"] },
+    { icone: Palette, label: "Logo, charte et packaging", valeurs: [true, true, true] },
+    { icone: Camera, label: "Photos IA de vos produits", valeurs: [true, true, true] },
+    { icone: PackageCheck, label: "Produit en plus (paiement unique)", valeurs: ["39 €", "39 €", "39 €"] },
   ] },
   { titre: "Votre boutique", lignes: [
     { icone: Store, label: "Site e-commerce", valeurs: [true, true, true] },
-    { icone: Search, label: "Site complet avec SEO", valeurs: [true, true, "À confirmer"] },
-    { icone: Truck, label: "Livraisons automatisées", valeurs: [true, true, "À confirmer"] },
-    { icone: UserCheck, label: "Expert produit dédié", valeurs: [true, true, "À confirmer"] },
+    { icone: Search, label: "Site complet avec SEO", valeurs: [true, true, true] },
+    { icone: Truck, label: "Livraisons automatisées", valeurs: [true, true, true] },
+    { icone: UserCheck, label: "Expert produit dédié", valeurs: [true, true, true] },
   ] },
   { titre: "Nos équipes IA", lignes: [
     { icone: PenTool, label: "Blog intégré (10 articles)", valeurs: [false, true, true] },
-    { icone: Instagram, label: "Feed Instagram IA", valeurs: [false, true, "À confirmer"] },
+    { icone: Instagram, label: "Feed Instagram IA", valeurs: [false, true, true] },
     { icone: FlaskConical, label: "Plateforme et suite d’outils", valeurs: [false, true, true] },
   ] },
   { titre: "Votre visibilité", lignes: [
@@ -433,7 +429,7 @@ const GROUPES: { titre: string; lignes: { icone: LucideIcon; label: string; vale
     { icone: ArrowUpRight, label: "Multilink", valeurs: [false, false, true] },
   ] },
   { titre: "L’abonnement", lignes: [
-    { icone: Receipt, label: "Par mois, TTC", valeurs: ["99 €", "99 €", "À confirmer"] },
+    { icone: Receipt, label: "Par mois, TTC", valeurs: ["99 €", "99 €", "99 €"] },
   ] },
 ];
 
@@ -476,7 +472,7 @@ function TableauComparatif() {
         ))}
       </div>
       <p className="mt-4 px-3 sm:px-4 text-[0.8125rem] text-muted-foreground text-pretty">
-        Produit en plus&nbsp;: {euros(PRODUIT_EN_PLUS)} TTC par produit ajouté, en paiement unique (une seule fois, pas un abonnement). Disponible dans les packs Standard et IA. Les modalités Premium sont à confirmer.
+        Produit en plus&nbsp;: {euros(PRODUIT_EN_PLUS)} TTC par produit ajouté, en paiement unique (une seule fois, pas un abonnement). Disponible dans les packs Standard, IA et Premium.
       </p>
       <p className="mt-1 px-3 sm:px-4 text-[0.8125rem] text-muted-foreground text-pretty">
         Abonnement sans minimum de commande&nbsp;: sur la gamme avec site, il démarre à la livraison du site.
@@ -519,7 +515,7 @@ export default function TarifsPage() {
             options={AVEC_BOUTIQUE.map((o) => ({ cle: o.cle, nom: o.nom.replace("Pack ", "") }))} />
           <p className="text-center text-[0.9375rem] text-muted-foreground text-pretty">
             <span className="text-foreground font-semibold">{offre.nom}</span> : {offre.contenu}.
-            {!premium && <span className="block mt-1">Un produit en plus&nbsp;? {euros(PRODUIT_EN_PLUS)} TTC par produit ajouté, en paiement unique (une seule fois).</span>}
+            {<span className="block mt-1">Un produit en plus&nbsp;? {euros(PRODUIT_EN_PLUS)} TTC par produit ajouté, en paiement unique (une seule fois).</span>}
           </p>
         </div>
 
@@ -539,7 +535,7 @@ export default function TarifsPage() {
             )}
             <p className="text-[0.75rem] tracking-[0.14em] uppercase text-foreground">{offre.totalTitre}</p>
             <div className="mt-3"><Montant ttc={offre.total} /></div>
-            {!premium && mode === "achat" && <p className="mt-3 text-[0.9375rem] text-foreground font-medium text-pretty">Dont un acompte de <span className="rounded-[4px] px-1 [background:hsl(var(--surligne))]">{euros(acompte)} TTC</span>, payé à la commande.</p>}
+            {mode === "achat" && <p className="mt-3 text-[0.9375rem] text-foreground font-medium text-pretty">Dont un acompte de <span className="rounded-[4px] px-1 [background:hsl(var(--surligne))]">{euros(acompte)} TTC</span>, payé à la commande.</p>}
             {mode === "location" && <p className="mt-3 text-[0.9375rem] text-foreground font-medium text-pretty">Dont un acompte de <span className="rounded-[4px] px-1 [background:hsl(var(--surligne))]">{euros(acompte)} TTC</span>, puis {euros(offre.etapes[3].montant ?? 0)} TTC à la livraison du&nbsp;site.</p>}
           </div>
           <div className="md:border-l md:border-border md:pl-10">
@@ -551,7 +547,7 @@ export default function TarifsPage() {
 
         {/* 2. Pourquoi un acompte (achat) : texte de JP, mot pour mot (compétence
             tarifs-biolystes, « Pourquoi l'acompte », 14/10/2026). */}
-        {!premium && (mode === "achat" ? (
+        {(mode === "achat" ? (
           <div className="max-w-5xl mx-auto mt-4 rounded-2xl border border-foreground p-[1.5rem] md:p-[2rem] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-8 lg:gap-12">
             <div>
               <div className="flex items-center gap-3">
@@ -620,7 +616,7 @@ export default function TarifsPage() {
         ))}
 
         {/* 3. Seulement ensuite, les modalités de paiement : la frise. */}
-        {!premium && <><p className="max-w-5xl mx-auto mt-12 md:mt-16 text-center text-[0.75rem] tracking-[0.14em] uppercase text-foreground">Comment se passe le paiement</p>
+        {<><p className="max-w-5xl mx-auto mt-12 md:mt-16 text-center text-[0.75rem] tracking-[0.14em] uppercase text-foreground">Comment se passe le paiement</p>
         <div className="max-w-5xl mx-auto mt-8 md:mt-10">
           <Frise etapes={offre.etapes} />
         </div></>}

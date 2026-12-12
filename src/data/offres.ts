@@ -16,7 +16,7 @@
    comprend l'abonnement. Le site est à la cliente une fois le total réglé. */
 
 export type PackAchat = {
-  cle: "standard" | "ia";
+  cle: "standard" | "ia" | "premium";
   prix: number;
   acompte: number;
   /* À la réception des produits, seulement s'ils plaisent. */
@@ -29,14 +29,15 @@ export type PackAchat = {
 export const PACKS_ACHAT: PackAchat[] = [
   { cle: "standard", prix: 1499, acompte: 199, aReception: 551, aLivraisonSite: 749, abonnement: 99 },
   { cle: "ia", prix: 2999, acompte: 299, aReception: 1201, aLivraisonSite: 1499, abonnement: 99 },
+  { cle: "premium", prix: 3999, acompte: 299, aReception: 1201, aLivraisonSite: 2499, abonnement: 99 },
 ];
 
 /* Anciennes clés conservées pour reconnaître les contrats déjà signés.
    Ces offres ne sont plus proposées depuis la gamme validée le 12/12/2026. */
 export const PACKS_ANCIENS = ["design", "basic", "solo", "duo"] as const;
 
-/* Premium : prix validé le 12/12/2026, échéancier et abonnement à confirmer. */
-export const PACK_PREMIUM = { cle: "premium", prix: 3999 } as const;
+/* Premium : conditions approuvées par JP le 12/12/2026. */
+export const PACK_PREMIUM = { ...PACKS_ACHAT.find((p) => p.cle === "premium")!, produits: 8, nombreVersements: 3 } as const;
 
 export type PackPlusieursMois = {
   cle: "standard" | "ia";
@@ -65,7 +66,7 @@ export const PRODUIT_EN_PLUS = 39;
     anciens Solo et Duo, pour les clientes déjà signées) n'en ont pas : il
     faut passer au pack supérieur. */
 export const peutAjouterProduit = (cle: string): boolean =>
-  cle === "design" || cle === "standard" || cle === "ia";
+  cle === "design" || cle === "standard" || cle === "ia" || cle === "premium";
 
 /* Ce que dit la page sous l'abonnement des packs achetés. */
 export const ABONNEMENT_DEMARRE_SITE = "Démarre à la livraison du site, une fois le solde réglé.";

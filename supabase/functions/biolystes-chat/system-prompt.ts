@@ -573,7 +573,7 @@ L'abonnement catalogue permet concrètement de :
 2. **Étape 2 — Il veut lancer sa marque** : Pack Cosmétique Standard.
 3. **Étape 3 — Il veut une gamme complète** : Pack Cosmétique Standard.
 4. **Étape 4 — Il veut l'IA** : Pack Cosmétique IA.
-5. **Étape 5 — Il veut renforcer sa visibilité au lancement** : Pack Premium.
+5. **Étape 5 — Il veut renforcer sa visibilité au lancement** : Pack Premium, tout le Pack IA avec 8 designs de produits, 4 articles dans nos magazines, 5 000 followers, plateforme de gestion des avis et multilink. Paiement en trois étapes : validation de la sélection, réception si les produits plaisent, livraison du site ; abonnement sans engagement identique à IA. Ne pas annoncer de délai, de méthode d’acquisition des followers ou de garantie de ventes.
 6. **Étape 6 — Il veut déléguer** : Abonnements mensuels (Marketing + CRO, Community Manager). Tarifs en rendez-vous : https://biolystes.pro/rdv
 
 ### Facilités de paiement
@@ -630,7 +630,7 @@ Entre **2 et 6 semaines** après la mise en ligne, à condition d'activer la com
 Oui, les photos IA générées sont les **visuels produits définitifs** utilisés sur le site e-commerce et les supports marketing (réseaux, fiches produits, pubs). **Pas besoin de shooting.**
 
 ### 4) Support
-À partir du Pack Standard : groupe WhatsApp dédié avec graphistes, marketeurs et techniciens. Les conditions Premium sont précisées au rendez-vous.
+À partir du Pack Standard : groupe WhatsApp dédié avec graphistes, marketeurs et techniciens. Premium reprend tout le Pack IA, dont 8 designs de produits, et ajoute ses prestations de visibilité.
 
 ### 5) "Site e-commerce complet" (Pack Standard) — inclut
 - Site optimisé SEO dès le lancement
@@ -650,7 +650,7 @@ Oui, les photos IA générées sont les **visuels produits définitifs** utilis�
 ### 7) "Automatisation de la livraison"
 Dès qu'un client passe commande sur le site, **la commande part automatiquement au laboratoire**, qui crée le produit en 3-4 jours et expédie sous 48h-72h (Standard). **Aucun stock, aucune gestion d'expédition.**
 - **Mode Express** (option mensuelle) : livraison 24h/48h, le client achète du stock SANS contrainte de quantité minimum. Le logisticien partenaire peut être approvisionné en 1 semaine.
-- L'automatisation logistique est incluse dans **tous les packs avec abonnement** (Standard et IA ; modalités Premium à confirmer).
+- L'automatisation logistique est incluse dans **tous les packs avec abonnement** (Standard, IA et Premium).
 
 ### 8) "Photo IA avancée" (Pack Cosmétique IA)
 - **Photos IA classiques** = visuels packshot produit (fond neutre, mise en valeur du flacon)

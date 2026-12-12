@@ -35,4 +35,4 @@
 - Render header menu entries through `LienEntree` in `src/components/MenuGroupes.tsx`, which opens absolute addresses in a new tab, and keep the mobile panel in `lystes/src/components/landing/Header.tsx` free of a hardcoded Agents IA link and of the `/agents-ia` filter; re-apply after `lystes/` is resynced, so desktop and mobile cannot drift.
 
 - Keep the saleable offer keys and Premium benefits in the price-free `src/data/offres-publiques.ts`; keep amounts in `src/data/offres.ts` for private tariffs, so public content cannot import offer prices.
-- Block automatic Premium contract generation and payment until its commercial terms are approved, so unknown terms cannot become a signed commitment.
+- Adapt Premium contract sections from the approved local offer data before rendering or saving drafts, so legacy template offers cannot override its confirmed benefits and instalments.

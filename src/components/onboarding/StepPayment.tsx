@@ -1,15 +1,11 @@
 import { useOnboardingStore, PACKS } from "@/stores/onboardingStore";
+import { PACK_PREMIUM } from "@/data/offres";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, CreditCard, CheckCircle2 } from "lucide-react";
 
 export default function StepPayment() {
   const { pack, setStep, contractSigned } = useOnboardingStore();
   const packInfo = PACKS[pack];
-
-  if (pack === "premium") return <div className="max-w-xl mx-auto text-center py-12">
-    <p className="mb-6 text-muted-foreground">Confirmez les modalités Premium avec votre conseillère avant tout paiement.</p>
-    <Button onClick={() => window.open("https://biolystes.pro/rdv", "_blank", "noopener,noreferrer")}>Prendre rendez-vous</Button>
-  </div>;
 
   if (!contractSigned) {
     return (
@@ -40,6 +36,7 @@ export default function StepPayment() {
         )}
       </div>
 
+      {pack === "premium" && <p className="mb-6 text-muted-foreground">Paiement en trois étapes : {PACK_PREMIUM.acompte} € à la validation, {PACK_PREMIUM.aReception.toLocaleString("fr-FR")} € à réception si les produits plaisent, puis {PACK_PREMIUM.aLivraisonSite!.toLocaleString("fr-FR")} € à la livraison du site. L’abonnement démarre à la livraison, une fois le solde réglé.</p>}
       <div className="flex gap-3">
         <Button variant="outline" onClick={() => setStep(4)} size="lg">
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour
@@ -52,12 +49,12 @@ export default function StepPayment() {
             window.open("https://biolystes.pro/rdv", "_blank");
           }}
         >
-          <CreditCard className="w-4 h-4 mr-2" /> Payer {packInfo.setup_price.toLocaleString("fr-FR")} €
+          <CreditCard className="w-4 h-4 mr-2" /> {pack === "premium" ? "Prendre rendez-vous pour le paiement" : `Payer ${packInfo.setup_price.toLocaleString("fr-FR")} €`}
         </Button>
       </div>
 
       <p className="text-xs text-muted-foreground text-center mt-4">
-        Paiement sécurisé. Vous serez redirigé vers notre plateforme de paiement.
+        {pack === "premium" ? "Ce bouton ouvre un rendez-vous pour organiser le paiement ; aucun débit n’est effectué ici." : "Paiement sécurisé. Vous serez redirigé vers notre plateforme de paiement."}
       </p>
     </div>
   );

@@ -8,19 +8,13 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, ArrowRight, Download, Loader2, CheckCircle2 } from "lucide-react";
 import SignaturePad from "@/components/contract/SignaturePad";
 import { toast } from "sonner";
+import { adapterContratPremium } from "@/lib/contrat-premium";
 
 function echapperHtml(v: string): string {
   return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 export default function StepContract() {
-  const { pack, setStep } = useOnboardingStore();
-  if (pack === "premium") return <div className="max-w-xl mx-auto text-center py-12">
-    <h1 className="text-3xl font-bold mb-4">Votre offre Premium</h1>
-    <p className="mb-6 text-muted-foreground">Les modalités Premium doivent être confirmées en rendez-vous avant toute signature.</p>
-    <Button onClick={() => window.open("https://biolystes.pro/rdv", "_blank", "noopener,noreferrer")}>Prendre rendez-vous</Button>
-    <Button variant="outline" onClick={() => setStep(3)} className="ml-3">Retour aux offres</Button>
-  </div>;
   return <ContratConfirme />;
 }
 
@@ -80,7 +74,7 @@ function ContratConfirme() {
         const today = new Date().toLocaleDateString("fr-FR");
         const productsHtml = products.map((p) => `<li>${echapperHtml(String(p.name ?? ""))}${p.price ? ` — ${p.price.toFixed(2)} €` : ""}</li>`).join("");
 
-        let html = template.contenu_html
+        let html = (pack === "premium" ? adapterContratPremium(template.contenu_html) : template.contenu_html)
           .replace(/{client_bloc}/g, generateClientBloc())
           .replace(/{pack_nom}/g, packInfo.label)
           .replace(/{pack_setup_prix}/g, packInfo.setup_price.toLocaleString("fr-FR"))

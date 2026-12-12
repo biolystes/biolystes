@@ -155,6 +155,7 @@ describe("Garde-fou : aucun texte périmé côté clientes", () => {
 const REF_ACHAT = {
   standard: { prix: 1499, acompte: 199, aReception: 551, aLivraisonSite: 749, abonnement: 99 },
   ia: { prix: 2999, acompte: 299, aReception: 1201, aLivraisonSite: 1499, abonnement: 99 },
+  premium: { prix: 3999, acompte: 299, aReception: 1201, aLivraisonSite: 2499, abonnement: 99 },
 };
 const REF_PLUSIEURS_MOIS = {
   standard: { acompte: 199, miseEnPlace: 499, resteMiseEnPlace: 300, mensualiteMin: 199, total: 1499, abonnementInclus: true },
@@ -218,13 +219,15 @@ describe("Garde-fou : la nouvelle gamme /tarifs", () => {
       for (const montant of versements) expect(etapes().some((e) => e.includes(eur(montant) + " TTC"))).toBe(true);
     });
   }
-  it("Premium coûte 3 999 euros sans inventer de paiements ni d'abonnement", () => {
+  it("Premium reprend les trois versements validés et l’abonnement IA", () => {
     const texte = afficher();
     expect(PACK_PREMIUM.prix).toBe(3999);
     fireEvent.click(within(screen.getByRole("tablist", { name: "Votre pack" })).getByRole("tab", { name: "Premium" }));
     expect(texte()).toContain(eur(3999) + " TTC");
-    expect(etapes()).toEqual([]);
-    expect(texte()).not.toContain("Dont un acompte");
+    for (const montant of [299, 1201, 2499]) expect(etapes().some((e) => e.includes(eur(montant) + " TTC"))).toBe(true);
+    expect(texte()).toContain(eur(99) + " TTC");
+    expect(texte()).toContain(ABONNEMENT_DEMARRE_SITE);
+    expect(texte()).not.toContain("À confirmer");
     expect(screen.getByRole("link", { name: "Discuter de l’offre Premium" })).toHaveAttribute("href", "https://biolystes.pro/rdv");
   });
 });

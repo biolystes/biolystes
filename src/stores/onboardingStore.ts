@@ -56,7 +56,7 @@ export const PACKS: Record<PackType, PackInfo> = {
   duo: { type: "duo", setup_price: 999, monthly_price: 79, monthly_name: "Duo", label: "Duo" },
   standard: { type: "standard", setup_price: packAchat("standard").prix, monthly_price: packAchat("standard").abonnement, monthly_name: "Standard", label: "Standard" },
   ia: { type: "ia", setup_price: packAchat("ia").prix, monthly_price: packAchat("ia").abonnement, monthly_name: "IA", label: "IA" },
-  premium: { type: "premium", setup_price: PACK_PREMIUM.prix, monthly_price: null, monthly_name: "À confirmer", label: "Premium" },
+  premium: { type: "premium", setup_price: PACK_PREMIUM.prix, monthly_price: PACK_PREMIUM.abonnement, monthly_name: "Premium", label: "Premium" },
 };
 
 interface OnboardingState {

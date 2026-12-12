@@ -18,6 +18,9 @@ describe("Produits supplémentaires des packs", () => {
   it("IA autorise les produits supplémentaires", () => {
     expect(peutAjouterProduit("ia")).toBe(true);
   });
+  it("Premium reprend les produits supplémentaires IA", () => {
+    expect(peutAjouterProduit("premium")).toBe(true);
+  });
   it("Un design de produit supplémentaire coûte 39 euros TTC", () => {
     expect(PRODUIT_EN_PLUS).toBe(39);
   });

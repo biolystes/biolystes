@@ -55,7 +55,7 @@ const FEATURES: Record<PackType, string[]> = {
     "Abonnement mensuel",
     "Sans engagement",
   ],
-  premium: [...PRESTATIONS_PREMIUM],
+  premium: ["Tout le Pack IA", "8 designs de produits", ...PRESTATIONS_PREMIUM],
 };
 
 export default function StepPack() {
@@ -95,13 +95,12 @@ export default function StepPack() {
         })}
       </div>
 
-      {pack === "premium" && <p className="mb-6 text-muted-foreground">Le nombre de produits, l’abonnement et l’échéancier Premium seront confirmés en rendez-vous avant toute signature.</p>}
       <div className="flex gap-3">
         <Button variant="outline" onClick={() => setStep(2)} size="lg">
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour
         </Button>
-        <Button onClick={() => pack === "premium" ? window.open("https://biolystes.pro/rdv", "_blank", "noopener,noreferrer") : setStep(4)} className="flex-1" size="lg">
-          {pack === "premium" ? "Prendre rendez-vous" : "Continuer"} <ArrowRight className="w-4 h-4 ml-2" />
+        <Button onClick={() => setStep(4)} className="flex-1" size="lg">
+          Continuer <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
       </div>
     </div>
