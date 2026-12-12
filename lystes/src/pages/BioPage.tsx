@@ -161,7 +161,7 @@ const BIO_HERO: HeroVariante = {
   /* La conversation sur la vidéo, comme sur l'accueil (JP, 13/10/2026) ; elle
      n'est plus un bloc à part dans la section Catalogue. */
   fil: { messages: FIL_CONCEPT, agent: AGENT_SELECTION },
-  aria: "Lancez votre marque cosmétique bio et végane",
+  aria: "Lancez votre marque cosmétique bio & végane",
   classe: "lyh--bio",
   /* 13/10/2026 (JP, capture de référence) : surtitre court. */
   eyebrow: "Mise en place en 10 jours ouvrés",
