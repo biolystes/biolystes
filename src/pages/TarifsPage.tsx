@@ -1,57 +1,9 @@
-/* /tarifs : la page des prix de Biolystes (JP, 14/10/2026 : « crée une page
-   de prix, que tu ne mettras pas dans le menu »). Exception voulue à la règle
-   « aucun prix en ligne » : la page n’est liée nulle part (ni menu, ni pied de
-   page, ni plan du site) et porte <meta name="robots" content="noindex">.
-
-   Ce que la page doit faire comprendre en dix secondes (JP) : vous ne payez
-   le reste que si nos produits vous plaisent. L’acompte lance le projet ; la
-   cliente reçoit ses produits ; s’ils ne lui plaisent pas, elle s’arrête, n’a
-   payé que l’acompte et garde logo et branding ; s’ils lui plaisent, elle
-   paie la tranche suivante, puis le solde à la livraison du site.
-
-   Peu de chiffres à l’écran (JP) : d’abord la famille (« Avec boutique en
-   ligne », puis « Acheter » : Basic, Standard, IA, ou « Louer » :
-   Standard, IA ; « Sans boutique en ligne » : Design seul, aucune location),
-   puis le pack en pastilles ; seuls les
-   montants du pack choisi s’affichent (Standard par défaut). C’est un choix par onglets voulu par JP, pas un
-   repliable : le contenu du pack choisi est à plat. Puis la réassurance de
-   la page de rendez-vous de biolystes.pro (carrousels repris tels quels),
-   ce que coûte chaque vente, le rendez-vous. Aucun calcul de revenu de la
-   cliente (JP : « décourageant »).
-
-   Sources :
-   - packs, tranches, abonnements et location : src/data/packs.ts de
-     biolystes.pro (dépôt commandcenterbiolystes), source unique, TTC ;
-   - location IA à 199 € par mois (JP, 14/10/2026, au lieu de 299) ;
-   - « à partir de » 199 € par mois, abonnement « ce que ça vous donne »
-     (packs.ts, abo.desc ; « sans minimum de commande » : CGV de
-     biolystes.pro, art. 8 bis.4, et packs.ts pour Basic ; texte du
-     Pack Design : JP, 14/10/2026) ;
-   - texte du paiement sur plusieurs mois : JP, mot pour mot (jamais « le site reste à
-     Biolystes ») ;
-   - abonnement à partir de la mise en ligne du site (contrat, art. 8) ;
-   - produit en plus : 39 € TTC, une fois (contrat, annexe A.1) ;
-   - préparation comprise, port au tarif du transporteur (contrat, art. 8.3) ;
-   - frais Stripe 1,5 % + 0,25 € (barème public de Stripe, cartes standard
-     de l’Espace économique européen, lu le 14/10/2026) ;
-   - carrousels : src/pages/RdvPage.tsx (« Ils ont lancé leur marque avec
-     nous ») et src/components/tarifs/DiscoverLinks.tsx (« Dans les
-     coulisses », « Qui sommes-nous ») de biolystes.pro. Une vidéo des
-     coulisses (exp-52, identique à exp-43) est retirée : aucune image deux
-     fois sur la page.
-   HT = TTC ÷ 1,2.
-
-   Montants : src/data/offres.ts, vérifiés par
-   src/test/garde-alignement-offres.test.ts. « Payer sur plusieurs mois »
-   (JP, 14/10/2026 soir) : sélection offerte, acompte à la validation de la
-   sélection, reste de la mise en place (acompte déduit) à la livraison du
-   site, puis la mensualité, abonnement compris. À l’achat, l’abonnement est
-   payant et démarre une fois le solde réglé, site livré.
-
-   Laissés de côté tant que JP n’a pas tranché (audit du 14/10/2026) : les
-   pourcentages de remise, « le premier mois
-   offert », le tarif horaire hors forfait, la durée d’engagement de
-   l’abonnement, le prix exact de chaque référence. */
+/* /tarifs : page privée, non indexée et protégée par le mot de passe du catalogue.
+   Gamme validée par JP le 12/12/2026 : Standard, IA et Premium, tous avec e-commerce.
+   Standard et IA conservent leurs modalités. Premium affiche seulement le prix
+   et les prestations confirmées, sans inventer abonnement, produits ni échéancier.
+   Les prix viennent de src/data/offres.ts, les prestations publiques de
+   src/data/offres-publiques.ts. Les contrats historiques ne sont pas modifiés. */
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import {
@@ -62,11 +14,13 @@ import { Button } from "@/components/ui/button";
 import VisionEtagesBloc from "@lystes/features/solutions/VisionEtagesBloc";
 import { Bande, BoutonRdv, Entete, RondIcone } from "./pied/elements";
 import TemoignagesClientes from "@/components/avis/TemoignagesClientes";
-import { ABONNEMENT_DEMARRE_SITE, PRODUIT_EN_PLUS, peutAjouterProduit, packAchat, packPlusieursMois, type PackAchat, type PackPlusieursMois } from "@/data/offres";
+import { ABONNEMENT_DEMARRE_SITE, PACK_PREMIUM, PRODUIT_EN_PLUS, packAchat, packPlusieursMois, type PackAchat, type PackPlusieursMois } from "@/data/offres";
 import showcaseAmarsi from "@/assets/showcase-amarsi.jpg";
 import showcasePeau from "@/assets/showcase-peau.jpg";
 import showcase235 from "@/assets/showcase-235.jpg";
 import feedInstagramEclose from "@/assets/feed-instagram-eclose.jpg";
+
+import { PRESTATIONS_PREMIUM } from "@/data/offres-publiques";
 
 const BRICOLAGE = "'Bricolage Grotesque', 'Inter', sans-serif";
 const INSECABLE = "\u00a0";
@@ -85,7 +39,7 @@ type Etape = { icone: LucideIcon; quand: string; montant: number | null; ligne: 
 type Offre = {
   slug: string; comprend: string[];
   cle: string; nom: string; contenu: string; total: number; totalTitre: string;
-  mensuel: number; mensuelTitre: string; mensuelTexte: string; etapes: Etape[];
+  mensuel: number | null; mensuelTitre: string; mensuelTexte: string; etapes: Etape[];
 };
 
 /* Les étapes de paiement d’un pack acheté. */
@@ -106,26 +60,12 @@ const SOLDE = (montant: number): Etape => ({ icone: Store, quand: "Payé à la l
    sans les lignes chiffrées, comme sur biolystes.pro/offre/<slug>
    (OffrePage.tsx). À resynchroniser si packs.ts change. */
 const COMPREND: Record<string, string[]> = {
-  design: ["Votre branding et votre logo (le logo est offert).", "Le design des packagings de vos 4 produits.", "La fabrication de vos produits et leur envoi chez vous, sous 10 jours ouvrés.", "Des photos de vos produits, en studio et en situation (UGC), pour vos réseaux.", "199 € d’acompte pour démarrer.", "400 € à la réception de vos produits, seulement s’ils vous plaisent.", "S’ils ne vous conviennent pas, vous vous arrêtez là. Vous gardez votre logo, votre charte et vos packagings. C’est nous qui prenons le risque."],
-  basic: ["1 ou 2 designs de produits personnalisés (2 au maximum)", "Aucun produit en plus : pour plus, le Pack Standard", "Logo + charte + packaging", "Photos IA + contenu textuel", "Site e-commerce", "Support prioritaire", "Zéro stock minimum"],
   standard: ["4 designs de produits personnalisés", "Logo + charte + packaging", "Site e-commerce complet + SEO", "Automatisation livraison", "Contenu textuel + Photographie IA", "Expert produit dédié", "CRO standard"],
   ia: ["8 designs de produits personnalisés", "Tout le Pack Standard", "Identité de marque : branding et logo", "Blog IA : 10 articles écrits par notre journaliste IA, optimisés pour Google et ChatGPT", "Feed Instagram IA préparé par notre Community Manager IA", "Notre suite de solutions IA", "Chaque mois : un journaliste IA qui écrit chaque mois les articles que vous demandez, sur vos sujets"],
   "standard-location": ["Tout le Pack Standard (site + 4 designs de produits)", "Abonnement inclus dans la mensualité", "Sans engagement, arrêt à tout moment sans frais", "Site à vous dès que le total est atteint (1 499 € au total)", "Arrêt avant : site désactivé, vous gardez logo, charte et packaging", "Mensualité minimum : versez plus ou soldez quand vous voulez", "Klarna possible sur la mise en place"],
   "ia-location": ["Tout le Pack IA (8 designs de produits + blog IA + feed Instagram IA + notre suite de solutions IA)", "Identité de marque : branding et logo", "Blog IA : 10 articles écrits par notre journaliste IA, optimisés pour Google et ChatGPT", "Feed Instagram IA préparé par notre Community Manager IA", "Chaque mois : un journaliste IA qui écrit chaque mois les articles que vous demandez, sur vos sujets", "Abonnement inclus dans la mensualité", "Sans engagement, arrêt à tout moment sans frais", "Site à vous dès que le total est atteint (2 999 € au total)", "Arrêt avant : site désactivé, vous gardez logo, charte et packaging", "Mensualité minimum : versez plus ou soldez quand vous voulez", "Klarna possible sur la mise en place"],
 };
 const OFFRE_URL = "https://biolystes.pro/offre/";
-
-/* Pack Design : texte de JP validé pour lecture (20/10/2026), copie mot pour
-   mot de `presentation` dans src/data/packs.ts de biolystes.pro. À
-   resynchroniser si packs.ts change. */
-const DESIGN_TITRE = "Pack Design : votre marque de soins, sans site internet";
-const DESIGN_CHAPEAU = "Vous lancez votre propre gamme de 4 produits à votre marque. Vous vendez vous-même, en boutique, en institut ou sur vos réseaux.";
-const DESIGN_BLOCS: { titre: string; numerotes?: string[]; puces?: string[]; texte?: string }[] = [
-  { titre: "Ce que comprend le lancement (599 €)", numerotes: ["Votre branding et votre logo (le logo est offert).", "Le design des packagings de vos 4 produits.", "La fabrication de vos produits et leur envoi chez vous, sous 10 jours ouvrés.", "Des photos de vos produits, en studio et en situation (UGC), pour vos réseaux."] },
-  { titre: "Vous ne payez le reste que si vos produits vous plaisent", puces: ["199 € d’acompte pour démarrer.", "400 € à la réception de vos produits, seulement s’ils vous plaisent.", "S’ils ne vous conviennent pas, vous vous arrêtez là. Vous gardez votre logo, votre charte et vos packagings. C’est nous qui prenons le risque."] },
-  { titre: "Ensuite : 39 € par mois, sans minimum de commande", texte: "Un laboratoire vous impose en général 100, 200 ou 300 pièces par produit. Avec l’abonnement, vous commandez ce que vous voulez dans tout notre catalogue, même 10 pièces. Comme vous n’avez pas de site chez nous, vous achetez votre stock et vous livrez vous-même vos clientes." },
-  { titre: "Un produit en plus ? 39 € de design", texte: "La première fois, nous créons toute votre identité : logo, polices, couleurs, branding. C’est le gros du travail. Ensuite, chaque nouveau produit reprend cette identité, d’où 39 € seulement." },
-];
 
 /* Ce que comprend l'acompte (JP, 14/10/2026, mot pour mot ; « (offert) » : le
    logo n'est facturé ni dans l'acompte ni dans les packs). */
@@ -157,10 +97,12 @@ const achat = (cle: PackAchat["cle"], nom: string, contenu: string, abonnementTe
    compris pour le Standard (JP, 14/10/2026 soir : jamais « inclus » à
    l'achat). */
 const ACHATS: Offre[] = [
-  achat("design", "Pack Design", DESIGN_CHAPEAU, "Sans minimum de commande, même 10 pièces."),
-  achat("basic", "Pack Basic", "1 à 2 designs + site e-commerce", ABONNEMENT_DEMARRE_SITE + " Ce que ça vous donne : hébergement, support prioritaire et logistique, sans minimum de commande."),
   achat("standard", "Pack Standard", "4 designs de produits + site complet + expert dédié", ABONNEMENT_DEMARRE_SITE + " Ce que ça vous donne : hébergement, livraisons, référencement, support et sécurité, sans minimum de commande."),
   achat("ia", "Pack IA", "8 designs de produits, blog IA, feed Instagram IA et notre suite de solutions IA", ABONNEMENT_DEMARRE_SITE + " Ce que ça vous donne : tout le Standard, le feed Instagram, notre suite de solutions IA et un journaliste IA qui écrit chaque mois les articles que vous demandez, sur vos sujets, sans minimum de commande."),
+  { cle: "premium", slug: "premium", nom: "Pack Premium", comprend: [...PRESTATIONS_PREMIUM],
+    contenu: "Un écosystème pour lancer une marque crédible, renforcer sa visibilité et développer sa présence digitale",
+    total: PACK_PREMIUM.prix, totalTitre: "Total du Pack Premium", mensuel: null,
+    mensuelTitre: "Les modalités de votre accompagnement", mensuelTexte: "Nombre de produits, abonnement et échéancier à confirmer lors de votre rendez-vous.", etapes: [] },
 ];
 
 /* Payer sur plusieurs mois (location avec option d'achat au contrat ; le mot
@@ -242,7 +184,7 @@ function PetitRond({ icone: Icone }: { icone: LucideIcon }) {
 function Frise({ etapes }: { etapes: Etape[] }) {
   const n = etapes.length;
   return (
-    <ol className={"grid gap-0 lg:gap-6 max-w-[420px] lg:max-w-none mx-auto " + (n === 5 ? "lg:grid-cols-5" : n === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
+    <ol aria-label="Étapes de paiement" className={"grid gap-0 lg:gap-6 max-w-[420px] lg:max-w-none mx-auto " + (n === 5 ? "lg:grid-cols-5" : n === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
       {etapes.map((e, i) => (
         <li key={e.quand} className="relative flex lg:flex-col lg:items-center lg:text-center gap-4 pb-8 lg:pb-0 last:pb-0">
           {i < n - 1 && <span aria-hidden="true" className="lg:hidden absolute left-[19px] top-12 bottom-2 w-px bg-border" />}
@@ -335,7 +277,6 @@ function Carrousel({ titre, children }: { titre: string; children: ReactNode }) 
   );
 }
 
-type Famille = "boutique" | "sans";
 /* Libellés du choix de paiement (JP, 14/10/2026). Les mots « louer » et
    « location » ne s'affichent pas sur la page : ils restent au contrat. */
 const LIBELLES_MODE = { achat: "Payer en une fois", location: "Payer sur plusieurs mois" };
@@ -343,8 +284,7 @@ const SOUS_TITRES_MODE = {
   achat: "Le site est à vous. Acompte, puis le reste seulement si nos produits vous plaisent.",
   location: "Sans engagement. Le site devient le vôtre une fois le total réglé.",
 };
-const AVEC_BOUTIQUE = ACHATS.filter((o) => o.cle !== "design");
-const SANS_BOUTIQUE = ACHATS.find((o) => o.cle === "design") as Offre;
+const AVEC_BOUTIQUE = ACHATS;
 
 /* Marges (JP, 14/10/2026 : « partout ») : sous 850 px, lystes/src/index.css
    ramène de force .px-6 à 16 px, .p-6 à 16 px et .p-5 à 12 px. D'où des
@@ -458,57 +398,43 @@ function FilInstagram() {
   );
 }
 
-/* ═══ LE TABLEAU QUI COMPARE LES QUATRE PACKS ═══
+/* ═══ LE TABLEAU QUI COMPARE LES TROIS OFFRES ═══
    La forme vient d'une référence validée par JP (16/10/2026) : un panneau
    gris, des lignes arrondies, une icône à gauche, et à droite une colonne
    par pack — un chiffre quand on peut compter, une coche quand c'est
    compris, un tiret quand ça ne l'est pas. Les montants sont permis ici :
    la page /tarifs est l'exception voulue à la règle « aucun prix en ligne »
    (voir l'en-tête du fichier). Les règles produits viennent de
-   src/data/offres.ts (peutAjouterProduit : Basic n'en a pas). */
+   src/data/offres.ts ; les modalités Premium restent à confirmer. */
 type Cellule = string | boolean;
-const PACKS = ["Design", "Basic", "Standard", "IA"];
+const PACKS = ["Standard", "IA", "Premium"];
 const GROUPES: { titre: string; lignes: { icone: LucideIcon; label: string; valeurs: Cellule[] }[] }[] = [
-  {
-    titre: "Vos produits",
-    lignes: [
-      { icone: PenTool, label: "Designs de produits", valeurs: ["4", "1 à 2", "4", "8"] },
-      { icone: Palette, label: "Logo, charte et packaging", valeurs: [true, true, true, true] },
-      { icone: Camera, label: "Photos IA de vos produits", valeurs: [true, true, true, true] },
-      { icone: PackageCheck, label: "Produit en plus (paiement unique)", valeurs: ["39 €", false, "39 €", "39 €"] },
-    ],
-  },
-  {
-    titre: "Votre boutique",
-    lignes: [
-      { icone: Store, label: "Site e-commerce", valeurs: [false, true, true, true] },
-      { icone: Search, label: "Site complet avec SEO", valeurs: [false, false, true, true] },
-      { icone: Truck, label: "Livraisons automatisées", valeurs: [false, true, true, true] },
-    ],
-  },
-  {
-    titre: "Nos services",
-    lignes: [
-      { icone: PenTool, label: "Contenu textuel", valeurs: [false, true, true, true] },
-      { icone: Heart, label: "Support prioritaire", valeurs: [false, true, false, false] },
-      { icone: UserCheck, label: "Expert produit dédié", valeurs: [false, false, true, true] },
-      { icone: TrendingUp, label: "Optimisation conversion", valeurs: [false, false, true, true] },
-    ],
-  },
-  {
-    titre: "Nos équipes IA",
-    lignes: [
-      { icone: PenTool, label: "Blog IA (10 articles, puis à la demande)", valeurs: [false, false, false, true] },
-      { icone: Instagram, label: "Feed Instagram IA", valeurs: [false, false, false, true] },
-      { icone: FlaskConical, label: "Suite de solutions IA", valeurs: [false, false, false, true] },
-    ],
-  },
-  {
-    titre: "L’abonnement",
-    lignes: [
-      { icone: Receipt, label: "Par mois, TTC", valeurs: ["39 €", "79 €", "99 €", "99 €"] },
-    ],
-  },
+  { titre: "Vos produits", lignes: [
+    { icone: PenTool, label: "Designs de produits", valeurs: ["4", "8", "À confirmer"] },
+    { icone: Palette, label: "Logo, charte et packaging", valeurs: [true, true, "À confirmer"] },
+    { icone: Camera, label: "Photos IA de vos produits", valeurs: [true, true, "À confirmer"] },
+    { icone: PackageCheck, label: "Produit en plus (paiement unique)", valeurs: ["39 €", "39 €", "À confirmer"] },
+  ] },
+  { titre: "Votre boutique", lignes: [
+    { icone: Store, label: "Site e-commerce", valeurs: [true, true, true] },
+    { icone: Search, label: "Site complet avec SEO", valeurs: [true, true, "À confirmer"] },
+    { icone: Truck, label: "Livraisons automatisées", valeurs: [true, true, "À confirmer"] },
+    { icone: UserCheck, label: "Expert produit dédié", valeurs: [true, true, "À confirmer"] },
+  ] },
+  { titre: "Nos équipes IA", lignes: [
+    { icone: PenTool, label: "Blog intégré (10 articles)", valeurs: [false, true, true] },
+    { icone: Instagram, label: "Feed Instagram IA", valeurs: [false, true, "À confirmer"] },
+    { icone: FlaskConical, label: "Plateforme et suite d’outils", valeurs: [false, true, true] },
+  ] },
+  { titre: "Votre visibilité", lignes: [
+    { icone: PenTool, label: "Articles dans nos magazines", valeurs: [false, false, "4"] },
+    { icone: Instagram, label: "Followers sur les réseaux sociaux", valeurs: [false, false, "5 000"] },
+    { icone: Heart, label: "Plateforme de gestion des avis", valeurs: [false, false, true] },
+    { icone: ArrowUpRight, label: "Multilink", valeurs: [false, false, true] },
+  ] },
+  { titre: "L’abonnement", lignes: [
+    { icone: Receipt, label: "Par mois, TTC", valeurs: ["99 €", "99 €", "À confirmer"] },
+  ] },
 ];
 
 const CelluleTableau = ({ v }: { v: Cellule }) =>
@@ -517,41 +443,14 @@ const CelluleTableau = ({ v }: { v: Cellule }) =>
   : <span className="text-[0.9375rem] text-foreground tabular-nums">{v}</span>;
 
 function TableauComparatif() {
-  /* Le gabarit de colonne, partagé par l'en-tête et chaque ligne, pour que
-     les valeurs restent alignées d'une ligne à l'autre. Au téléphone, le
-     tableau défile horizontalement (comme les pastilles du catalogue).
-     Largeurs resserrées (JP, 16/10/2026 : « l'écart entre les offres est
-     trop grand, réduis les wide »; trois packs avec boutique depuis le
-     21/10/2026 : Basic, Standard et IA) : 62 px puis
-     72 px par pack, 6 px puis 8 px d'écart. La colonne de Design reste la
-     plus large pour que « Sans e-commerce » tienne au-dessus d'elle seule
-     sans toucher le filet. */
-  const colonnes = "grid grid-cols-[minmax(0,1fr)_120px_repeat(3,62px)] items-center gap-x-1.5 sm:grid-cols-[minmax(0,1fr)_140px_repeat(3,72px)] sm:gap-x-2";
-  /* Le filet vertical qui sépare Design (sans boutique) des trois packs
-     avec boutique (JP, 16/10/2026 : « il faut qu'il y ait une ligne de
-     séparation »). Une seule ligne continue posée sur tout le tableau : sa
-     distance au bord droit se déduit des largeurs fixes des colonnes de
-     packs (3 × 62 px et 3 × 6 px d'écart au téléphone, 3 × 72 px et
-     3 × 8 px sur ordinateur), moins la moitié du dernier écart, plus la
-     chasse intérieure des lignes (12 px puis 16 px). */
-  const filet = "pointer-events-none absolute inset-y-0 w-px bg-foreground/35 right-[213px] sm:right-[252px]";
+  const colonnes = "grid grid-cols-[minmax(0,1fr)_repeat(3,90px)] items-center gap-x-1.5 sm:grid-cols-[minmax(0,1fr)_repeat(3,100px)] sm:gap-x-2";
   return (
     <div className="max-w-5xl mx-auto rounded-2xl bg-secondary p-2 sm:p-3 overflow-x-auto">
       <div className="relative min-w-[650px]">
-        <span aria-hidden="true" className={filet} />
-        {/* Le regroupement des packs : Design est le seul sans boutique en
-            ligne ; les trois autres l'ont. La colonne de Design est plus
-            large que les autres pour que « Sans e-commerce » tienne
-            au-dessus d'elle seule, sans déborder sur Basic. */}
-        <div className={colonnes + " px-3 sm:px-4 pt-1 pb-3.5"}>
-          <span aria-hidden="true" />
-          <span className="text-center text-[7px] uppercase tracking-wide text-muted-foreground whitespace-nowrap">Sans e-commerce</span>
-          <span className="col-span-3 text-center text-[7px] uppercase tracking-wide text-muted-foreground whitespace-nowrap">Avec e-commerce</span>
-        </div>
+        <p className="px-3 sm:px-4 pt-1 pb-3.5 text-center text-[0.75rem] uppercase tracking-wide text-muted-foreground">Trois offres avec e-commerce</p>
         <div className={colonnes + " px-3 sm:px-4 pb-2"}>
           <span aria-hidden="true" />
-          <span className="text-center text-[0.8125rem] font-medium text-foreground whitespace-nowrap">Design</span>
-          {PACKS.slice(1).map((p) => (
+          {PACKS.map((p) => (
             <span key={p} className="text-center text-[0.8125rem] font-medium text-foreground whitespace-nowrap">{p}</span>
           ))}
         </div>
@@ -567,8 +466,7 @@ function TableauComparatif() {
                     </span>
                     <span className="text-[0.9375rem] text-foreground leading-snug whitespace-nowrap">{l.label}</span>
                   </span>
-                  <span className="justify-self-center flex items-center justify-center"><CelluleTableau v={l.valeurs[0]} /></span>
-                  {l.valeurs.slice(1).map((v, i) => (
+                  {l.valeurs.map((v, i) => (
                     <span key={i} className="justify-self-center flex items-center justify-center"><CelluleTableau v={v} /></span>
                   ))}
                 </div>
@@ -578,7 +476,7 @@ function TableauComparatif() {
         ))}
       </div>
       <p className="mt-4 px-3 sm:px-4 text-[0.8125rem] text-muted-foreground text-pretty">
-        Produit en plus&nbsp;: {euros(PRODUIT_EN_PLUS)} TTC par produit ajouté, en paiement unique (une seule fois, pas un abonnement). Disponible dans les packs Design, Standard et IA&nbsp;; dans le Pack Basic, il faut passer au pack supérieur.
+        Produit en plus&nbsp;: {euros(PRODUIT_EN_PLUS)} TTC par produit ajouté, en paiement unique (une seule fois, pas un abonnement). Disponible dans les packs Standard et IA. Les modalités Premium sont à confirmer.
       </p>
       <p className="mt-1 px-3 sm:px-4 text-[0.8125rem] text-muted-foreground text-pretty">
         Abonnement sans minimum de commande&nbsp;: sur la gamme avec site, il démarre à la livraison du site.
@@ -588,7 +486,6 @@ function TableauComparatif() {
 }
 
 export default function TarifsPage() {
-  const [famille, setFamille] = useState<Famille>("boutique");
   /* La location n'existe qu'avec une boutique en ligne (JP). */
   const [modeBoutique, setModeBoutique] = useState<"achat" | "location">("achat");
   const [cleBoutique, setCleBoutique] = useState("standard");
@@ -599,10 +496,10 @@ export default function TarifsPage() {
      Les onglets « Comment payer » ne s'affichent plus ; seul le paiement en une fois est présenté. */
   const avecMois = false;
   const mode = avecMois && modeBoutique === "location" ? "location" : "achat";
-  const offre = famille === "sans" ? SANS_BOUTIQUE
-    : mode === "location" ? LOCATIONS.find((o) => o.cle === cleBoutique) ?? LOCATIONS[0]
+  const offre = mode === "location" ? LOCATIONS.find((o) => o.cle === cleBoutique) ?? LOCATIONS[0]
     : AVEC_BOUTIQUE.find((o) => o.cle === cleBoutique) ?? AVEC_BOUTIQUE[0];
-  const acompte = offre.etapes[1].montant ?? 0;
+  const acompte = offre.etapes[1]?.montant ?? 0;
+  const premium = offre.cle === "premium";
 
   return (
     <>
@@ -614,23 +511,15 @@ export default function TarifsPage() {
       {/* ═══ LE CHOIX, PUIS LE PAIEMENT DU PACK CHOISI ═══ */}
       <section className="bg-background pt-12 md:pt-20 pb-12 md:pb-16 px-[1.25rem] md:px-[1.5rem]">
         <Entete niveau={1} surtitre="Tarifs"
-          noir="Vous ne payez le reste" gris={"que si nos produits vous" + INSECABLE + "plaisent."} />
+          noir="Trois offres pour" gris="lancer et développer votre marque." />
 
         <div className="max-w-5xl mx-auto mt-8 md:mt-10 space-y-4">
-          <Onglets label="Votre formule" niveau={1} valeur={famille} onChange={(v) => setFamille(v as Famille)}
-            options={[{ cle: "boutique", nom: "Avec boutique en ligne" }, { cle: "sans", nom: "Sans boutique en ligne" }]} />
-          {famille === "boutique" && <p className="text-center text-[0.9375rem] text-foreground/80 text-pretty">{SOUS_TITRES_MODE[mode]}</p>}
-          {famille === "boutique" && <Onglets label="Votre pack" niveau={3} valeur={cleBoutique} onChange={setCleBoutique}
-            options={AVEC_BOUTIQUE.map((o) => ({ cle: o.cle, nom: o.nom.replace("Pack ", "") }))} />}
+          <p className="text-center text-[0.9375rem] text-foreground/80 text-pretty">Trois offres avec boutique en ligne, pour lancer et développer votre marque.</p>
+          <Onglets label="Votre pack" niveau={3} valeur={cleBoutique} onChange={setCleBoutique}
+            options={AVEC_BOUTIQUE.map((o) => ({ cle: o.cle, nom: o.nom.replace("Pack ", "") }))} />
           <p className="text-center text-[0.9375rem] text-muted-foreground text-pretty">
-            {famille === "sans"
-              ? <><span className="block text-foreground font-semibold text-balance">{DESIGN_TITRE}</span><span className="block mt-1">{DESIGN_CHAPEAU}</span></>
-              : <>
-                <span className="text-foreground font-semibold">{offre.nom}</span> : {offre.contenu}.
-                <span className="block mt-1">{peutAjouterProduit(offre.cle)
-                  ? <>Un produit en plus&nbsp;? {euros(PRODUIT_EN_PLUS)} TTC par produit ajouté, en paiement unique (une seule fois).</>
-                  : <>Pour ajouter plus de produits, passez au pack supérieur. Aucun produit supplémentaire dans le {offre.nom}.</>}</span>
-              </>}
+            <span className="text-foreground font-semibold">{offre.nom}</span> : {offre.contenu}.
+            {!premium && <span className="block mt-1">Un produit en plus&nbsp;? {euros(PRODUIT_EN_PLUS)} TTC par produit ajouté, en paiement unique (une seule fois).</span>}
           </p>
         </div>
 
@@ -650,19 +539,19 @@ export default function TarifsPage() {
             )}
             <p className="text-[0.75rem] tracking-[0.14em] uppercase text-foreground">{offre.totalTitre}</p>
             <div className="mt-3"><Montant ttc={offre.total} /></div>
-            {mode === "achat" && <p className="mt-3 text-[0.9375rem] text-foreground font-medium text-pretty">Dont un acompte de <span className="rounded-[4px] px-1 [background:hsl(var(--surligne))]">{euros(acompte)} TTC</span>, payé à la commande.</p>}
+            {!premium && mode === "achat" && <p className="mt-3 text-[0.9375rem] text-foreground font-medium text-pretty">Dont un acompte de <span className="rounded-[4px] px-1 [background:hsl(var(--surligne))]">{euros(acompte)} TTC</span>, payé à la commande.</p>}
             {mode === "location" && <p className="mt-3 text-[0.9375rem] text-foreground font-medium text-pretty">Dont un acompte de <span className="rounded-[4px] px-1 [background:hsl(var(--surligne))]">{euros(acompte)} TTC</span>, puis {euros(offre.etapes[3].montant ?? 0)} TTC à la livraison du&nbsp;site.</p>}
           </div>
           <div className="md:border-l md:border-border md:pl-10">
             <p className="text-[0.75rem] tracking-[0.14em] uppercase text-foreground">{offre.mensuelTitre}</p>
-            <div className="mt-3"><Montant ttc={offre.mensuel} petit minimum={mode === "location"} /></div>
+            <div className="mt-3">{offre.mensuel !== null ? <Montant ttc={offre.mensuel} petit minimum={mode === "location"} /> : <BoutonRdv />}</div>
             {offre.mensuelTexte && <p className="mt-2 text-[0.9375rem] text-foreground/80 text-pretty">{offre.mensuelTexte}</p>}
           </div>
         </div>
 
         {/* 2. Pourquoi un acompte (achat) : texte de JP, mot pour mot (compétence
             tarifs-biolystes, « Pourquoi l'acompte », 14/10/2026). */}
-        {mode === "achat" ? (
+        {!premium && (mode === "achat" ? (
           <div className="max-w-5xl mx-auto mt-4 rounded-2xl border border-foreground p-[1.5rem] md:p-[2rem] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-8 lg:gap-12">
             <div>
               <div className="flex items-center gap-3">
@@ -728,13 +617,13 @@ export default function TarifsPage() {
               </p>
             </div>
           </div>
-        )}
+        ))}
 
         {/* 3. Seulement ensuite, les modalités de paiement : la frise. */}
-        <p className="max-w-5xl mx-auto mt-12 md:mt-16 text-center text-[0.75rem] tracking-[0.14em] uppercase text-foreground">Comment se passe le paiement</p>
+        {!premium && <><p className="max-w-5xl mx-auto mt-12 md:mt-16 text-center text-[0.75rem] tracking-[0.14em] uppercase text-foreground">Comment se passe le paiement</p>
         <div className="max-w-5xl mx-auto mt-8 md:mt-10">
           <Frise etapes={offre.etapes} />
-        </div>
+        </div></>}
 
         {/* Le rendez-vous : en achat, il est dans l'encadré vert de « Pourquoi un
             acompte ? » (JP, 14/10/2026) ; sur plusieurs mois, sous la frise. */}
@@ -743,36 +632,6 @@ export default function TarifsPage() {
 
         {/* Ce que comprend le pack choisi (mêmes mots que biolystes.pro/offre/<slug>). */}
         <div className="max-w-5xl mx-auto mt-4 rounded-2xl border border-border p-[1.5rem] md:p-[2rem]">
-          {offre.cle === "design" && mode === "achat" ? (
-            <div className="space-y-7">
-              {DESIGN_BLOCS.map((b) => (
-                <section key={b.titre}>
-                  <h2 className="text-[1.125rem] md:text-[1.25rem] !font-semibold text-foreground leading-snug text-balance" style={{ fontFamily: BRICOLAGE, textTransform: "none" }}>{b.titre}</h2>
-                  {b.numerotes && (
-                    <ol className="mt-3 space-y-2.5">
-                      {b.numerotes.map((t, i) => (
-                        <li key={t} className="flex items-start gap-3 text-[0.9375rem] text-foreground/80 leading-snug">
-                          <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full border border-border text-[0.6875rem] font-semibold text-foreground flex items-center justify-center tabular-nums">{i + 1}</span>
-                          <span className="min-w-0 text-pretty">{t}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                  {b.puces && (
-                    <ul className="mt-3 space-y-2.5">
-                      {b.puces.map((t) => (
-                        <li key={t} className="flex items-start gap-2.5 text-[0.9375rem] text-foreground/80 leading-snug">
-                          <Check className="h-4 w-4 mt-0.5 shrink-0 text-foreground" strokeWidth={2} />
-                          <span className="min-w-0 text-pretty">{t}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {b.texte && <p className="mt-3 text-[0.9375rem] md:text-base text-foreground/80 leading-relaxed text-pretty">{b.texte}</p>}
-                </section>
-              ))}
-            </div>
-          ) : (<>
           <p className="text-[0.75rem] tracking-[0.14em] uppercase text-foreground">{colle("Ce que comprend le " + offre.nom)}</p>
           <ul className="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-2.5">
             {offre.comprend.map((f) => (
@@ -781,10 +640,10 @@ export default function TarifsPage() {
                 <span className="text-pretty">{colle(f)}</span>
               </li>
             ))}
-          </ul></>)}
-          <a href={OFFRE_URL + offre.slug} target="_blank" rel="noopener noreferrer"
+          </ul>
+          <a href={premium ? "https://biolystes.pro/rdv" : OFFRE_URL + offre.slug} target="_blank" rel="noopener noreferrer"
             className="mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground">
-            Voir le détail de l’offre <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+            {premium ? "Discuter de l’offre Premium" : "Voir le détail de l’offre"} <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
           </a>
         </div>
       </section>
@@ -792,10 +651,10 @@ export default function TarifsPage() {
       {/* ═══ LES TÉMOIGNAGES D'ANCIENNES CLIENTES (JP, 21/10/2026), sous les prix ═══ */}
       <TemoignagesClientes />
 
-      {/* ═══ LE TABLEAU QUI COMPARE LES QUATRE PACKS ═══ */}
+      {/* ═══ LE TABLEAU QUI COMPARE LES TROIS OFFRES ═══ */}
       <Bande gris>
         <div className="max-w-[1072px] mx-auto px-[1.25rem] md:px-[1.5rem]">
-          <Entete className="mb-8 md:mb-10" surtitre="Comparer" noir="Les quatre packs," gris="ligne par ligne." />
+          <Entete className="mb-8 md:mb-10" surtitre="Comparer" noir="Les trois offres," gris="ligne par ligne." />
           <TableauComparatif />
         </div>
       </Bande>
@@ -886,7 +745,7 @@ export default function TarifsPage() {
           <Entete surtitre="Votre projet" noir="On en parle" gris={"en" + INSECABLE + "rendez-vous."}
             texte="Nous choisissons ensemble le pack, les produits et l’échéancier." />
           <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.9375rem] text-foreground/80">
-            {(famille === "sans" ? ["Sans minimum", "Sans commission"] : ["Sans stock", "Sans minimum", "Sans commission"]).map((x) => (
+            {["Sans stock", "Sans minimum", "Sans commission"].map((x) => (
               <li key={x} className="flex items-center gap-2"><Check className="h-4 w-4 text-foreground" strokeWidth={2} />{x}</li>
             ))}
           </ul>

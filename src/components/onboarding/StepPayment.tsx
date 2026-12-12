@@ -6,6 +6,11 @@ export default function StepPayment() {
   const { pack, setStep, contractSigned } = useOnboardingStore();
   const packInfo = PACKS[pack];
 
+  if (pack === "premium") return <div className="max-w-xl mx-auto text-center py-12">
+    <p className="mb-6 text-muted-foreground">Confirmez les modalités Premium avec votre conseillère avant tout paiement.</p>
+    <Button onClick={() => window.open("https://biolystes.pro/rdv", "_blank", "noopener,noreferrer")}>Prendre rendez-vous</Button>
+  </div>;
+
   if (!contractSigned) {
     return (
       <div className="max-w-xl mx-auto text-center py-12">

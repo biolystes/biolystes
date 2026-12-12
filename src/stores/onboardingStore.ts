@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { packAchat, PACK_PREMIUM } from "@/data/offres";
 
 export interface ProfileData {
   statut_juridique: "particulier" | "auto_entrepreneur" | "societe";
@@ -36,14 +37,14 @@ export interface ProductItem {
   price?: number;
 }
 
-/* « basic » est le pack proposé depuis le 21/10/2026 (il remplace Solo et Duo). « solo » et « duo »
-   restent reconnus pour les clientes déjà signées, mais ne sont plus proposés dans StepPack. */
-export type PackType = "decouverte" | "basic" | "solo" | "duo" | "standard" | "ia";
+/* Standard, IA et Premium sont en vente. Les autres clés restent reconnues
+   uniquement pour les dossiers et contrats historiques. */
+export type PackType = "decouverte" | "basic" | "solo" | "duo" | "standard" | "ia" | "premium";
 
 interface PackInfo {
   type: PackType;
   setup_price: number;
-  monthly_price: number;
+  monthly_price: number | null;
   monthly_name: string;
   label: string;
 }
@@ -53,8 +54,9 @@ export const PACKS: Record<PackType, PackInfo> = {
   basic: { type: "basic", setup_price: 999, monthly_price: 79, monthly_name: "Basic", label: "Basic" },
   solo: { type: "solo", setup_price: 499, monthly_price: 49, monthly_name: "Solo", label: "Solo" },
   duo: { type: "duo", setup_price: 999, monthly_price: 79, monthly_name: "Duo", label: "Duo" },
-  standard: { type: "standard", setup_price: 1499, monthly_price: 99, monthly_name: "Standard", label: "Standard" },
-  ia: { type: "ia", setup_price: 2999, monthly_price: 149, monthly_name: "IA", label: "IA" },
+  standard: { type: "standard", setup_price: packAchat("standard").prix, monthly_price: packAchat("standard").abonnement, monthly_name: "Standard", label: "Standard" },
+  ia: { type: "ia", setup_price: packAchat("ia").prix, monthly_price: packAchat("ia").abonnement, monthly_name: "IA", label: "IA" },
+  premium: { type: "premium", setup_price: PACK_PREMIUM.prix, monthly_price: null, monthly_name: "À confirmer", label: "Premium" },
 };
 
 interface OnboardingState {
@@ -91,7 +93,7 @@ export const useOnboardingStore = create<OnboardingState>((set, get) => ({
   },
   brand: { brand_name: "", brand_description: "" },
   products: [],
-  pack: "decouverte",
+  pack: "standard",
   contractId: null,
   contractSigned: false,
 

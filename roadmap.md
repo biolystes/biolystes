@@ -1,33 +1,5 @@
-# Corrections de la page Tarifs
-- [x] Cartes K-beauty : suffixe séparé, noms limités à deux lignes, fiches et originaux inchangés ; 14 copies et hauteurs de rangées vérifiées dans Tous et Inspiré K-beauty à 1440, 430 et 375 px, tests du catalogue verts.
-- [x] Relations presse : remplacer les thématiques latérales par audience, choix du média et référencement ; filtres testés, logos originaux vérifiés entiers (chargement des assets simulé localement).
-- [x] Renommer la page Magazines en Relations presse à /rp, rediriger /magazines et l'ajouter au menu ordinateur et téléphone ; liens et 17 magazines vérifiés.
-- [x] Goodies : échanger la promotion « Goodies pour vos events » (deuxième rangée) et les stickers découpés (première rangée), vérifié à l'écran.
-- [x] Créer /magazines à partir des 17 éditeurs Lystes AI, sans prix publics : recherche, thématiques, tri, fiches et demande de rendez-vous vérifiés.
-- [x] Goodies : « Meetup for Events » en toute première carte, vidéos Backstage et lien « En savoir plus » vers /meetup.
-- [x] Meetup : supprimer la bande noire des présentoirs, superposer titre et devis à la photo, et relier le devis au WhatsApp de Cléa confirmé par capture.
-- [x] Vérifier et remplacer uniquement les modèles IA obsolètes ; tester le chat et le nettoyage d’image sans publier le site.
-- [x] Sur /agents-ia, retirer la carte d’essayage et limiter les photos de l’équipe photographes aux produits cosmétiques ; vérifier l’affichage.
-- [x] Boutons de packs en pastilles conformes à la référence.
-- [x] Corriger les produits supplémentaires et les descriptions des packs.
-- [x] Vérifier les règles par tests et les packs dans l’aperçu.
-- [x] Placer le texte « Le logo est offert / Si les produits ne vous conviennent pas » à droite de l’aperçu vidéo, pour ne pas prendre trop de hauteur.
-- [x] Reprendre la règle CSS `.pied-page .space-y-4 > …` (max-width 684 px, margin 8px auto) et vérifier les pages du pied de page.
-- [x] Renommer « Pack Design produit » en « Pack Design » (tableau comparatif et fiche de l’offre) ; vérifier l’affichage.
-- [x] Séparer visuellement « Sans e-commerce » (Design) de « Avec e-commerce » (Solo, Duo, Standard, IA) dans le tableau comparatif ; vérifier à 1440 et 375 px.
-- [x] Resserrer les colonnes des packs Solo, Duo, Standard et IA et remonter les libellés « Sans / Avec e-commerce » au-dessus des noms de packs ; vérifier à 1440 et 375 px.
-- [x] Passer les libellés « Sans / Avec e-commerce » à 7 px ; vérifier à 1440 et 375 px.
-- [x] Rendre « Produit en plus » explicite : Design y a droit aussi (mêmes 39 €), et la mention « paiement unique » doit être visible ; vérifier à 1440 et 375 px et par un test.- [x] 21/10/2026 : le Pack Basic (1 ou 2 produits, sans produit en plus, prix et échéancier de l’ancien Duo) remplace les Packs Solo et Duo dans /tarifs (tableau à quatre packs), l’onboarding, les CGV et l’assistant de chat ; vérifier à 1440, 430 et 375 px.
-- [x] 26/10/2026 : /nouveautes (catalogue caché sans prix, noindex, sans mot de passe, accroche avec nombre calculé, bouton WhatsApp « Parler à une experte » vers Cléa +33 6 46 85 51 72 ; /catalogue-complet-7q4m redirige vers /nouveautes) — vérifiée à 375 px et ordinateur, publiée.
-- [x] Photo Valthéa : la photo « crème de nuit réparatrice » est remplacée par la photo fournie (main tenant le sérum) ; carte de l'accueil vérifiée à l'écran, fichier servi identique à la nouvelle photo (les cartes de /agents-ia utilisent la même URL).
-- [x] Accueil : supprimer la bande blanche de 40 px au-dessus du titre « De combien augmenterait… » ; vérifié à l'écran sur l'accueil et /agents-ia.
-- [x] Photos Cléa : remplacer toutes les photos Cléa Skincare restantes par les photos fournies (gabarit des pages Agents IA et accueil, étape packaging des étapes de l'accueil et /tarifs) ; aucune photo Cléa restante sur les deux pages, test des étapes vert.
-- [x] Accueil mobile : hauteur du carrousel de salons réduite, plus d'espace blanc sous la photo (vignette vidéo posée sur la photo au lieu d'empiler dessous) ; vérifié à 393 px et 1440 px.
-- [x] Accueil : l’ancien carrousel « De combien augmenterait… » est remplacé par « Ce qu’apporte concrètement Biolystes AI à votre marque » ; 11 cartes exclusivement cosmétiques, sans Cléa ni contenu mode, quatre grands aperçus et navigation vérifiés à 393 et 1440 px, tests verts.
-- [x] 09/12/2026 : bloc « Notre vision » — libellé « NOTRE VISION » en petit surtitre au-dessus du grand titre en Instrument Serif, tailles responsives (393/375/1440 vérifiés).
-- [x] Bénéfices IA : rétablir les largeurs variées sur mobile, les points de navigation, la hauteur commune de 379 px et la conversation animée de la fiche produit ; vérifié à 393 px et 1440 px, tests verts.
-- [x] Photos d’avis : remplacer les six emplacements par les quatre photos Lystes AI téléversées (crème corps, exfoliant, huile corps et gommage), avec les répétitions prévues par le défilement ; chargement vérifié à 375 et 1440 px, tests verts.
-- [x] 09/12/2026 : fiche produit des bénéfices — la photo du produit laisse place à sa vidéo en boucle sans son (image d'attente, fixe en animation réduite) ; vérifié à l'écran et par test. Ouvert : l'étiquette « Seed · seed.com » visible sur le pot, en attente de la décision de JP.
-- [x] 09/12/2026 : fiche produit des bénéfices — le texte suit la vidéo : « Cure beauté quotidienne — éclat et vitalité » et sa description, réponse de l'agent alignée ; vérifié à 393 et 1440 px, tests verts.
-
-- [x] Bénéfices IA : remplacer les onze titres et descriptions par les textes fournis, sans modifier les visuels ni la présentation.
+# Nouvelle gamme commerciale
+- [x] Remplacer les offres en vente par Standard, IA et Premium dans les tarifs, la sélection et les CGV, sans changer les contrats signés.
+- [x] Aligner les informations de l’assistant ; vérifier les trois offres derrière le mot de passe habituel sur téléphone et ordinateur et par 40 tests.
+- [ ] Modalités Premium : nombre de produits, abonnement et échéancier en attente de confirmation de JP ; aucune signature ni paiement automatique Premium avant confirmation.
+- [ ] Alignement de biolystes.pro et des documents commerciaux externes : hors de ce projet, à reprendre dans le projet propriétaire ; non modifiés ni vérifiés ici.

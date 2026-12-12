@@ -14,6 +14,17 @@ function echapperHtml(v: string): string {
 }
 
 export default function StepContract() {
+  const { pack, setStep } = useOnboardingStore();
+  if (pack === "premium") return <div className="max-w-xl mx-auto text-center py-12">
+    <h1 className="text-3xl font-bold mb-4">Votre offre Premium</h1>
+    <p className="mb-6 text-muted-foreground">Les modalités Premium doivent être confirmées en rendez-vous avant toute signature.</p>
+    <Button onClick={() => window.open("https://biolystes.pro/rdv", "_blank", "noopener,noreferrer")}>Prendre rendez-vous</Button>
+    <Button variant="outline" onClick={() => setStep(3)} className="ml-3">Retour aux offres</Button>
+  </div>;
+  return <ContratConfirme />;
+}
+
+function ContratConfirme() {
   const { profile, brand, products, pack, setStep, setContractSigned, setContractId, contractId } = useOnboardingStore();
   const { user } = useAuth();
   const [contractHtml, setContractHtml] = useState("");

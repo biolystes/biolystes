@@ -1,4 +1,5 @@
 import { useOnboardingStore, PackType, PACKS } from "@/stores/onboardingStore";
+import { CLES_OFFRES, PRESTATIONS_PREMIUM } from "@/data/offres-publiques";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowLeft, Check } from "lucide-react";
 
@@ -33,7 +34,7 @@ const FEATURES: Record<PackType, string[]> = {
     "Sans engagement",
   ],
   standard: [
-    "Tout Basic +",
+    "Logo, charte et packaging",
     "4 designs de produits",
     "Contenu marketing clé en main",
     "Site e-commerce + SEO",
@@ -54,6 +55,7 @@ const FEATURES: Record<PackType, string[]> = {
     "Abonnement mensuel",
     "Sans engagement",
   ],
+  premium: [...PRESTATIONS_PREMIUM],
 };
 
 export default function StepPack() {
@@ -64,8 +66,8 @@ export default function StepPack() {
       <h1 className="text-3xl font-bold mb-2 text-foreground">Votre pack</h1>
       <p className="text-muted-foreground mb-8">Choisissez la formule adaptée à votre projet.</p>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        {(["decouverte", "basic", "standard", "ia"] as PackType[]).map((key) => {
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        {CLES_OFFRES.map((key) => {
           const p = PACKS[key];
           const selected = pack === key;
           return (
@@ -93,12 +95,13 @@ export default function StepPack() {
         })}
       </div>
 
+      {pack === "premium" && <p className="mb-6 text-muted-foreground">Le nombre de produits, l’abonnement et l’échéancier Premium seront confirmés en rendez-vous avant toute signature.</p>}
       <div className="flex gap-3">
         <Button variant="outline" onClick={() => setStep(2)} size="lg">
           <ArrowLeft className="w-4 h-4 mr-2" /> Retour
         </Button>
-        <Button onClick={() => setStep(4)} className="flex-1" size="lg">
-          Continuer <ArrowRight className="w-4 h-4 ml-2" />
+        <Button onClick={() => pack === "premium" ? window.open("https://biolystes.pro/rdv", "_blank", "noopener,noreferrer") : setStep(4)} className="flex-1" size="lg">
+          {pack === "premium" ? "Prendre rendez-vous" : "Continuer"} <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
       </div>
     </div>

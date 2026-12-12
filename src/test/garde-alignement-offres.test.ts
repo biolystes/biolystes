@@ -37,7 +37,7 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
-import { ABONNEMENT_DEMARRE_SITE, PACKS_ACHAT, PACKS_PLUSIEURS_MOIS, PRODUIT_EN_PLUS } from "@/data/offres";
+import { ABONNEMENT_DEMARRE_SITE, PACKS_ACHAT, PACKS_PLUSIEURS_MOIS, PACK_PREMIUM, PRODUIT_EN_PLUS } from "@/data/offres";
 import TarifsPage from "@/pages/TarifsPage";
 
 const RACINE = resolve(__dirname, "../..");
@@ -151,10 +151,8 @@ describe("Garde-fou : aucun texte périmé côté clientes", () => {
 
 /* ─── 2. Montants de src/data/offres.ts = la référence ─── */
 
-/** Référence : compétence tarifs-biolystes, « Tous les packs », et décisions de JP du 14/10/2026 (soir). TTC. */
+/** Référence : nouvelle gamme approuvée par JP le 12/12/2026. Standard/IA inchangés. TTC. */
 const REF_ACHAT = {
-  design: { prix: 599, acompte: 199, aReception: 400, aLivraisonSite: null, abonnement: 39 },
-  basic: { prix: 999, acompte: 199, aReception: 301, aLivraisonSite: 499, abonnement: 79 },
   standard: { prix: 1499, acompte: 199, aReception: 551, aLivraisonSite: 749, abonnement: 99 },
   ia: { prix: 2999, acompte: 299, aReception: 1201, aLivraisonSite: 1499, abonnement: 99 },
 };
@@ -201,58 +199,32 @@ function afficher() {
   render(createElement(HelmetProvider, null, createElement(MemoryRouter, null, createElement(TarifsPage))));
   return () => n(document.body.textContent);
 }
-const etapes = () => screen.getAllByRole("listitem").filter((li) => li.closest("ol")).map((li) => n(li.textContent));
+const etapes = () => { const liste = screen.queryByRole("list", { name: "Étapes de paiement" }); return liste ? within(liste).getAllByRole("listitem").map((li) => n(li.textContent)) : []; };
 
-describe("Garde-fou : la page /tarifs", () => {
-  it("Standard payé en une fois : abonnement 99 €/mois payant après le solde, jamais « inclus »", () => {
-    const texte = afficher();
-    expect(screen.getByRole("tab", { name: "Payer en une fois" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tab", { name: "Standard" })).toHaveAttribute("aria-selected", "true");
-    const t = texte();
-    expect(t).toContain("Puis l’abonnement, par mois");
-    expect(t).toContain(eur(99) + " TTC");
-    expect(t).toContain(ABONNEMENT_DEMARRE_SITE);
-    expect(t).not.toMatch(/abonnement (inclus|compris)/i);
-    const f = etapes();
-    for (const m of [199, 551, 749]) expect(f.some((e) => e.includes(eur(m) + " TTC")), `frise sans ${m} €`).toBe(true);
-  });
-
-  it("Pack Basic (21/10/2026) : remplace Solo et Duo, 999 € en trois temps, 79 € par mois", () => {
-    const texte = afficher();
+describe("Garde-fou : la nouvelle gamme /tarifs", () => {
+  it("ne propose que Standard, IA et Premium avec e-commerce", () => {
+    afficher();
     const packs = within(screen.getByRole("tablist", { name: "Votre pack" })).getAllByRole("tab").map((t) => n(t.textContent));
-    expect(packs).toEqual(["Basic", "Standard", "IA"]);
-    fireEvent.click(screen.getByRole("tab", { name: "Basic" }));
-    const f = etapes();
-    for (const m of [199, 301, 499]) expect(f.some((e) => e.includes(eur(m) + " TTC")), `frise sans ${m} €`).toBe(true);
-    const t = texte();
-    expect(t).toContain(eur(999) + " TTC");
-    expect(t).toContain(eur(79) + " TTC");
-    expect(t).toMatch(/1 ou 2 designs de produits personnalisés \(2 au maximum\)/);
-    expect(t).not.toMatch(/Pack Solo|Pack Duo/);
+    expect(packs).toEqual(["Standard", "IA", "Premium"]);
+    expect(screen.queryByRole("tablist", { name: "Votre formule" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("tablist", { name: "Comment payer" })).not.toBeInTheDocument();
   });
-
-  for (const [pack, acompte, total] of [["Standard", 199, 1499], ["IA", 299, 2999]] as const) {
-    it(`${pack} sur plusieurs mois : 0 €, acompte ${acompte} €, 300 € à la livraison du site, puis 199 €/mois abonnement inclus, total ${total} €`, () => {
+  for (const [pack, prix, versements] of [["Standard", 1499, [199, 551, 749]], ["IA", 2999, [299, 1201, 1499]]] as const) {
+    it(`${pack} conserve son prix et ses trois paiements`, () => {
       const texte = afficher();
-      // Le pack d'abord (onglets « Votre pack »), puis le mode de paiement,
-      // dans la carte du prix : il n'existe que pour Standard et IA (PR 67).
       fireEvent.click(within(screen.getByRole("tablist", { name: "Votre pack" })).getByRole("tab", { name: pack }));
-      fireEvent.click(within(screen.getByRole("tablist", { name: "Comment payer" })).getByRole("tab", { name: "Payer sur plusieurs mois" }));
-      const f = etapes();
-      expect(f).toHaveLength(5);
-      expect(f[0]).toMatch(/0 €/);
-      expect(f[1]).toMatch(/validation/i);
-      expect(f[1]).toContain(eur(acompte) + " TTC");
-      expect(f[3]).toMatch(/livraison du site/i);
-      expect(f[3]).toContain(eur(300) + " TTC");
-      expect(f[4]).toMatch(/au minimum/i);
-      expect(f[4]).toContain(eur(199) + " TTC");
-      expect(f[4]).toMatch(/abonnement inclus/i);
-      const t = texte();
-      expect(t).toContain("Total pour que le site soit à vous");
-      expect(t).toMatch(/à partir de/i);
-      expect(t).toContain(eur(total) + " TTC");
-      expect(t).not.toMatch(/Location|louer/);
+      expect(texte()).toContain(eur(prix) + " TTC");
+      expect(texte()).toContain(ABONNEMENT_DEMARRE_SITE);
+      for (const montant of versements) expect(etapes().some((e) => e.includes(eur(montant) + " TTC"))).toBe(true);
     });
   }
+  it("Premium coûte 3 999 euros sans inventer de paiements ni d'abonnement", () => {
+    const texte = afficher();
+    expect(PACK_PREMIUM.prix).toBe(3999);
+    fireEvent.click(within(screen.getByRole("tablist", { name: "Votre pack" })).getByRole("tab", { name: "Premium" }));
+    expect(texte()).toContain(eur(3999) + " TTC");
+    expect(etapes()).toEqual([]);
+    expect(texte()).not.toContain("Dont un acompte");
+    expect(screen.getByRole("link", { name: "Discuter de l’offre Premium" })).toHaveAttribute("href", "https://biolystes.pro/rdv");
+  });
 });
