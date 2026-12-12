@@ -674,7 +674,7 @@ ${variante.ctaClair ? `.lyh--variante .lyh-btn-black{ background:#fff; color:#00
                    insérées dans le titre, entre « cosmétique » et « bio et
                    végane ». Produits cosmétiques du catalogue, pas ceux de
                    mode de l'accueil. */
-                const bio = variante.classe?.includes("lyh--bio") && i === 1 && ligne.startsWith("cosmétique ");
+                const bio = variante.classe?.includes("lyh--bio") && i === 1 && ligne === "cosmétique";
                 return (
                   <span key={ligne}>
                     {i > 0 && <br className="lyh-br" />}
@@ -692,7 +692,7 @@ ${variante.ctaClair ? `.lyh--variante .lyh-btn-black{ background:#fff; color:#00
                             <VideoAuto src={A.avatar} preload="metadata" poster={A.avatarPoster} />
                           </span>
                         </span>{" "}
-                        {ligne.slice("cosmétique ".length)}
+                        {ligne.slice("cosmétique".length)}
                       </>
                     ) : (
                       ligne
