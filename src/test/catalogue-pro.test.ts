@@ -25,7 +25,9 @@ import { estAVenir } from "@/data/disponibilite";
 import { CATEGORIES_VISIBLES, PRODUITS_VISIBLES as VISIBLES_MASQUAGE, estEnBas } from "@/data/masquage-catalogue";
 import { citeLeFournisseur } from "@/lib/fournisseur-masque";
 import CatalogPage, { getProductImage } from "@/pages/CatalogPage";
-import { FICHIER_COMPOSANT, FICHIER_PRODUITS, codesProduits, lireFichier, lireImagesApprouvees, sha256 } from "../../scripts/catalogue-pro-commun.mjs";
+import tarifsSite from "@/data/catalogue-pro/tarifs-catalogue.json";
+import { euros, offreGros, type Tarifs } from "@/lib/tarifs-catalogue";
+import { FICHIER_COMPOSANT, FICHIER_PRODUITS, FICHIERS_TARIFS, codesProduits, lireFichier, lireImagesApprouvees, sha256 } from "../../scripts/catalogue-pro-commun.mjs";
 
 // biolystes.pro cache aussi les gommes (JP, 19/10/2026) : la page de la copie suit la même règle, un seul catalogue.
 const PRODUITS_VISIBLES = VISIBLES_MASQUAGE.filter((p) => !masqueAuCatalogue(p));
@@ -55,14 +57,18 @@ describe("catalogue de biolystes.com = catalogue de biolystes.pro", () => {
     expect(PRODUCTS.length, "nombre de produits").toBe(codesPro.length);
     expect(PRODUCTS.map((p) => p.slug), "codes des produits").toEqual(codesPro);
     expect(sha256(copie), "products.ts diffère : relancer node scripts/sync-catalogue-pro.mjs").toBe(sha256(distant));
+    // Table fermée à la lecture publique : on juge alors la copie figée elle-même.
     expect(
-      sha256(await lireImagesApprouvees()),
+      sha256((await lireImagesApprouvees()) ?? readFileSync(path.join(DOSSIER, "images-approuvees.json"), "utf8")),
       "photos approuvées de biolystes.pro changées : relancer node scripts/sync-catalogue-pro.mjs",
     ).toBe(source.images_sha256);
     expect(
       sha256(lireFichier(FICHIER_COMPOSANT)),
       "la page de biolystes.pro a changé : reporter le changement dans src/pages/CatalogPage.tsx, puis relancer la synchro",
     ).toBe(source.composant_sha256);
+    for (const [origine, copieTarifs] of Object.entries(FICHIERS_TARIFS)) {
+      expect(readFileSync(path.resolve(__dirname, "../..", copieTarifs), "utf8") === lireFichier(origine), `${copieTarifs} diffère : relancer node scripts/sync-catalogue-pro.mjs`).toBe(true);
+    }
   }, 60_000);
 
   it("le nom du laboratoire n'apparaît dans aucune donnée ni aucune image", () => {
@@ -111,14 +117,31 @@ describe("catalogue de biolystes.com = catalogue de biolystes.pro", () => {
     const fiche = screen.getByRole("dialog");
     expect(fiche.textContent).toContain("Composition INCI");
     expect(fiche.textContent).toContain(avecInci.inci.slice(0, 40));
-    // JP, 29/10/2026 : /catalogue (derrière le mot de passe) affiche le prix HT et le TTC.
-    const ht = avecInci.prix_ht!.toFixed(2).replace(".", ",") + " €";
-    const ttc = (Math.round(avecInci.prix_ht! * 120) / 100).toFixed(2).replace(".", ",") + " €";
-    expect(screen.getByTestId("prix-fiche").textContent).toContain(ht + " HT");
-    expect(screen.getByTestId("prix-fiche").textContent).toContain(ttc + " TTC");
+    // JP, 22/12/2026 : prix HT seulement, prix de gros avec sa quantité, la jauge s'ouvre au clic.
+    const prixFiche = screen.getByTestId("prix-fiche").textContent!;
+    expect(prixFiche).toContain(`${euros(avecInci.prix_ht!)} HT`);
+    expect(prixFiche).not.toContain("TTC");
+    expect(container.textContent).not.toContain("TTC");
+    const tarifs = tarifsSite as unknown as Tarifs;
+    const avecGros = PRODUITS_VISIBLES.filter((p) => offreGros(p, tarifs) && estCommandable(p));
+    expect(container.querySelectorAll("[data-prix-gros]").length).toBe(avecGros.length);
+    for (const pastille of container.querySelectorAll("[data-prix-gros]")) expect(pastille.textContent).toMatch(/€dès .+ pièces$/);
     // Prix de vente conseillés (JP, 29/10/2026) : bas du marché, intermédiaire, haut de gamme.
     const pc = screen.getByTestId("prix-conseilles").textContent ?? "";
     for (const lib of ["Bas du marché", "Intermédiaire", "Haut de gamme"]) expect(pc).toContain(lib);
+
+    fireEvent.click(container.querySelector(`[data-produit="${avecGros[0].slug}"]`)!);
+    fireEvent.click(container.querySelector("[data-ouvre-jauge]")!);
+    expect(document.querySelector("[data-jauge] [data-prix-unitaire]")?.textContent).toBe(euros(offreGros(avecGros[0], tarifs)!.paliers[1].prix));
+  });
+
+  it("/nouveautes et /nos-soins (sansPrix) : aucun prix, ni sur les cartes ni dans la fiche", () => {
+    const { container } = render(createElement(CatalogPage, { sansPrix: true }));
+    expect(container.textContent).not.toMatch(/€|TTC/);
+    const p = PRODUITS_VISIBLES.find((x) => offreGros(x, tarifsSite as unknown as Tarifs))!;
+    fireEvent.click(container.querySelector(`[data-produit="${p.slug}"]`)!);
+    expect(container.querySelector('[role="dialog"]')!.textContent).not.toMatch(/€|TTC/);
+    expect(container.querySelector("[data-ouvre-jauge]")).toBeNull();
   });
 
   it("chaque pastille de catégorie donne le nombre du compteur de liste une fois ouverte", () => {

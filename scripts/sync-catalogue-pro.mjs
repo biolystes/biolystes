@@ -18,6 +18,9 @@
                             empreinte des photos approuvées et du composant
                             src/pages/CataloguePage.tsx de biolystes.pro
 
+   Et, à l'identique (FICHIERS_TARIFS) : les tarifs par quantité, leur calcul
+   et les composants de prix (pastille, bloc de prix, jauge).
+
    Le composant n'est pas recopié tel quel (il porte les boutons du
    back-office) : src/pages/CatalogPage.tsx en est l'adaptation. Son empreinte
    sert d'alarme : si biolystes.pro change sa page (badge « Nouveau », filtre
@@ -28,7 +31,7 @@
 
    Usage : node scripts/sync-catalogue-pro.mjs   (exige `gh` connecté au
    compte biolystes). */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -36,6 +39,7 @@ import {
   FICHIER_CARTE_IMAGES,
   FICHIER_COMPOSANT,
   FICHIER_PRODUITS,
+  FICHIERS_TARIFS,
   citeLeFournisseur,
   codesProduits,
   dernierCommit,
@@ -51,9 +55,12 @@ const commit = dernierCommit();
 const produits = lireFichier(FICHIER_PRODUITS, commit);
 const carteImages = lireFichier(FICHIER_CARTE_IMAGES, commit);
 const composant = lireFichier(FICHIER_COMPOSANT, commit);
-const imagesApprouvees = await lireImagesApprouvees(commit);
+const tarifs = Object.entries(FICHIERS_TARIFS).map(([source, copie]) => [copie, lireFichier(source, commit)]);
+const imagesLues = await lireImagesApprouvees(commit);
+if (imagesLues === null) console.warn("Photos approuvées : table fermée à la lecture publique, celles déjà figées sont gardées.");
+const imagesApprouvees = imagesLues ?? readFileSync(path.join(CIBLE, "images-approuvees.json"), "utf8");
 
-for (const [nom, texte] of [["products.ts", produits], ["clean-image-map.json", carteImages], ["images-approuvees.json", imagesApprouvees]]) {
+for (const [nom, texte] of [["products.ts", produits], ["clean-image-map.json", carteImages], ["images-approuvees.json", imagesApprouvees], ...tarifs]) {
   if (citeLeFournisseur(texte)) throw new Error(`${nom} cite le fournisseur : copie refusée.`);
 }
 
@@ -65,6 +72,10 @@ mkdirSync(CIBLE, { recursive: true });
 writeFileSync(path.join(CIBLE, "products.ts"), produits);
 writeFileSync(path.join(CIBLE, "clean-image-map.json"), carteImages);
 writeFileSync(path.join(CIBLE, "images-approuvees.json"), imagesApprouvees);
+for (const [copie, texte] of tarifs) {
+  mkdirSync(path.dirname(path.join(RACINE, copie)), { recursive: true });
+  writeFileSync(path.join(RACINE, copie), texte);
+}
 writeFileSync(
   path.join(CIBLE, "source.json"),
   JSON.stringify(

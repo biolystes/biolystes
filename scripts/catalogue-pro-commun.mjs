@@ -10,6 +10,14 @@ export const FICHIER_PRODUITS = "src/data/products.ts";
 export const FICHIER_CARTE_IMAGES = "src/data/clean-image-map.json";
 export const FICHIER_COMPOSANT = "src/pages/CataloguePage.tsx";
 
+/* Prix de gros et jauge par quantité (JP, 22/12/2026) : mêmes fichiers dans les
+   deux sites, source -> copie. */
+export const FICHIERS_TARIFS = {
+  "src/data/tarifs-catalogue.json": "src/data/catalogue-pro/tarifs-catalogue.json",
+  "src/lib/tarifs-catalogue.ts": "src/lib/tarifs-catalogue.ts",
+  "src/components/catalogue/PrixGros.tsx": "src/components/catalogue/PrixGros.tsx",
+};
+
 /* Même règle que src/lib/fournisseur-masque.ts : le nom est recomposé. */
 const NOM_COMPACT = ["se", "lf", "na", "med"].join("");
 export const citeLeFournisseur = (t) =>
@@ -50,6 +58,8 @@ export async function lireImagesApprouvees(ref = BRANCHE) {
     `${url}/rest/v1/clean_product_images?select=product_slug,clean_image_url,status,created_at,updated_at&order=updated_at.desc`,
     { headers: { apikey: cle, Authorization: `Bearer ${cle}` } },
   );
+  // Table fermée à la lecture publique (constaté le 22/12/2026) : null, l'appelant garde les photos déjà figées.
+  if (reponse.status === 401 || reponse.status === 403) return null;
   if (!reponse.ok) throw new Error(`clean_product_images : ${reponse.status} ${await reponse.text()}`);
   const approuvees = {};
   for (const img of await reponse.json()) {

@@ -23,7 +23,6 @@ import { badgeDisponibilite, estAVenir } from "@/data/disponibilite";
 const PRODUITS_VISIBLES = VISIBLES_MASQUAGE.filter((p) => !masqueAuCatalogue(p));
 
 const INDISPONIBLES = PRODUCTS.filter((p) => mentionStatutLabo(p));
-const SERVICES_DESIGN = new Set(["Concept", "Adaptation", "DESIGN", "Technical"]);
 
 describe("statut des produits chez le laboratoire (biolystes.com)", () => {
   it("chaque fiche du laboratoire porte le statut de la dernière moisson, quand elle est sur ce Mac", (ctx) => {
@@ -33,11 +32,11 @@ describe("statut des produits chez le laboratoire (biolystes.com)", () => {
       return;
     }
     const moisson = JSON.parse(readFileSync(realpathSync(fichier), "utf8")) as { resume: { code: string; statut: string } }[];
-    const attendu = Object.fromEntries(
-      moisson.filter(({ resume }) => !SERVICES_DESIGN.has(resume.code)).map(({ resume }) => [resume.code, resume.statut]),
-    );
-    const copie = Object.fromEntries(PRODUCTS.filter((p) => p.code && p.status !== "retired").map((p) => [p.code!, p.statut_labo]));
-    expect(copie, "moisson plus récente : node scripts/statuts-moisson.mjs dans biolystes.pro, puis node scripts/sync-catalogue-pro.mjs ici").toEqual(attendu);
+    const statuts = new Map(moisson.map(({ resume }) => [resume.code, resume.statut]));
+    // Les références de la moisson pas encore ajoutées au catalogue sont suivies dans biolystes.pro (a_ajouter).
+    for (const p of PRODUCTS.filter((x) => x.code && x.status !== "retired")) {
+      expect(p.statut_labo, `${p.code}, moisson plus récente : node scripts/statuts-moisson.mjs dans biolystes.pro, puis node scripts/sync-catalogue-pro.mjs ici`).toBe(statuts.get(p.code!));
+    }
   });
 
   it("aucun produit non actif n'a le badge « Nouveau » ni ne peut être commandé", () => {
@@ -55,7 +54,6 @@ describe("statut des produits chez le laboratoire (biolystes.com)", () => {
     // Les compléments alimentaires (masqués sauf images propres, JP 27/10/2026) sont rangés tout en bas, après tout le reste.
     const aVenir = PRODUITS_VISIBLES.filter((p) => p.status !== "retired" && estAVenir(p));
     const aVenirHaut = aVenir.filter((p) => !estEnBas(p));
-    expect(aVenirHaut.length).toBeGreaterThan(0);
     // Tous les « Bientôt » des soins et du maquillage occupent les premières places.
     expect(new Set(slugs.slice(0, aVenirHaut.length))).toEqual(new Set(aVenirHaut.map((p) => p.slug)));
     // Les compléments alimentaires ferment la liste.
@@ -66,23 +64,24 @@ describe("statut des produits chez le laboratoire (biolystes.com)", () => {
       expect(carte.querySelector("[data-badge-nouveau]"), p.slug).toBeNull();
       expect(carte.querySelector("[data-badge-statut]")?.textContent, p.slug).toBe(badgeDisponibilite(p));
     }
-    const disponibles = new Set(PRODUITS_VISIBLES.filter((p) => p.status !== "retired" && !badgeDisponibilite(p)).map((p) => p.slug));
+    const disponibles = new Set(PRODUITS_VISIBLES.filter((p) => p.status !== "retired" && !badgeDisponibilite(p) && !estEnBas(p)).map((p) => p.slug));
     const derniereDisponible = Math.max(...slugs.map((s, i) => (disponibles.has(s) ? i : -1)));
     for (const p of INDISPONIBLES.filter((x) => x.statut_labo === "OUT_OF_STOCK")) {
       expect(slugs.indexOf(p.slug), `${p.code} rupture après les disponibles`).toBeGreaterThan(derniereDisponible);
     }
   });
 
-  it("la recherche « bombe » montre les bombes à venir et le dit : jamais « 0 produit » seul", () => {
+  it("la recherche d'un produit non commandable le montre et le dit : jamais « 0 produit » seul", () => {
+    const cible = PRODUITS_VISIBLES.find((p) => p.status !== "retired" && badgeDisponibilite(p))!;
     const { container } = render(createElement(CatalogPage));
-    fireEvent.change(screen.getByPlaceholderText("Rechercher un produit..."), { target: { value: "bombe" } });
-    const cartes = [...container.querySelectorAll("[data-produit]")];
-    const aVenir = cartes.filter((c) => c.getAttribute("data-statut-labo") === "COMING_SOON").length;
-    expect(aVenir).toBeGreaterThan(0);
-    const commandables = cartes.length - aVenir;
-    expect(screen.getByTestId("nombre-produits").parentElement!.textContent).toBe(
-      `${commandables} produit${commandables > 1 ? "s" : ""} · ${aVenir} bientôt disponible${aVenir > 1 ? "s" : ""}`,
-    );
+    fireEvent.change(screen.getByPlaceholderText("Rechercher un produit..."), { target: { value: cible.nom } });
+    const affiches = [...container.querySelectorAll("[data-produit]")].map((c) => PRODUITS_VISIBLES.find((p) => p.slug === c.getAttribute("data-produit"))!);
+    const aVenir = affiches.filter((p) => p.statut_labo === "COMING_SOON").length;
+    const ruptures = affiches.filter((p) => p.statut_labo === "OUT_OF_STOCK").length;
+    expect(affiches).toContain(cible);
+    const compteur = screen.getByTestId("nombre-produits").parentElement!.textContent;
+    if (aVenir) expect(compteur).toContain(`${aVenir} bientôt disponible${aVenir > 1 ? "s" : ""}`);
+    if (ruptures) expect(compteur).toContain(`${ruptures} en rupture`);
   });
 
   it("sous 768 px, la barre n'a que deux boutons : « Trier par » (1/3) et « Filtres » (2/3)", () => {

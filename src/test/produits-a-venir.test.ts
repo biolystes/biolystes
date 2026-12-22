@@ -8,10 +8,12 @@ describe("produits à venir", () => {
   it("le catalogue contient les 10 sachets d'essai SC", () => {
     expect(sachets).toHaveLength(10);
   });
-  it("chaque sachet porte le badge « Bientôt » et ne se commande pas", () => {
+  it("chaque sachet suit la moisson : sans badge et commandable s'il est actif, badgé et non commandable sinon", () => {
+    // Sortis le 21/12/2026 : la disponibilité vient de la moisson, elle n'est plus figée ici.
     for (const p of sachets) {
-      expect(badgeDisponibilite(p), p.code).toBe("Bientôt");
-      expect(peutEtreCommande(p), p.code).toBe(false);
+      const actif = p.statut_labo === "actif";
+      expect(badgeDisponibilite(p) === null, p.code).toBe(actif);
+      expect(peutEtreCommande(p), p.code).toBe(actif);
     }
   });
   it("un produit au statut coming_soon porte « Bientôt » et ne se commande pas", () => {
