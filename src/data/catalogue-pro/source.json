@@ -1,13 +1,13 @@
 {
   "depot": "biolystes/commandcenterbiolystes",
-  "commit": "cd919231a21920b708cada018f1064f0dfb10a2f",
+  "commit": "9c2c084018bccbcaccd86d2a20ba4f1a0012034c",
   "fichier": "src/data/products.ts",
-  "sha256": "b3326725d14b423141b0c721eaaadce4f933d1162426b40cd725cb81af91017a",
+  "sha256": "96ebc28257f9c9056a5245a01fd7e53415555788e54ec33cd138504674bd460e",
   "nombre": 306,
   "codes_sha256": "413950af8fbfad980dff790eb3db2e43038eec679fb8858f2508c8eb4332051f",
   "carte_images_sha256": "e8871c9b249e22efecde7929a85c62945379f1c22364151ffce070864c7ea084",
   "images_approuvees": 183,
   "images_sha256": "92169535d53801aa1a02b523d6c955a1e0784606709c78673054c41537763426",
   "composant": "src/pages/CataloguePage.tsx",
-  "composant_sha256": "5252979f4ed5e06ab111b3be0642ed8c57ab3c23822abe1397f1c95fec09b148"
+  "composant_sha256": "a0f7689f5f943c8c606837d0c50ebdd4ac105f0404b25799bc214460e162eaed"
 }

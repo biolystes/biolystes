@@ -411,17 +411,12 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
                   <DescriptionCoupee texte={product.description} />
                 )}
 
-                <div className="flex gap-1 flex-wrap">
-                  {etiquettesCarte(product).slice(0, 3).map((cert) => (
-                    <span key={cert} className="px-[7px] py-[2px] rounded-[6px] text-[8px] font-semibold tracking-[0.3px] whitespace-nowrap" style={{ background: "rgba(13,31,36,0.06)", color: "#4b5357" }}>
-                      {cert}
+                <div data-etiquettes className="flex gap-[3px] overflow-hidden" style={{ height: 16, containerType: "inline-size" }}>
+                  {etiquettesCarte(product).map((e) => (
+                    <span key={e} className="rounded-[6px] min-w-0 overflow-hidden text-ellipsis leading-[16px] font-semibold whitespace-nowrap" style={{ background: "rgba(13,31,36,0.06)", color: "#4b5357", fontSize: "clamp(7px, 5cqw, 8px)", letterSpacing: "clamp(0px, 1cqw - 1.5px, 0.3px)", padding: "0 clamp(4px, 3.2cqw, 7px)" }}>
+                      {e}
                     </span>
                   ))}
-                  {etiquettesCarte(product).length > 3 && (
-                    <span className="text-[8px] font-semibold self-center" style={{ color: "#9ca3af" }}>
-                      +{etiquettesCarte(product).length - 3}
-                    </span>
-                  )}
                 </div>
 
 
