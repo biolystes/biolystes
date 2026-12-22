@@ -24,7 +24,8 @@ const CSS = `
   padding:0 clamp(28px,4.5vw,64px); }
 .nsb-h{ font-family:'Bricolage Grotesque'; font-weight:500; font-size:clamp(24px,0.6vw,50px); line-height:1.1; letter-spacing:-.02em;
   margin:0 0 12px; max-width:min(calc(100% - 40px), 600px); color:#fff; text-wrap:balance; }
-.nsb-p{ font-size:15px; line-height:1.45; color:rgba(255,255,255,.9); margin:0 0 22px; max-width:640px; text-wrap:pretty; }
+.nsb .nsb-p, p.nsb-p{ color:#ffffff !important; }
+.nsb-p{ font-size:15px; line-height:1.45; margin:0 0 22px; max-width:640px; text-wrap:pretty; }
 .nsb-btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 1px 11px 9px; min-height:52px; border-radius:999px;
   font-size:13px; font-weight:500; line-height:1; text-decoration:none; min-width:183px; background:#000; color:#fff;
   transition:opacity .2s, transform .2s, background-color .2s; }

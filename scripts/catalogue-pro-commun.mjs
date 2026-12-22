@@ -15,6 +15,7 @@ export const FICHIER_COMPOSANT = "src/pages/CataloguePage.tsx";
 export const FICHIERS_TARIFS = {
   "src/data/tarifs-catalogue.json": "src/data/catalogue-pro/tarifs-catalogue.json",
   "src/lib/tarifs-catalogue.ts": "src/lib/tarifs-catalogue.ts",
+  "src/lib/etiquettes-carte.ts": "src/lib/etiquettes-carte.ts",
   "src/components/catalogue/PrixGros.tsx": "src/components/catalogue/PrixGros.tsx",
 };
 
