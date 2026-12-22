@@ -61,7 +61,10 @@ import cleanImageEntries from "@/data/catalogue-pro/clean-image-map.json";
 import imagesApprouvees from "@/data/catalogue-pro/images-approuvees.json";
 import { CTA_URL } from "./pied/elements";
 import { badgeDisponibilite } from "@/data/disponibilite";
-import { CATEGORIES_VISIBLES, PRODUITS_VISIBLES } from "@/data/masquage-catalogue";
+import { CATEGORIES_VISIBLES, PRODUITS_VISIBLES as PRODUITS_VISIBLES_SITE } from "@/data/masquage-catalogue";
+import tarifsSite from "@/data/catalogue-pro/tarifs-catalogue.json";
+import { offreGros, useProduitsTarifes, useTarifs, type Tarifs } from "@/lib/tarifs-catalogue";
+import { BlocPrix, PastilleGros } from "@/components/catalogue/PrixGros";
 import { INTRO_K_BEAUTY } from "@/data/k-beauty";
 import { slugOrigine, SUFFIXE_NOM_K_BEAUTY } from "@/data/k-beauty-copies";
 import NouveauSiteBanner from "@/components/NouveauSiteBanner";
@@ -188,7 +191,8 @@ function DescriptionCoupee({ texte }: { texte: string }) {
    la page commence par la barre de filtres, puis le titre de la catégorie active. */
 /* Prix HT affichés sur /catalogue (derrière le mot de passe) : JP, 29/10/2026,
    « rends visible les prix » après le message de Maison Lynéor (« quand tu rentres
-   dans les produits existants, il n'y a plus les prix »). prix_ht = catalogue TTC ÷ 1,2. */
+   dans les produits existants, il n'y a plus les prix »). JP, 22/12/2026 : prix HT
+   seulement, prix de gros en avant avec sa quantité, jauge par quantité dans la fiche. */
 const euros = (n: number) => n.toFixed(2).replace(".", ",") + " €";
 
 export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }) {
@@ -196,10 +200,14 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
   const [selection, setSelection] = useState<Selection>(selectionVide);
   const [tri, setTri] = useState<Tri>("nouveautes");
   // Fiche ouverte sur son propre slug : /catalogue?produit=<slug> (copies K-beauty comprises).
-  const [selectedProduct, setSelectedProductEtat] = useState<typeof PRODUCTS[0] | null>(() => {
+  // Prix HT, disponibilités et paliers de la dernière moisson publiée (JP, 22/12/2026).
+  const tarifs = useTarifs(tarifsSite as unknown as Tarifs);
+  const PRODUITS_VISIBLES = useProduitsTarifes(PRODUITS_VISIBLES_SITE, tarifs);
+  const [produitChoisi, setSelectedProductEtat] = useState<typeof PRODUCTS[0] | null>(() => {
     const s = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("produit") : null;
     return (s && PRODUITS_VISIBLES.find((p) => p.slug === s)) || null;
   });
+  const selectedProduct = produitChoisi && (PRODUITS_VISIBLES.find((p) => p.slug === produitChoisi.slug) ?? produitChoisi);
   const setSelectedProduct = (p: typeof PRODUCTS[0] | null) => {
     setSelectedProductEtat(p);
     const u = new URL(window.location.href);
@@ -208,7 +216,7 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
   };
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
 
-  const options = useMemo(() => optionsFiltres(PRODUITS_VISIBLES), []);
+  const options = useMemo(() => optionsFiltres(PRODUITS_VISIBLES), [PRODUITS_VISIBLES]);
 
   /* Une photo de NOS produits par catégorie, pour la grille du filtre « Catégorie » :
      le premier produit disponible de la catégorie qui a une vraie photo. */
@@ -225,12 +233,12 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
     for (const c of CATEGORIES_FILTRE) if (c.id !== "all") out[c.id] = photo(PRODUITS_VISIBLES.filter((x) => x.categorie === c.id), pris);
     out.all = photo(PRODUITS_VISIBLES.filter((x) => x.categorie !== "supplements"), pris);
     return out;
-  }, []);
+  }, [PRODUITS_VISIBLES]);
   const nombresCategories = useMemo(() => {
     const out: Record<string, number> = { all: compterCommandables(PRODUITS_VISIBLES) };
     for (const c of CATEGORIES_FILTRE) if (c.id !== "all") out[c.id] = compterCommandables(PRODUITS_VISIBLES.filter((x) => x.categorie === c.id));
     return out;
-  }, []);
+  }, [PRODUITS_VISIBLES]);
 
   const basculer = (cle: CleFiltre, valeur: string) =>
     setSelection((prev) => {
@@ -255,7 +263,7 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
     });
     // « Inspiré K-beauty » seule : ordre du rituel.
     return seuleKBeauty(selection) ? trierRituel(liste) : trier(liste, tri);
-  }, [search, selection, tri]);
+  }, [search, selection, tri, PRODUITS_VISIBLES]);
 
   // Un seul nombre de produits sur la page : les commandables (compléments compris, retirés exclus).
   const nombreAffiche = compterCommandables(filtered);
@@ -413,8 +421,9 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
 
                 <div className="flex flex-wrap items-center justify-between gap-x-1.5 gap-y-1 mt-auto pt-[6px]" style={{ borderTop: "1px solid #e5e7eb" }}>
                   {!(sansPrix && product.status !== "retired" && !badgeDisponibilite(product)) && (
-                    <span className="text-[10px] leading-tight text-muted-foreground">{product.status === "retired" ? "Non commandable" : badgeDisponibilite(product) ? "Pas encore commandable" : product.prix_ht != null ? <span data-prix-carte className="font-semibold" style={{ color: "rgb(17,17,17)" }}>{euros(product.prix_ht)} <span className="font-normal">HT</span></span> : "Prix sur devis"}</span>
+                    <span className="text-[10px] leading-tight text-muted-foreground">{product.status === "retired" ? "Non commandable" : badgeDisponibilite(product) ? "Pas encore commandable" : product.prix_ht != null ? <span data-prix-carte className="font-bold text-[15px] whitespace-nowrap" style={{ color: "rgb(17,17,17)" }}>{euros(product.prix_ht)} <span className="font-normal">HT</span></span> : "Prix sur devis"}</span>
                   )}
+                  {!sansPrix && !badgeDisponibilite(product) && offreGros(product, tarifs) && <PastilleGros offre={offreGros(product, tarifs)!} />}
                   <span className="px-[9px] py-[3px] rounded-full text-[8px] font-bold uppercase tracking-[0.4px] whitespace-nowrap" style={{ background: "rgb(29,29,31)", color: "#ffffff" }}>
                     {LABEL_CATEGORIE[product.categorie] || product.categorie}
                   </span>
@@ -466,6 +475,12 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
                 </span>
               )}
 
+              {!sansPrix && (selectedProduct.prix_ht != null ? (
+                <BlocPrix key={selectedProduct.slug} nom={selectedProduct.nom} prixHt={selectedProduct.prix_ht} offre={offreGros(selectedProduct, tarifs)} />
+              ) : (
+                <a href="/rdv" data-testid="prix-fiche" className="text-[13px] font-semibold underline" style={{ color: "rgb(17,17,17)" }}>Prix sur devis</a>
+              ))}
+
               {selectedProduct.star_features.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {selectedProduct.star_features.map((f) => (
@@ -514,18 +529,6 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
                 </div>
               )}
 
-              {!sansPrix && (
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 pt-2" style={{ borderTop: "1px solid #e5e7eb" }} data-testid="prix-fiche">
-                  {selectedProduct.prix_ht != null ? (
-                    <>
-                      <span className="text-[15px] font-semibold" style={{ color: "rgb(17,17,17)" }}>{euros(selectedProduct.prix_ht)} HT</span>
-                      <span className="text-[12px]" style={{ color: "#666666" }}>{euros(Math.round(selectedProduct.prix_ht * 120) / 100)} TTC · prix unitaire, hors frais de livraison</span>
-                    </>
-                  ) : (
-                    <a href="/rdv" className="text-[13px] font-semibold underline" style={{ color: "rgb(17,17,17)" }}>Prix sur devis</a>
-                  )}
-                </div>
-              )}
               {/* Prix de vente conseillés, même calcul que biolystes.pro (JP, 29/10/2026, demande de Maison Lynéor) :
                   prix_conseilles du catalogue, sinon HT × 2,2 / × 3,5 / × 4,5, arrondis à l'euro. */}
               {!sansPrix && (() => {
