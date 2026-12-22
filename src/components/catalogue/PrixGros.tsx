@@ -2,24 +2,29 @@
    cartes, bloc de prix de la fiche, jauge par quantité. Fichier identique dans
    biolystes.pro et biolystes.com (recopié par scripts/sync-catalogue-pro.mjs).
    Styles en ligne : les deux sites ne génèrent pas les mêmes classes. */
-import { useEffect, useId, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { economies, euros, nombre, pourcent, quantitePalier, type OffreGros } from "@/lib/tarifs-catalogue";
+import { avecTva, economies, euros, nombre, pourcent, quantitePalier, type OffreGros } from "@/lib/tarifs-catalogue";
 
 const NOIR = "rgb(17,17,17)";
 const GRIS = "#666666";
 const ROSE = "#b4134f";
 const FOND_ROSE = "#fde7ef";
 
-/** Carte : « 4,44 € dès 5 000 pièces ». */
+/** Bouton « TVA » de la barre de filtres (JP, 22/12/2026) : faux = prix HT, vrai = prix TTC. */
+export const Tva = createContext(false);
+
+/** Carte : « 4,44 € dès 5 000 pièces », sur la même ligne que le prix HT (JP, 22/12/2026).
+    Les tailles suivent la largeur de la carte (cqw) : le parent porte containerType. */
 export function PastilleGros({ offre }: { offre: OffreGros }) {
+  const tva = useContext(Tva);
   return (
     <span
       data-prix-gros
-      style={{ display: "inline-flex", flexWrap: "wrap", alignItems: "baseline", columnGap: 4, padding: "3px 9px", borderRadius: 10, background: FOND_ROSE, color: ROSE, lineHeight: 1.35 }}
+      style={{ display: "inline-flex", flexShrink: 0, alignItems: "baseline", columnGap: 3, padding: "3px clamp(3px, 4cqw - 1.5px, 9px)", borderRadius: 10, background: FOND_ROSE, color: ROSE, lineHeight: 1.35, whiteSpace: "nowrap" }}
     >
-      <span style={{ fontSize: 12, fontWeight: 700, whiteSpace: "nowrap" }}>{euros(offre.prix)}</span>
-      <span style={{ fontSize: 9, whiteSpace: "nowrap" }}>dès {nombre(offre.des)} pièces</span>
+      <span style={{ fontSize: "clamp(9px, 5.2cqw, 11px)", fontWeight: 700 }}>{euros(avecTva(offre.prix, tva))}</span>
+      <span style={{ fontSize: "clamp(7px, 3.6cqw, 8px)" }}>dès {nombre(offre.des)}<span data-unite> pièces</span></span>
     </span>
   );
 }
@@ -27,9 +32,10 @@ export function PastilleGros({ offre }: { offre: OffreGros }) {
 /** Fiche : prix de gros (ouvre la jauge) à côté du prix unitaire. */
 export function BlocPrix({ nom, prixHt, offre }: { nom: string; prixHt: number; offre: OffreGros | null }) {
   const [ouverte, setOuverte] = useState(false);
+  const tva = useContext(Tva);
   const etiquette = { display: "block", fontSize: 10, fontWeight: 700, letterSpacing: "0.5px", textTransform: "uppercase" } as const;
   const montant = { fontSize: 19, fontWeight: 700, lineHeight: 1.3, whiteSpace: "nowrap" } as const;
-  const HT = <span style={{ fontSize: 11, fontWeight: 400 }}>HT</span>;
+  const HT = <span style={{ fontSize: 11, fontWeight: 400 }}>{tva ? "TTC" : "HT"}</span>;
   return (
     <div data-testid="prix-fiche">
       <div style={{ display: "grid", gridTemplateColumns: offre ? "1fr 1fr" : "1fr", gap: 8 }}>
@@ -43,7 +49,7 @@ export function BlocPrix({ nom, prixHt, offre }: { nom: string; prixHt: number; 
           >
             <span style={etiquette}>Prix de gros</span>
             <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 4 }}>
-              <span style={montant}>{euros(offre.prix)} {HT}</span>
+              <span style={montant}>{euros(avecTva(offre.prix, tva))} {HT}</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
             </span>
             <span style={{ display: "block", fontSize: 11, whiteSpace: "nowrap" }}>dès {nombre(offre.des)} pièces</span>
@@ -51,7 +57,7 @@ export function BlocPrix({ nom, prixHt, offre }: { nom: string; prixHt: number; 
         )}
         <div style={{ borderRadius: 12, padding: "12px 14px", background: "#f3f4f5", color: NOIR }}>
           <span style={etiquette}>Prix normal</span>
-          <span style={{ ...montant, display: "block" }}>{euros(prixHt)} {HT}</span>
+          <span style={{ ...montant, display: "block" }}>{euros(avecTva(prixHt, tva))} {HT}</span>
           <span style={{ display: "block", fontSize: 11, color: GRIS }}>1 pièce</span>
         </div>
       </div>
@@ -76,7 +82,10 @@ input.jauge-quantite.jauge-quantite.jauge-quantite{border:0!important;outline:no
 `;
 
 function JaugeQuantite({ nom, prixHt, offre, fermer }: { nom: string; prixHt: number; offre: OffreGros; fermer: () => void }) {
-  const { paliers } = offre;
+  const tva = useContext(Tva);
+  const prixNormal = avecTva(prixHt, tva);
+  const paliers = offre.paliers.map((p) => ({ ...p, prix: avecTva(p.prix, tva) }));
+  const taxe = tva ? "TTC" : "HT";
   const [rang, setRang] = useState(1); // premier palier avec remise
   const titre = useId();
   const curseur = useRef<HTMLInputElement>(null);
@@ -166,7 +175,7 @@ function JaugeQuantite({ nom, prixHt, offre, fermer }: { nom: string; prixHt: nu
           value={rang}
           onChange={(e) => setRang(Number(e.target.value))}
           aria-label="Quantité commandée"
-          aria-valuetext={`${quantitePalier(palier)} pièces, ${euros(palier.prix)} hors taxes la pièce`}
+          aria-valuetext={`${quantitePalier(palier)} pièces, ${euros(palier.prix)} ${tva ? "toutes taxes comprises" : "hors taxes"} la pièce`}
           style={{ ["--part" as string]: `${part * 100}%` }}
         />
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: GRIS, marginBottom: 16 }}>
@@ -181,20 +190,20 @@ function JaugeQuantite({ nom, prixHt, offre, fermer }: { nom: string; prixHt: nu
           </div>
           <div style={ligne}>
             <span style={libelle}>
-              Prix unitaire HT
-              <span style={precision}>Prix normal : {euros(prixHt)}</span>
+              Prix unitaire {taxe}
+              <span style={precision}>Prix normal : {euros(prixNormal)}</span>
             </span>
             <span data-prix-unitaire style={{ ...valeur, fontSize: 20, color: palier.remise ? ROSE : NOIR }}>{euros(palier.prix)}</span>
           </div>
           <div style={ligne}>
             <span style={libelle}>
-              Économies totales HT
+              Économies totales {taxe}
               <span style={precision}>pour {nombre(palier.min)} pièce{palier.min > 1 ? "s" : ""}</span>
             </span>
-            <span data-economies style={valeur}>{euros(economies(palier, prixHt))}</span>
+            <span data-economies style={valeur}>{euros(economies(palier, prixNormal))}</span>
           </div>
         </div>
-        <p style={{ margin: "4px 0 0", fontSize: 11, color: GRIS }}>Prix hors taxes, hors frais de livraison.</p>
+        <p style={{ margin: "4px 0 0", fontSize: 11, color: GRIS }}>Prix {tva ? "TTC (TVA 20 %)" : "hors taxes"}, hors frais de livraison.</p>
       </div>
     </div>,
     document.body,

@@ -289,7 +289,7 @@ export const PRODUCTS: Product[] = [
     "certifications": [],
     "star_features": [],
     "description": "",
-    "ingredients": "",
+    "ingredients": "Protéines de blé hydrolysées, Panthénol, Extrait de myrtille, Extrait d'écorce de citron",
     "arome": "",
     "inci": "",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/laque-sans-gaz-aux-proteines-vegetales.png",
@@ -308,7 +308,7 @@ export const PRODUCTS: Product[] = [
     "certifications": [],
     "star_features": [],
     "description": "",
-    "ingredients": "",
+    "ingredients": "Aloe vera, Protéines de blé hydrolysées, Panthénol, Extrait de myrtille",
     "arome": "",
     "inci": "",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/gel-coiffant-tenue-souple-aux-proteines-vegetales.png",
@@ -1991,7 +1991,9 @@ export const PRODUCTS: Product[] = [
       "bio": 48,
       "luxe": 62
     },
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Apporte de la brillance aux cheveux",
       "les rend lisses",
@@ -3882,7 +3884,8 @@ export const PRODUCTS: Product[] = [
     },
     "certifications": [],
     "star_features": [
-      "Ajoute de la brillance Adoucit les cheveux"
+      "Ajoute de la brillance",
+      "Adoucit les cheveux"
     ],
     "description": "Redonnez vie aux cheveux ternes et abîmés avec notre Duo Réparation & Brillance personnalisable. Disponible pour les commandes standard et en dropshipping. Ce duo réparateur nourrit, lisse et ravive la brillance naturelle, pour des cheveux plus sains et plus doux à chaque utilisation. Présenté dans une boîte noire avec une manche personnalisable, c’est le complément parfait à la ligne capillaire haut de gamme de votre marque. Ce qu'il y a à l'intérieur : Après-Shampooing Hydratant : Hydrate en profondeur et adoucit les cheveux tout en améliorant leur texture et leur maniabilité. Brume Capillaire Sans Rinçage à la Kératine : Apporte de la kératine pour une douceur, une brillance et un contrôle des frisottis instantanés. Le Duo Réparation & Brillance est idéal pour la vente en salon, les coffrets cadeaux saisonniers ou comme point d’entrée pour les clients recherchant des cheveux sains et brillants.",
     "ingredients": "Divers",
@@ -4424,7 +4427,9 @@ export const PRODUCTS: Product[] = [
       "bio": 34,
       "luxe": 47
     },
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Apporte de la brillance",
       "Adoucit les cheveux"
@@ -4531,13 +4536,15 @@ export const PRODUCTS: Product[] = [
     "volume": "6 ml",
     "prix_ht": 11.7,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Manque de volume"
     ],
     "description": "Mascara allongeant et volumisant aux peptides.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux naturels",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aqua/Water, Stearic Acid, Helianthus Annuus (Sunflower) Seed Cera, Glycerin➁, Copernicia Cerifera (Carnauba) Wax, Olea Europaea (Olive) Oil Unsaponifiables, Glyceryl Rosinate, Cellulose, Pentylene Glycol, Pullulan, Octyldodecanol, Glyceryl Stearate, Pisum Sativum Peptide, Polyglyceryl-10 Laurate, Sorbitol, Rhus Verniciflua Peel Cera, Shorea Robusta Resin, Glyceryl Caprylate/Caprate, Palmitic Acid, Potassium Hydroxide, Acacia Senegal Gum, Magnesium Stearate, Xanthan Gum, Trehalose, Citric Acid, Leuconostoc/Radish Root Ferment Filtrate, Ricinus Communis (Castor) Seed Oil➀, CI 77499 (Iron Oxides)➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Fabriqué avec des ingrédients biologiques ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/mascara-allongeant-et-volumisant.png",
@@ -4552,13 +4559,15 @@ export const PRODUCTS: Product[] = [
     "volume": "4 ml",
     "prix_ht": 12.7,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Acide hyaluronique",
       "Peau sensible"
     ],
     "description": "Anti-cernes correcteur teinte 25 Medium Neutral.",
-    "ingredients": "",
+    "ingredients": "Acide hyaluronique, antioxydants végétaux, pigments minéraux naturels",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Butylene Glycol, Butyrospermum Parkii (Shea) Butter➀, Polyglyceryl-3 Polyricinoleate, Dodecane, Oryza Sativa Powder, Oryza Sativa Bran Oil, Vegetable Oil, Helianthus Annuus Seed Wax, Oryza Sativa Bran Wax, Rhus Succedanea Fruit Wax, Polyglyceryl-3 Diisostearate, Glycerin➁, Sodium PCA, Sodium Chloride, Xanthan Gum, Sodium Dehydroacetate, Lactic Acid, Aluminum Hydroxide, Glycolipids, Paeonia Lactiflora (Peony) Root Extract, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Fabriqué avec des ingrédients biologiques ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/anti-cernes-correcteur-25-medium-neutral.png",
@@ -4573,13 +4582,15 @@ export const PRODUCTS: Product[] = [
     "volume": "4 ml",
     "prix_ht": 12.7,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Acide hyaluronique",
       "Peau sensible"
     ],
     "description": "Anti-cernes correcteur teinte 05 Clair froid.",
-    "ingredients": "",
+    "ingredients": "Acide hyaluronique, antioxydants végétaux, pigments minéraux naturels",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Butylene Glycol, Butyrospermum Parkii (Shea) Butter➀, Polyglyceryl-3 Polyricinoleate, Dodecane, Oryza Sativa Powder, Oryza Sativa Bran Oil, Vegetable Oil, Helianthus Annuus Seed Wax, Oryza Sativa Bran Wax, Rhus Succedanea Fruit Wax, Polyglyceryl-3 Diisostearate, Glycerin➁, Sodium PCA, Sodium Chloride, Xanthan Gum, Sodium Dehydroacetate, Lactic Acid, Aluminum Hydroxide, Glycolipids, Paeonia Lactiflora (Peony) Root Extract, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Fabriqué avec des ingrédients biologiques ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/anti-cernes-correcteur-05-clair-froid.png",
@@ -4594,13 +4605,15 @@ export const PRODUCTS: Product[] = [
     "volume": "4 ml",
     "prix_ht": 12.7,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Acide hyaluronique",
       "Peau sensible"
     ],
     "description": "Anti-cernes correcteur teinte 35 Deep Neutral.",
-    "ingredients": "",
+    "ingredients": "Acide hyaluronique, antioxydants végétaux, pigments minéraux naturels",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Butylene Glycol, Butyrospermum Parkii (Shea) Butter➀, Polyglyceryl-3 Polyricinoleate, Dodecane, Oryza Sativa Powder, Oryza Sativa Bran Oil, Vegetable Oil, Helianthus Annuus Seed Wax, Oryza Sativa Bran Wax, Rhus Succedanea Fruit Wax, Polyglyceryl-3 Diisostearate, Glycerin➁, Sodium PCA, Sodium Chloride, Xanthan Gum, Sodium Dehydroacetate, Lactic Acid, Aluminum Hydroxide, Glycolipids, Paeonia Lactiflora (Peony) Root Extract, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Fabriqué avec des ingrédients biologiques ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/anti-cernes-correcteur-35-deep-neutral.png",
@@ -4615,13 +4628,15 @@ export const PRODUCTS: Product[] = [
     "volume": "4 ml",
     "prix_ht": 12.7,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Acide hyaluronique",
       "Peau sensible"
     ],
     "description": "Anti-cernes correcteur teinte 15 Medium Cool.",
-    "ingredients": "",
+    "ingredients": "Acide hyaluronique, antioxydants végétaux, pigments minéraux naturels",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Butylene Glycol, Butyrospermum Parkii (Shea) Butter➀, Polyglyceryl-3 Polyricinoleate, Dodecane, Oryza Sativa Powder, Oryza Sativa Bran Oil, Vegetable Oil, Helianthus Annuus Seed Wax, Oryza Sativa Bran Wax, Rhus Succedanea Fruit Wax, Polyglyceryl-3 Diisostearate, Glycerin➁, Sodium PCA, Sodium Chloride, Xanthan Gum, Sodium Dehydroacetate, Lactic Acid, Aluminum Hydroxide, Glycolipids, Paeonia Lactiflora (Peony) Root Extract, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Fabriqué avec des ingrédients biologiques ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/anti-cernes-correcteur-15-medium-cool.jpg",
@@ -4636,13 +4651,15 @@ export const PRODUCTS: Product[] = [
     "volume": "4 ml",
     "prix_ht": 12.7,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Acide hyaluronique",
       "Peau sensible"
     ],
     "description": "Anti-cernes correcteur teinte 20 Moyen chaud.",
-    "ingredients": "",
+    "ingredients": "Acide hyaluronique, antioxydants végétaux, pigments minéraux naturels",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Butylene Glycol, Butyrospermum Parkii (Shea) Butter➀, Polyglyceryl-3 Polyricinoleate, Dodecane, Oryza Sativa Powder, Oryza Sativa Bran Oil, Vegetable Oil, Helianthus Annuus Seed Wax, Oryza Sativa Bran Wax, Rhus Succedanea Fruit Wax, Polyglyceryl-3 Diisostearate, Glycerin➁, Sodium PCA, Sodium Chloride, Xanthan Gum, Sodium Dehydroacetate, Lactic Acid, Aluminum Hydroxide, Glycolipids, Paeonia Lactiflora (Peony) Root Extract, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Fabriqué avec des ingrédients biologiques ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/anti-cernes-correcteur-20-medium-warm.png",
@@ -4657,13 +4674,15 @@ export const PRODUCTS: Product[] = [
     "volume": "4 ml",
     "prix_ht": 12.7,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Acide hyaluronique",
       "Peau sensible"
     ],
     "description": "Anti-cernes correcteur teinte 10 Clair Chaud.",
-    "ingredients": "",
+    "ingredients": "Acide hyaluronique, antioxydants végétaux, pigments minéraux naturels",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Butylene Glycol, Butyrospermum Parkii (Shea) Butter➀, Polyglyceryl-3 Polyricinoleate, Dodecane, Oryza Sativa Powder, Oryza Sativa Bran Oil, Vegetable Oil, Helianthus Annuus Seed Wax, Oryza Sativa Bran Wax, Rhus Succedanea Fruit Wax, Polyglyceryl-3 Diisostearate, Glycerin➁, Sodium PCA, Sodium Chloride, Xanthan Gum, Sodium Dehydroacetate, Lactic Acid, Aluminum Hydroxide, Glycolipids, Paeonia Lactiflora (Peony) Root Extract, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Fabriqué avec des ingrédients biologiques ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/anti-cernes-correcteur-10-clair-chaud.png",
@@ -4678,13 +4697,15 @@ export const PRODUCTS: Product[] = [
     "volume": "4 ml",
     "prix_ht": 12.7,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Acide hyaluronique",
       "Peau sensible"
     ],
     "description": "Anti-cernes correcteur teinte 30 Tan Neutral.",
-    "ingredients": "",
+    "ingredients": "Acide hyaluronique, antioxydants végétaux, pigments minéraux naturels",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Butylene Glycol, Butyrospermum Parkii (Shea) Butter➀, Polyglyceryl-3 Polyricinoleate, Dodecane, Oryza Sativa Powder, Oryza Sativa Bran Oil, Vegetable Oil, Helianthus Annuus Seed Wax, Oryza Sativa Bran Wax, Rhus Succedanea Fruit Wax, Polyglyceryl-3 Diisostearate, Glycerin➁, Sodium PCA, Sodium Chloride, Xanthan Gum, Sodium Dehydroacetate, Lactic Acid, Aluminum Hydroxide, Glycolipids, Paeonia Lactiflora (Peony) Root Extract, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Fabriqué avec des ingrédients biologiques ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/anti-cernes-correcteur-30-tan-neutral.png",
@@ -4699,13 +4720,15 @@ export const PRODUCTS: Product[] = [
     "volume": "30 ml",
     "prix_ht": 13.4,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Taches sombres"
     ],
     "description": "Fond de teint aux peptides teinte 25 Moyen chaud.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux purs",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butylene Glycol, Sorbitan Olivate, Kaolin, Glycerin, Cellulose, Lecithin, Silica, Sodium Chloride, Sodium PCA, Zinc Stearate, Oryza Sativa (Rice) Starch, Cera Alba (Beeswax)➀, Sorbitan Caprylate, Aqua/Water, Parfum/Fragrance, Tocopherol, Propanediol, Aluminum Hydroxide, Benzoic Acid, Caprylyl Glycol, Paeonia Lactiflora (Peony) Root Extract, Potassium Hydroxide, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Glycolipids, Magnesium Stearate, Hexapeptide-11, Leuconostoc/Radish Root Ferment Filtrate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Citric Acid, Propylene Glycol, Citrus Aurantium Bergamia Peel Oil, Limonene➁, Linalyl Acetate➁, Citrus Limon Peel Oil, Linalool➁, Pinene➁, Citrus Aurantium Peel Oil, Citral➁, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Issu d'huiles essentielles naturelles ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/fond-de-teint-aux-peptides-25-medium-warm.png",
@@ -4720,13 +4743,15 @@ export const PRODUCTS: Product[] = [
     "volume": "30 ml",
     "prix_ht": 13.4,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Taches sombres"
     ],
     "description": "Fond de teint aux peptides teinte 45 Foncé chaud.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux purs",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butylene Glycol, Sorbitan Olivate, Kaolin, Glycerin, Cellulose, Lecithin, Silica, Sodium Chloride, Sodium PCA, Zinc Stearate, Oryza Sativa (Rice) Starch, Cera Alba (Beeswax)➀, Sorbitan Caprylate, Aqua/Water, Parfum/Fragrance, Tocopherol, Propanediol, Aluminum Hydroxide, Benzoic Acid, Caprylyl Glycol, Paeonia Lactiflora (Peony) Root Extract, Potassium Hydroxide, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Glycolipids, Magnesium Stearate, Hexapeptide-11, Leuconostoc/Radish Root Ferment Filtrate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Citric Acid, Propylene Glycol, Citrus Aurantium Bergamia Peel Oil, Limonene➁, Linalyl Acetate➁, Citrus Limon Peel Oil, Linalool➁, Pinene➁, Citrus Aurantium Peel Oil, Citral➁, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Issu d'huiles essentielles naturelles ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/fond-de-teint-aux-peptides-45-deep-warm.png",
@@ -4741,13 +4766,15 @@ export const PRODUCTS: Product[] = [
     "volume": "30 ml",
     "prix_ht": 13.4,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Taches sombres"
     ],
     "description": "Fond de teint aux peptides teinte 15 Light Cool.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux purs",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butylene Glycol, Sorbitan Olivate, Kaolin, Glycerin, Cellulose, Lecithin, Silica, Sodium Chloride, Sodium PCA, Zinc Stearate, Oryza Sativa (Rice) Starch, Cera Alba (Beeswax)➀, Sorbitan Caprylate, Aqua/Water, Parfum/Fragrance, Tocopherol, Propanediol, Aluminum Hydroxide, Benzoic Acid, Caprylyl Glycol, Paeonia Lactiflora (Peony) Root Extract, Potassium Hydroxide, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Glycolipids, Magnesium Stearate, Hexapeptide-11, Leuconostoc/Radish Root Ferment Filtrate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Citric Acid, Propylene Glycol, Citrus Aurantium Bergamia Peel Oil, Limonene➁, Linalyl Acetate➁, Citrus Limon Peel Oil, Linalool➁, Pinene➁, Citrus Aurantium Peel Oil, Citral➁, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Issu d'huiles essentielles naturelles ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/fond-de-teint-aux-peptides-15-light-cool.png",
@@ -4762,13 +4789,15 @@ export const PRODUCTS: Product[] = [
     "volume": "30 ml",
     "prix_ht": 13.4,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Taches sombres"
     ],
     "description": "Fond de teint aux peptides teinte 10 Clair chaud.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux purs",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butylene Glycol, Sorbitan Olivate, Kaolin, Glycerin, Cellulose, Lecithin, Silica, Sodium Chloride, Sodium PCA, Zinc Stearate, Oryza Sativa (Rice) Starch, Cera Alba (Beeswax)➀, Sorbitan Caprylate, Aqua/Water, Parfum/Fragrance, Tocopherol, Propanediol, Aluminum Hydroxide, Benzoic Acid, Caprylyl Glycol, Paeonia Lactiflora (Peony) Root Extract, Potassium Hydroxide, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Glycolipids, Magnesium Stearate, Hexapeptide-11, Leuconostoc/Radish Root Ferment Filtrate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Citric Acid, Propylene Glycol, Citrus Aurantium Bergamia Peel Oil, Limonene➁, Linalyl Acetate➁, Citrus Limon Peel Oil, Linalool➁, Pinene➁, Citrus Aurantium Peel Oil, Citral➁, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Issu d'huiles essentielles naturelles ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/fond-de-teint-aux-peptides-10-light-warm.png",
@@ -4783,13 +4812,15 @@ export const PRODUCTS: Product[] = [
     "volume": "30 ml",
     "prix_ht": 13.4,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Taches sombres"
     ],
     "description": "Fond de teint aux peptides teinte 20 Medium Neutral.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux purs",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butylene Glycol, Sorbitan Olivate, Kaolin, Glycerin, Cellulose, Lecithin, Silica, Sodium Chloride, Sodium PCA, Zinc Stearate, Oryza Sativa (Rice) Starch, Cera Alba (Beeswax)➀, Sorbitan Caprylate, Aqua/Water, Parfum/Fragrance, Tocopherol, Propanediol, Aluminum Hydroxide, Benzoic Acid, Caprylyl Glycol, Paeonia Lactiflora (Peony) Root Extract, Potassium Hydroxide, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Glycolipids, Magnesium Stearate, Hexapeptide-11, Leuconostoc/Radish Root Ferment Filtrate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Citric Acid, Propylene Glycol, Citrus Aurantium Bergamia Peel Oil, Limonene➁, Linalyl Acetate➁, Citrus Limon Peel Oil, Linalool➁, Pinene➁, Citrus Aurantium Peel Oil, Citral➁, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Issu d'huiles essentielles naturelles ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/fond-de-teint-aux-peptides-20-medium-neutral.png",
@@ -4804,13 +4835,15 @@ export const PRODUCTS: Product[] = [
     "volume": "30 ml",
     "prix_ht": 13.4,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Taches sombres"
     ],
     "description": "Fond de teint aux peptides teinte 30 Tan Neutral.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux purs",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butylene Glycol, Sorbitan Olivate, Kaolin, Glycerin, Cellulose, Lecithin, Silica, Sodium Chloride, Sodium PCA, Zinc Stearate, Oryza Sativa (Rice) Starch, Cera Alba (Beeswax)➀, Sorbitan Caprylate, Aqua/Water, Parfum/Fragrance, Tocopherol, Propanediol, Aluminum Hydroxide, Benzoic Acid, Caprylyl Glycol, Paeonia Lactiflora (Peony) Root Extract, Potassium Hydroxide, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Glycolipids, Magnesium Stearate, Hexapeptide-11, Leuconostoc/Radish Root Ferment Filtrate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Citric Acid, Propylene Glycol, Citrus Aurantium Bergamia Peel Oil, Limonene➁, Linalyl Acetate➁, Citrus Limon Peel Oil, Linalool➁, Pinene➁, Citrus Aurantium Peel Oil, Citral➁, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Issu d'huiles essentielles naturelles ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/fond-de-teint-aux-peptides-30-tan-neutral.png",
@@ -4825,13 +4858,15 @@ export const PRODUCTS: Product[] = [
     "volume": "30 ml",
     "prix_ht": 13.4,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Taches sombres"
     ],
     "description": "Fond de teint aux peptides teinte 35 Hâlé chaud.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux purs",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butylene Glycol, Sorbitan Olivate, Kaolin, Glycerin, Cellulose, Lecithin, Silica, Sodium Chloride, Sodium PCA, Zinc Stearate, Oryza Sativa (Rice) Starch, Cera Alba (Beeswax)➀, Sorbitan Caprylate, Aqua/Water, Parfum/Fragrance, Tocopherol, Propanediol, Aluminum Hydroxide, Benzoic Acid, Caprylyl Glycol, Paeonia Lactiflora (Peony) Root Extract, Potassium Hydroxide, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Glycolipids, Magnesium Stearate, Hexapeptide-11, Leuconostoc/Radish Root Ferment Filtrate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Citric Acid, Propylene Glycol, Citrus Aurantium Bergamia Peel Oil, Limonene➁, Linalyl Acetate➁, Citrus Limon Peel Oil, Linalool➁, Pinene➁, Citrus Aurantium Peel Oil, Citral➁, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Issu d'huiles essentielles naturelles ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/fond-de-teint-aux-peptides-35-tan-warm.png",
@@ -4846,13 +4881,15 @@ export const PRODUCTS: Product[] = [
     "volume": "30 ml",
     "prix_ht": 13.4,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Taches sombres"
     ],
     "description": "Fond de teint aux peptides teinte 40 Deep Neutral.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux purs",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butylene Glycol, Sorbitan Olivate, Kaolin, Glycerin, Cellulose, Lecithin, Silica, Sodium Chloride, Sodium PCA, Zinc Stearate, Oryza Sativa (Rice) Starch, Cera Alba (Beeswax)➀, Sorbitan Caprylate, Aqua/Water, Parfum/Fragrance, Tocopherol, Propanediol, Aluminum Hydroxide, Benzoic Acid, Caprylyl Glycol, Paeonia Lactiflora (Peony) Root Extract, Potassium Hydroxide, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Glycolipids, Magnesium Stearate, Hexapeptide-11, Leuconostoc/Radish Root Ferment Filtrate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Citric Acid, Propylene Glycol, Citrus Aurantium Bergamia Peel Oil, Limonene➁, Linalyl Acetate➁, Citrus Limon Peel Oil, Linalool➁, Pinene➁, Citrus Aurantium Peel Oil, Citral➁, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Issu d'huiles essentielles naturelles ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/fond-de-teint-aux-peptides-40-deep-neutral.png",
@@ -4867,13 +4904,15 @@ export const PRODUCTS: Product[] = [
     "volume": "30 ml",
     "prix_ht": 13.4,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Taches sombres"
     ],
     "description": "Fond de teint aux peptides teinte 50 Deep Cool.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux purs",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butylene Glycol, Sorbitan Olivate, Kaolin, Glycerin, Cellulose, Lecithin, Silica, Sodium Chloride, Sodium PCA, Zinc Stearate, Oryza Sativa (Rice) Starch, Cera Alba (Beeswax)➀, Sorbitan Caprylate, Aqua/Water, Parfum/Fragrance, Tocopherol, Propanediol, Aluminum Hydroxide, Benzoic Acid, Caprylyl Glycol, Paeonia Lactiflora (Peony) Root Extract, Potassium Hydroxide, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Glycolipids, Magnesium Stearate, Hexapeptide-11, Leuconostoc/Radish Root Ferment Filtrate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Citric Acid, Propylene Glycol, Citrus Aurantium Bergamia Peel Oil, Limonene➁, Linalyl Acetate➁, Citrus Limon Peel Oil, Linalool➁, Pinene➁, Citrus Aurantium Peel Oil, Citral➁, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Issu d'huiles essentielles naturelles ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/fond-de-teint-aux-peptides-50-deep-cool.png",
@@ -4888,13 +4927,15 @@ export const PRODUCTS: Product[] = [
     "volume": "30 ml",
     "prix_ht": 13.4,
     "prix_conseilles": null,
-    "certifications": [],
+    "certifications": [
+      "Ecocert COSMOS Natural"
+    ],
     "star_features": [
       "Les peptides",
       "Taches sombres"
     ],
     "description": "Fond de teint aux peptides teinte 05 Clair neutre.",
-    "ingredients": "",
+    "ingredients": "Peptides, pigments minéraux purs",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Aloe Barbadensis (Aloe) Leaf Juice➀, Dicaprylyl Carbonate, Isoamyl Laurate, Polyglyceryl-3 Ricinoleate, Butylene Glycol, Sorbitan Olivate, Kaolin, Glycerin, Cellulose, Lecithin, Silica, Sodium Chloride, Sodium PCA, Zinc Stearate, Oryza Sativa (Rice) Starch, Cera Alba (Beeswax)➀, Sorbitan Caprylate, Aqua/Water, Parfum/Fragrance, Tocopherol, Propanediol, Aluminum Hydroxide, Benzoic Acid, Caprylyl Glycol, Paeonia Lactiflora (Peony) Root Extract, Potassium Hydroxide, Vaccinium Myrtillus (Blueberry) Fruit Extract➀, Glycolipids, Magnesium Stearate, Hexapeptide-11, Leuconostoc/Radish Root Ferment Filtrate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Citric Acid, Propylene Glycol, Citrus Aurantium Bergamia Peel Oil, Limonene➁, Linalyl Acetate➁, Citrus Limon Peel Oil, Linalool➁, Pinene➁, Citrus Aurantium Peel Oil, Citral➁, +/- [CI 77891 (Titanium Dioxide), CI 77491, CI 77492, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique ➁ Issu d'huiles essentielles naturelles ➂ Pigments minéraux purs",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/fond-de-teint-aux-peptides-05-clair-neutre.png",
@@ -4915,7 +4956,7 @@ export const PRODUCTS: Product[] = [
       "Beurre de karité"
     ],
     "description": "Rouge à lèvres mat teinte nude terracotta.",
-    "ingredients": "",
+    "ingredients": "Huile de pépins de myrtille, beurre de karité",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Oryza Sativa (Rice) Bran Oil, Vegetable Oil, Ricinus Communis (Castor) Seed Oil, Coco-Caprylate, Dicaprylyl Carbonate, Helianthus Annuus (Sunflower) Seed Wax, Oryza Sativa (Rice) Bran Wax, Rhus Succedanea Fruit Wax, Capryloyl Glycerin/Sebacic Acid Copolymer, Cellulose, Polyglyceryl-2 Triisostearate, Silica, Rhus Verniciflua Peel Cera, Tocopherol, Parfum/Fragrance, Butyrospermum Parkii (Shea) Butter➀, Aluminum Hydroxide, Ascorbyl Palmitate, Vaccinium Myrtillus (Blueberry) Seed Oil➀, Glycolipids, Stevia Rebaudiana Extract, Helianthus Annuus (Sunflower) Seed Oil, Vanillin, Citrus Aurantium Peel Oil, Limonene, +/- [CI 77861 (Tin Oxide), Mica (CI 77019), CI 77891 (Titanium Dioxide), CI 77742 (Manganese Violet), CI 77491, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/rouge-a-levres-mat-nude-terracotta.png",
@@ -4936,7 +4977,7 @@ export const PRODUCTS: Product[] = [
       "Beurre de karité"
     ],
     "description": "Rouge à lèvres mat teinte vieux rose.",
-    "ingredients": "",
+    "ingredients": "Huile de pépins de myrtille, beurre de karité",
     "arome": "",
     "inci": "INGRÉDIENTS / INCI : Oryza Sativa (Rice) Bran Oil, Vegetable Oil, Ricinus Communis (Castor) Seed Oil, Coco-Caprylate, Dicaprylyl Carbonate, Helianthus Annuus (Sunflower) Seed Wax, Oryza Sativa (Rice) Bran Wax, Rhus Succedanea Fruit Wax, Capryloyl Glycerin/Sebacic Acid Copolymer, Cellulose, Polyglyceryl-2 Triisostearate, Silica, Rhus Verniciflua Peel Cera, Tocopherol, Parfum/Fragrance, Butyrospermum Parkii (Shea) Butter➀, Aluminum Hydroxide, Ascorbyl Palmitate, Vaccinium Myrtillus (Blueberry) Seed Oil➀, Glycolipids, Stevia Rebaudiana Extract, Helianthus Annuus (Sunflower) Seed Oil, Vanillin, Citrus Aurantium Peel Oil, Limonene, +/- [CI 77861 (Tin Oxide), Mica (CI 77019), CI 77891 (Titanium Dioxide), CI 77742 (Manganese Violet), CI 77491, CI 77499 (Iron Oxides)]➂. ➀ Ingrédient issu de l'agriculture biologique",
     "image": "https://ssjhqlgbgmtzvmmrxcbs.supabase.co/storage/v1/object/public/product-images/clean-products/rouge-a-levres-mat-vieux-rose.png",

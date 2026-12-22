@@ -8,8 +8,8 @@
      haut à gauche sur la catégorie choisie ;
    - les autres : un panneau blanc arrondi, deux colonnes de cases à cocher
      arrondies gris clair, « Tous les … » en premier, défilement fin.
-   Téléphone : la même bande avec deux boutons, « Trier par » (1/3) et « Filtres »
-   (2/3) ; « Filtres » ouvre un panneau plein écran, toutes les rubriques ouvertes
+   Téléphone : la même bande avec deux boutons, « Trier par » et « Filtres », avec
+   « TVA » entre les deux sur les pages avec prix ; « Filtres » ouvre un panneau plein écran, toutes les rubriques ouvertes
    (aucun accordéon), et un bouton « Voir les N soins ».
    Polices et couleurs : celles du site (aucune police posée ici). */
 import { useEffect, useRef, useState } from "react";
@@ -157,10 +157,13 @@ export interface BarreFiltresProps {
   onTri: (t: Tri) => void;
   /** Nombre de soins affichés avec les filtres actuels (bouton « Voir les N soins »). */
   nombreResultats: number;
+  /** Prix TTC affichés ? Sans `onTva` (pages sans prix), le bouton n'apparaît pas. */
+  tva?: boolean;
+  onTva?: (tva: boolean) => void;
 }
 
 export default function BarreFiltresCatalogue({
-  options, selection, imagesCategories, nombresCategories, onBascule, onCategorie, onToutes, onVider, tri, onTri, nombreResultats,
+  options, selection, imagesCategories, nombresCategories, onBascule, onCategorie, onToutes, onVider, tri, onTri, nombreResultats, tva = false, onTva,
 }: BarreFiltresProps) {
   const [ouvert, setOuvert] = useState<CleFiltre | "tri" | null>(null);
   const [gauche, setGauche] = useState(0);
@@ -206,6 +209,25 @@ export default function BarreFiltresCatalogue({
     >
       {actifs}
     </span>
+  );
+
+  /* « TVA » (JP, 22/12/2026) : éteint = prix HT, allumé = prix TTC. */
+  const boutonTva = onTva && (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={tva}
+      aria-label="Afficher les prix avec la TVA"
+      onClick={() => onTva(!tva)}
+      data-tva
+      className="inline-flex items-center justify-center gap-2 h-11 px-3 md:px-4 rounded-xl text-[15px] font-medium text-foreground whitespace-nowrap transition-colors hover:bg-black/5"
+      style={{ background: "#ffffff", border: "1px solid rgba(29,29,31,0.08)" }}
+    >
+      TVA
+      <span aria-hidden className="relative shrink-0 w-9 h-5 rounded-full transition-colors" style={{ background: tva ? NOIR : "#c9cbcf" }}>
+        <span className="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform" style={{ transform: tva ? "translateX(16px)" : "none" }} />
+      </span>
+    </button>
   );
 
   const menuTri = (
@@ -258,6 +280,7 @@ export default function BarreFiltresCatalogue({
               );
             })}
           </div>
+          {boutonTva}
           <div className="relative">
             <BoutonBande ouvert={ouvert === "tri"} onClick={(e) => ouvrir("tri", e)} data-tri>
               <ArrowDownUp className="w-4 h-4" /> Trier par
@@ -281,15 +304,16 @@ export default function BarreFiltresCatalogue({
           </div>
         )}
 
-        {/* Téléphone : deux boutons, 1/3 et 2/3 */}
-        <div className="barre-filtres-tel grid-cols-3 gap-2">
-          <div className="relative col-span-1">
+        {/* Téléphone : « Trier par », « TVA » (pages avec prix) et « Filtres » */}
+        <div className="barre-filtres-tel gap-2" style={{ gridTemplateColumns: onTva ? "auto auto 1fr" : "1fr 2fr" }}>
+          <div className="relative">
             <BoutonBande className="w-full px-2" ouvert={ouvert === "tri"} onClick={(e) => ouvrir("tri", e)} data-tri>
               <ArrowDownUp className="w-4 h-4 shrink-0" /> Trier par
             </BoutonBande>
             {ouvert === "tri" && <div className="[&>div]:left-0 [&>div]:right-auto">{menuTri}</div>}
           </div>
-          <BoutonBande className="col-span-2 w-full" onClick={() => setPanneau(true)} data-ouvrir-filtres>
+          {boutonTva}
+          <BoutonBande className="w-full px-2" onClick={() => setPanneau(true)} data-ouvrir-filtres>
             <SlidersHorizontal className="w-4 h-4" /> Filtres {pastille}
           </BoutonBande>
         </div>

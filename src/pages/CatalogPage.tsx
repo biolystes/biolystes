@@ -49,6 +49,7 @@
 
    Le nom du laboratoire ne figure nulle part : les adresses d'images passent
    par citeLeFournisseur (src/lib/fournisseur-masque.ts). */
+import { etiquettesCarte } from "@/lib/etiquettes-carte";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Search, Star, CalendarDays } from "lucide-react";
 import { citeLeFournisseur } from "@/lib/fournisseur-masque";
@@ -63,8 +64,8 @@ import { CTA_URL } from "./pied/elements";
 import { badgeDisponibilite } from "@/data/disponibilite";
 import { CATEGORIES_VISIBLES, PRODUITS_VISIBLES as PRODUITS_VISIBLES_SITE } from "@/data/masquage-catalogue";
 import tarifsSite from "@/data/catalogue-pro/tarifs-catalogue.json";
-import { offreGros, useProduitsTarifes, useTarifs, type Tarifs } from "@/lib/tarifs-catalogue";
-import { BlocPrix, PastilleGros } from "@/components/catalogue/PrixGros";
+import { avecTva, offreGros, useProduitsTarifes, useTarifs, type Tarifs } from "@/lib/tarifs-catalogue";
+import { BlocPrix, PastilleGros, Tva } from "@/components/catalogue/PrixGros";
 import { INTRO_K_BEAUTY } from "@/data/k-beauty";
 import { slugOrigine, SUFFIXE_NOM_K_BEAUTY } from "@/data/k-beauty-copies";
 import NouveauSiteBanner from "@/components/NouveauSiteBanner";
@@ -199,6 +200,7 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
   const [search, setSearch] = useState("");
   const [selection, setSelection] = useState<Selection>(selectionVide);
   const [tri, setTri] = useState<Tri>("nouveautes");
+  const [tva, setTva] = useState(false); // prix HT par défaut ; le bouton « TVA » les passe en TTC
   // Fiche ouverte sur son propre slug : /catalogue?produit=<slug> (copies K-beauty comprises).
   // Prix HT, disponibilités et paliers de la dernière moisson publiée (JP, 22/12/2026).
   const tarifs = useTarifs(tarifsSite as unknown as Tarifs);
@@ -285,6 +287,7 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
   };
 
   return (
+    <Tva.Provider value={tva}>
     <section className="bg-background pb-16 md:pb-20 pt-6 md:pt-8">
       <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-5">
         <NouveauSiteBanner />
@@ -313,6 +316,8 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
             tri={tri}
             onTri={setTri}
             nombreResultats={nombreAffiche}
+            tva={tva}
+            onTva={sansPrix ? undefined : setTva}
           />
         </div>
 
@@ -341,11 +346,12 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
             >
               <div className="relative w-full aspect-square overflow-hidden flex items-center justify-center" style={{ background: "#f3f4f5" }}>
                 {/* Statut en bas à gauche de la photo : en haut, il passerait sous le bouton favori à 375 px. */}
-                {badgeDisponibilite(product) && (
-                  <div className="absolute bottom-3 left-3 z-20">
-                    <BadgeStatut texte={badgeDisponibilite(product)!} />
-                  </div>
-                )}
+                <div className="absolute bottom-3 left-2.5 sm:left-[18px] z-20 flex flex-col items-start gap-1">
+                  {badgeDisponibilite(product) && <BadgeStatut texte={badgeDisponibilite(product)!} />}
+                  <span data-badge-categorie className="px-[7px] sm:px-[9px] py-[3px] rounded-full text-[8px] font-bold uppercase tracking-[0.2px] sm:tracking-[0.4px] whitespace-nowrap" style={{ background: "rgb(29,29,31)", color: "#ffffff" }}>
+                    {LABEL_CATEGORIE[product.categorie] || product.categorie}
+                  </span>
+                </div>
                 {product.status === "retired" && (
                   <div className="absolute top-3 left-3 z-20 px-2 py-0.5 rounded-lg text-[9px] font-bold tracking-wide bg-foreground text-background">
                     Retiré
@@ -391,7 +397,7 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
                 )}
               </div>
 
-              <div className="px-[18px] pt-4 pb-[18px] flex flex-col gap-2 flex-1">
+              <div className="px-2.5 sm:px-[18px] pt-4 pb-[18px] flex flex-col gap-2 flex-1">
                 <h3 className={`text-[11px] font-bold uppercase tracking-[0.3px] leading-[1.4] min-h-[30px] ${slugOrigine(product) === product.slug ? "line-clamp-2" : ""}`} style={{ color: "rgb(29,29,31)", textWrap: "balance" }}>
                   {slugOrigine(product) !== product.slug ? (
                     <>
@@ -406,28 +412,27 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
                 )}
 
                 <div className="flex gap-1 flex-wrap">
-                  {product.certifications.slice(0, 3).map((cert) => (
+                  {etiquettesCarte(product).slice(0, 3).map((cert) => (
                     <span key={cert} className="px-[7px] py-[2px] rounded-[6px] text-[8px] font-semibold tracking-[0.3px] whitespace-nowrap" style={{ background: "rgba(13,31,36,0.06)", color: "#4b5357" }}>
                       {cert}
                     </span>
                   ))}
-                  {product.certifications.length > 3 && (
+                  {etiquettesCarte(product).length > 3 && (
                     <span className="text-[8px] font-semibold self-center" style={{ color: "#9ca3af" }}>
-                      +{product.certifications.length - 3}
+                      +{etiquettesCarte(product).length - 3}
                     </span>
                   )}
                 </div>
 
 
-                <div className="flex flex-wrap items-center justify-between gap-x-1.5 gap-y-1 mt-auto pt-[6px]" style={{ borderTop: "1px solid #e5e7eb" }}>
-                  {!(sansPrix && product.status !== "retired" && !badgeDisponibilite(product)) && (
-                    <span className="text-[10px] leading-tight text-muted-foreground">{product.status === "retired" ? "Non commandable" : badgeDisponibilite(product) ? "Pas encore commandable" : product.prix_ht != null ? <span data-prix-carte className="font-bold text-[15px] whitespace-nowrap" style={{ color: "rgb(17,17,17)" }}>{euros(product.prix_ht)} <span className="font-normal">HT</span></span> : "Prix sur devis"}</span>
-                  )}
+                {!(sansPrix && product.status !== "retired" && !badgeDisponibilite(product)) && (
+                <div data-ligne-prix className="mt-auto pt-[6px]" style={{ borderTop: "1px solid #e5e7eb", containerType: "inline-size" }}>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[10px] leading-tight text-muted-foreground">{product.status === "retired" ? "Non commandable" : badgeDisponibilite(product) ? "Pas encore commandable" : product.prix_ht != null ? <span data-prix-carte className="font-bold whitespace-nowrap" style={{ color: "rgb(17,17,17)", fontSize: "clamp(11px, 7.4cqw, 15px)" }}>{euros(avecTva(product.prix_ht, tva))} <span className="font-normal" style={{ fontSize: "0.78em" }}>{tva ? "TTC" : "HT"}</span></span> : "Prix sur devis"}</span>
                   {!sansPrix && !badgeDisponibilite(product) && offreGros(product, tarifs) && <PastilleGros offre={offreGros(product, tarifs)!} />}
-                  <span className="px-[9px] py-[3px] rounded-full text-[8px] font-bold uppercase tracking-[0.4px] whitespace-nowrap" style={{ background: "rgb(29,29,31)", color: "#ffffff" }}>
-                    {LABEL_CATEGORIE[product.categorie] || product.categorie}
-                  </span>
+                  </div>
                 </div>
+                )}
               </div>
             </div>
           ))}
@@ -566,5 +571,6 @@ export default function CatalogPage({ sansPrix = false }: { sansPrix?: boolean }
         </>
       )}
     </section>
+    </Tva.Provider>
   );
 }

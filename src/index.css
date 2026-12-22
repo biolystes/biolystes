@@ -569,3 +569,17 @@ button.inline-flex.items-center.justify-center.gap-2.whitespace-nowrap.text-sm.f
 @media (prefers-reduced-motion: reduce) {
   .defile-feed { animation: none; }
 }
+
+/* Carte du catalogue étroite : « dès 5 000 » sans « pièces », pour garder les deux prix sur une ligne (JP, 22/12/2026). */
+@container (max-width: 190px) {
+  [data-prix-gros] [data-unite] { display: none; }
+}
+@container (max-width: 200px) {
+  [data-prix-carte], [data-prix-gros] { letter-spacing: -0.2px; }
+}
+@container (max-width: 156px) {
+  [data-prix-carte], [data-prix-gros] { letter-spacing: -0.3px; }
+}
+@container (max-width: 130px) {
+  [data-prix-carte], [data-prix-gros] { letter-spacing: -0.5px; }
+}

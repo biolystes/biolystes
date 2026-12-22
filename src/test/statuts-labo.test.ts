@@ -84,12 +84,23 @@ describe("statut des produits chez le laboratoire (biolystes.com)", () => {
     if (ruptures) expect(compteur).toContain(`${ruptures} en rupture`);
   });
 
-  it("sous 768 px, la barre n'a que deux boutons : « Trier par » (1/3) et « Filtres » (2/3)", () => {
+  it("sous 768 px, la barre a « Trier par », « TVA » et « Filtres » ; sans prix, pas de bouton TVA", () => {
+    const boutons = (c: Element) => c.querySelectorAll("[data-barre-filtres] .barre-filtres-tel button");
     const { container } = render(createElement(CatalogPage));
-    const mobile = container.querySelector("[data-barre-filtres] .barre-filtres-tel")!;
-    expect(mobile.className).toContain("grid-cols-3");
-    expect(mobile.querySelectorAll("button").length).toBe(2);
-    expect(mobile.querySelector("[data-tri]")!.parentElement!.className).toContain("col-span-1");
-    expect(mobile.querySelector("[data-ouvrir-filtres]")!.className).toContain("col-span-2");
+    expect([...boutons(container)].map((b) => b.textContent!.trim())).toEqual(["Trier par", "TVA", "Filtres"]);
+    expect(boutons(render(createElement(CatalogPage, { sansPrix: true })).container).length).toBe(2);
+  });
+
+  it("le bouton TVA passe les prix de HT à TTC (20 %), puis revient", () => {
+    const { container } = render(createElement(CatalogPage));
+    const prix = () => container.querySelector("[data-prix-carte]")!.textContent!;
+    const montant = () => Number(prix().match(/[\d,]+/)![0].replace(",", "."));
+    const ht = montant();
+    expect(prix()).toMatch(/HT$/);
+    fireEvent.click(container.querySelector("[data-tva]")!);
+    expect(prix()).toMatch(/TTC$/);
+    expect(montant()).toBeCloseTo(ht * 1.2, 2);
+    fireEvent.click(container.querySelector("[data-tva]")!);
+    expect(montant()).toBe(ht);
   });
 });

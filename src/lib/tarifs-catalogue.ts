@@ -31,6 +31,8 @@ const STATUTS = ["actif", "COMING_SOON", "OUT_OF_STOCK"];
 const ESPACE = "\u00a0";
 
 const centimes = (x: number) => Math.round((x + 1e-9) * 100) / 100;
+/** Prix affiché : HT, ou TTC à 20 % quand le bouton « TVA » du catalogue est allumé. */
+export const avecTva = (ht: number, tva: boolean) => (tva ? centimes(ht * 1.2) : ht);
 export const euros = (n: number) => n.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?=,))/g, ESPACE) + ESPACE + "€";
 export const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, ESPACE);
 export const pourcent = (r: number) => String(Math.round(r * 1000) / 10).replace(".", ",") + ESPACE + "%";
