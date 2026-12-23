@@ -39,7 +39,7 @@ const groups: LinkGroup[] = [
       {
         href: "/catalogue",
         title: "Découvrir notre catalogue produits",
-        description: "Plus de 100 cosmétiques certifiés bio prêts à personnaliser.",
+        description: "Plus de 100 cosmétiques certifiés COSMOS prêts à personnaliser.",
       },
       {
         href: "/chat",
@@ -101,7 +101,7 @@ const groups: LinkGroup[] = [
     items: [
       {
         href: "/qualite",
-        title: "Cosmétiques certifiés bio, végans et responsables",
+        title: "Certifications, formules véganes et engagements",
         description: "Certifications, garanties et témoignage Wirtzkin.",
       },
     ],
@@ -145,7 +145,7 @@ const groups: LinkGroup[] = [
       {
         href: "/echantillons",
         title: "À quoi ressemblent nos échantillons pour tester ?",
-        description: "4 produits certifiés bio chez vous en 7 jours.",
+        description: "4 produits à votre marque chez vous en 7 jours.",
       },
     ],
   },
@@ -155,7 +155,7 @@ const groups: LinkGroup[] = [
       {
         href: "/",
         title: "Offre Cosmétique — Créez votre marque",
-        description: "Cosmétiques certifiés bio personnalisables à votre image.",
+        description: "Des cosmétiques personnalisables à votre image.",
       },
       {
         href: "/ai",

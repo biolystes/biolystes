@@ -39,7 +39,7 @@ const THEMES: Theme[] = [
       {
         icone: Warehouse,
         q: "Faut-il acheter du stock ?",
-        r: "Non. Chaque produit est fabriqué à la demande, conditionné à votre marque, puis expédié directement chez votre cliente. Vous n’achetez et ne stockez rien.",
+        r: "Non. Chaque produit est conditionné à votre marque, puis expédié directement chez votre cliente. Vous n’achetez et ne stockez rien.",
       },
       {
         icone: PackageOpen,
@@ -160,7 +160,7 @@ const THEMES: Theme[] = [
       {
         icone: Globe,
         q: "Où livrez-vous mes clientes ?",
-        r: "En mode Standard, fabriqué à la demande : en Europe et sur le continent américain, en 6 à 7 jours. En mode Express, depuis votre stock chez notre logisticien : dans le monde entier, en 24 à 48 heures.",
+        r: "En mode Standard, sans stock : en Europe et sur le continent américain, en 6 à 7 jours. En mode Express, depuis votre stock chez notre logisticien : dans le monde entier, en 24 à 48 heures.",
       },
       {
         icone: Wallet,

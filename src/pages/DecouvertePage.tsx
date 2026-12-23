@@ -367,7 +367,7 @@ export default function DecouvertePage() {
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }}
             className="mt-8 text-base md:text-lg text-foreground max-w-2xl mx-auto leading-relaxed">
-            Biolystes est une solution clé en main pour les entrepreneurs qui veulent lancer leur propre marque de cosmétiques bio et végane certifiés ECOCERT et COSMOS. Pas de stock à acheter, pas de minimum de commande, pas de graphiste, pas de webmaster, pas de photographe, ni même de logisticien pour expédier les commandes. On prend tout en charge de A à Z.
+            Biolystes est une solution clé en main pour les entrepreneurs qui veulent lancer leur propre marque cosmétique, avec plus de 100 formules certifiées COSMOS et véganes. Pas de stock à acheter, pas de minimum de commande, pas de graphiste, pas de webmaster, pas de photographe, ni même de logisticien pour expédier les commandes. On prend tout en charge de A à Z.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5 }}
@@ -386,7 +386,7 @@ export default function DecouvertePage() {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }}
           className="flex items-center justify-center gap-6 flex-wrap mt-12 mb-2">
           {[
-            { icon: Leaf, label: "Certifié Bio & Végan" },
+            { icon: Leaf, label: "100+ formules COSMOS et véganes" },
             { icon: Shield, label: "Conforme au règlement CE 1223/2009" },
             { icon: Zap, label: "Lancement Rapide" },
           ].map((item) => (
@@ -438,14 +438,14 @@ export default function DecouvertePage() {
               <b>Sans achat de stock</b>, des cosmétiques d'excellence, certifiés et responsables
             </motion.h2>
             <motion.p variants={fadeUp} custom={2} className="text-foreground max-w-xl mx-auto leading-relaxed">
-              Tous nos produits sont formulés sans parabènes, sans silicones, sans PEG, sans filtres UV chimiques, sans microplastiques et sans colorants artificiels.
+              Tous nos produits sont formulés sans parabènes, sans silicones, sans SLS, sans filtres UV chimiques, sans microplastiques et sans huiles minérales.
             </motion.p>
           </motion.div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {[
-              { icon: BadgeCheck, title: "Certifié Bio & Végan", desc: "Formulations naturelles certifiées par des organismes indépendants." },
-              { icon: Leaf, title: "ECOCERT / COSMOS", desc: "Standards écologiques européens et internationaux respectés." },
+              { icon: BadgeCheck, title: "100+ COSMOS et végans", desc: "Plus de 100 formules véganes, certifiées par un organisme indépendant." },
+              { icon: Leaf, title: "ECOCERT / COSMOS", desc: "Standards écologiques européens, suivis par la plupart des formules." },
               { icon: FileCheck2, title: "Conformité européenne", desc: "Une Personne Responsable établie dans l’Union européenne, des étiquettes conformes au règlement." },
               { icon: Award, title: "ISO 22716", desc: "Bonnes pratiques de fabrication cosmétique." },
               { icon: Rabbit, title: "Non testé sur animaux", desc: "Aucune expérimentation animale à aucun stade." },
@@ -472,7 +472,7 @@ export default function DecouvertePage() {
             <div>
               <p className="text-xs tracking-[0.3em] uppercase text-foreground mb-6">Nos formulations excluent</p>
               <div className="space-y-3">
-                {["Parabènes", "Silicones", "PEG", "Filtres UV chimiques", "Microplastiques", "Colorants artificiels", "Phosphates", "Conservateurs synthétiques", "Gluten", "Noix"].map(item => (
+                {["Parabènes", "Silicones", "SLS", "Filtres UV chimiques", "Microplastiques", "SLES", "Isothiazolinones", "Huiles minérales", "BHA et BHT", "Donneurs de formaldéhyde"].map(item => (
                   <div key={item} className="flex items-center gap-3">
                     <div className="w-5 h-5 rounded-full bg-destructive/10 flex items-center justify-center">
                       <span className="text-destructive text-xs font-bold">✕</span>
@@ -485,7 +485,7 @@ export default function DecouvertePage() {
             <div>
               <p className="text-xs tracking-[0.3em] uppercase text-foreground mb-6">Ce que nous garantissons</p>
               <div className="space-y-3">
-                {["Ingrédients d'origine naturelle", "Parfums véganes", "Production à la demande", "Traçabilité complète", "Laboratoires certifiés", "Échantillons disponibles", "Aucun minimum de commande", "Expédition sous votre marque", "Végétalien", "Certifié naturel"].map(item => (
+                {["Formules COSMOS au choix", "Aucun stock à acheter", "Conformité européenne", "Traçabilité complète", "Laboratoires certifiés", "Échantillons disponibles", "Aucun minimum de commande", "Expédition sous votre marque", "Listes INCI complètes", "Non testé sur animaux"].map(item => (
                   <div key={item} className="flex items-center gap-3">
                     <Check className="h-4 w-4 text-foreground shrink-0" />
                     <span className="text-sm text-foreground">{item}</span>
@@ -575,7 +575,7 @@ export default function DecouvertePage() {
               </div>
               <div className="space-y-4 text-sm text-foreground leading-relaxed">
                 <p>Votre client passe commande sur votre boutique en ligne.</p>
-                <p>Le laboratoire fabrique le produit à la demande, sous votre nom, avec votre packaging.</p>
+                <p>Le laboratoire prépare le produit sous votre nom, avec votre packaging.</p>
                 <p>Le colis est expédié directement chez votre client. <strong className="text-foreground">Aucun stock nécessaire.</strong></p>
               </div>
             </motion.div>
@@ -678,7 +678,7 @@ export default function DecouvertePage() {
               Des formulations d'excellence, prêtes à vendre.
             </motion.h2>
             <motion.p variants={fadeUp} custom={2} className="text-foreground max-w-xl leading-relaxed">
-              Plus de 100 produits certifiés bio et végan, disponibles sans minimum de commande.
+              Plus de 100 produits certifiés COSMOS et véganes, disponibles sans minimum de&nbsp;commande.
             </motion.p>
           </motion.div>
 
@@ -724,8 +724,8 @@ export default function DecouvertePage() {
 
           <div className="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto mb-12">
             {[
-              { icon: MousePointerClick, title: "Commande automatisée", desc: "Vous passez vos commandes via notre plateforme avec votre branding." },
-              { icon: PackagePlus, title: "Fabrication Rapide", desc: "Le laboratoire fabrique le produit commandé 72h, avec votre branding." },
+              { icon: MousePointerClick, title: "Commande automatisée", desc: "Vous passez vos commandes via notre plateforme avec votre\u00a0branding." },
+              { icon: PackagePlus, title: "Préparation Rapide", desc: "Le laboratoire prépare la commande en 72h, avec votre\u00a0branding." },
               { icon: SendHorizontal, title: "Livraison Directe", desc: "Le logisticien récupère votre colis au laboratoire et l'expédie dans votre établissement." },
             ].map((item) => (
               <div key={item.title} className="text-center bg-foreground/[0.02] p-[34px] rounded-[33px]">
@@ -836,7 +836,7 @@ export default function DecouvertePage() {
               Prêt à lancer votre marque ?
             </motion.h2>
             <motion.p variants={fadeUp} custom={2} className="text-foreground max-w-xl mx-auto leading-relaxed">
-              Commencez par poser vos questions à notre assistant, explorez notre catalogue de formulations certifiées, ou prenez rendez-vous avec un expert.
+              Commencez par poser vos questions à notre assistant, explorez notre catalogue de formules, ou prenez rendez-vous avec un expert.
             </motion.p>
           </motion.div>
 
@@ -878,7 +878,7 @@ export default function DecouvertePage() {
             <div>
               <h6 className="text-xs font-semibold opacity-60 uppercase tracking-widest mb-3">Nos Engagements</h6>
               <ul className="space-y-2 text-xs">
-                {["Ecocert / Cosmos", "Conformité UE 1223/2009", "100% Végan & Cruelty-Free"].map(e => (
+                {["Ecocert / Cosmos", "Conformité UE 1223/2009", "Non testé sur les animaux"].map(e => (
                   <li key={e} className="flex items-center gap-2 opacity-60">
                     <Check className="h-3 w-3 shrink-0" strokeWidth={2} />
                     {e}

@@ -14,7 +14,7 @@
  *    ne prouve : ni « sans PEG », ni « sans colorants artificiels », ni packaging
  *    « recyclable » ou « FSC », ni « formules certifiées bio et véganes » (13/11/2026).
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PRODUCTS } from "@/data/catalogue-pro/products";
 import { citeLeFournisseur } from "@/lib/fournisseur-masque";
@@ -137,6 +137,63 @@ describe("articles du blog (src/actus/articles.ts) : rien que le catalogue ne pr
         if (phrase.includes(mot)) expect(Object.keys(FAMILLES), `« ${mot} » annoncé sans contrôle`).toContain(famille);
       }
     }
+  });
+});
+
+/* Phrases fausses retirées le 23/12/2026. Comptage sur les formules actives : PEG ou polysorbate,
+   colorants de synthèse, phosphates, benzoates ou sorbates, gluten et fruits à coque sont présents
+   dans une partie de la gamme ; toutes les formules ne sont ni bio ni véganes. */
+const sources = (dossier: string): string[] =>
+  readdirSync(dossier, { withFileTypes: true }).flatMap((e) => {
+    const chemin = `${dossier}/${e.name}`;
+    if (e.isDirectory()) return /src\/(test|integrations|data\/catalogue-pro)$/.test(chemin) ? [] : sources(chemin);
+    /* filtres-catalogue.ts porte les libellés de filtres, vrais produit par produit (« Sans gluten »). */
+    return /\.tsx?$/.test(e.name) && e.name !== "filtres-catalogue.ts" ? [chemin] : [];
+  });
+
+const INTERDITS: Record<string, RegExp> = {
+  "certifié bio": /certifi[ée]e?s? bio\b(?!\s*\?)/i,
+  "toute la gamme bio": /nos produits bio\b|tous nos produits sont certifi/i,
+  "tout végan": /100\s?%\s?v[ée]gan|parfums?\s(?:100\s?%\s)?v[ée]gan/i,
+  "100 % naturel": /100\s?%\s?naturel/i,
+  "fabrication à la demande": /(?:production|fabrication|fabriqu\w*)\s[^."'<]{0,30}à la (?:demande|commande)/i,
+  "exclusion fausse": /sans (?:PEG\b|colorants|phosphates|conservateurs synth|gluten|noix|fruits à coque|parfums synth)/i,
+};
+
+const EXCLUSIONS_PROUVEES = [
+  "parabènes", "silicones", "sls", "sles", "sls ni sles", "filtres uv chimiques", "microplastiques",
+  "isothiazolinones", "huiles minérales", "bha et bht", "bha ni bht", "donneurs de formaldéhyde",
+];
+
+describe("phrases fausses : elles ne reviennent sur aucune page", () => {
+  const fichiers = sources("src").map((f) => ({ f, texte: sansCommentaires(readFileSync(f, "utf8")) }));
+
+  for (const [nom, motif] of Object.entries(INTERDITS)) {
+    it(`aucun texte : ${nom}`, () => {
+      expect(fichiers.filter((x) => motif.test(x.texte)).map((x) => `${x.f} : ${x.texte.match(motif)?.[0]}`)).toEqual([]);
+    });
+  }
+
+  for (const [fichier, motif] of [
+    ["src/pages/QualitePage.tsx", /const exclusions = \[([\s\S]*?)\];/],
+    ["src/pages/DecouvertePage.tsx", /\{\[("Parabènes"[^\]]*)\]\.map/],
+    ["src/pages/PourquoiBiolystesPage.tsx", /const SANS = \[([\s\S]*?)\];/],
+  ] as const) {
+    it(`la liste d'exclusions ne porte que des familles prouvées : ${fichier}`, () => {
+      const bloc = readFileSync(fichier, "utf8").match(motif)?.[1] ?? "";
+      const mots = [...bloc.matchAll(/"([^"]+)"/g)].map((m) => m[1].replace(/^Sans /, "").toLowerCase());
+      expect(mots.length).toBeGreaterThanOrEqual(8);
+      expect(mots.filter((m) => !EXCLUSIONS_PROUVEES.includes(m))).toEqual([]);
+    });
+  }
+
+  /* La moisson du catalogue n'est pas dans le dépôt : ce contrôle tourne sur le poste qui la tient. */
+  const MOISSON = `${process.env.HOME}/lystes-agents/catalogue-labo/catalogue-dernier.json`;
+  it.skipIf(!existsSync(MOISSON))("« plus de 100 produits certifiés COSMOS et véganes » tient sur le catalogue", () => {
+    type Fiche = { langues: { en: { product_tags?: { name: string }[] } }; resume: { statut: string; certification: string | null } };
+    const actifs = (JSON.parse(readFileSync(MOISSON, "utf8")) as Fiche[]).filter((x) => x.resume.statut === "actif");
+    const lesDeux = actifs.filter((x) => /COSMOS/.test(x.resume.certification ?? "") && x.langues.en.product_tags?.some((t) => t.name === "Vegan"));
+    expect(lesDeux.length).toBeGreaterThan(100);
   });
 });
 

@@ -140,7 +140,7 @@ export default function CGVPage() {
           titre: "Livraison",
           contenu: (
             <>
-              <p><strong>6.1 Deux modes.</strong> En mode Standard, les produits sont fabriqués à la demande et livrés en Europe et sur le continent américain, en six à sept jours. En mode Express, ils sont expédiés depuis le stock acheté par le client et placé chez le logisticien, dans le monde entier, en vingt-quatre à quarante-huit heures.</p>
+              <p><strong>6.1 Deux modes.</strong> En mode Standard, les produits sont préparés pour le client et livrés en Europe et sur le continent américain, en six à sept jours. En mode Express, ils sont expédiés depuis le stock acheté par le client et placé chez le logisticien, dans le monde entier, en vingt-quatre à quarante-huit heures.</p>
               <p><strong>6.2 Délais indicatifs.</strong> Les délais de livraison sont donnés à titre indicatif. Lystes informe le client de tout retard éventuel.</p>
               <p><strong>6.3 Frais.</strong> Les frais de livraison dépendent du poids du colis et du pays de destination. Ils sont à la charge du client, qui peut les faire payer à ses propres clients ou les leur offrir, sauf accord contraire ou mention « livraison incluse » dans l’offre souscrite.</p>
               <p><strong>6.4 Détail.</strong> Le détail des zones, des délais, de la préparation et des frais de livraison est publié sur <a href="https://www.biolystes.com/livraison" className="underline underline-offset-4">https://www.biolystes.com/livraison</a>.</p>
@@ -153,7 +153,7 @@ export default function CGVPage() {
           titre: "Disponibilité des produits",
           contenu: (
             <>
-              <p><strong>7.1 Fabrication à la demande.</strong> Les produits sont fabriqués à la demande, sous réserve de la disponibilité des matières premières et des capacités du fabricant. Le Prestataire ne détient pas de stock pour le compte du client, sauf en mode Express pour le stock que le client a lui-même acheté.</p>
+              <p><strong>7.1 Disponibilité.</strong> Les produits sont fournis sous réserve de la disponibilité des matières premières et des capacités du fabricant. Le Prestataire ne détient pas de stock pour le compte du client, sauf en mode Express pour le stock que le client a lui-même acheté.</p>
               <p><strong>7.2 Rupture.</strong> En cas de rupture d’un produit ou d’une matière première, le Prestataire en informe le client par écrit dans les meilleurs délais, avec la date prévisible de retour lorsqu’elle est connue. Le client choisit alors entre attendre le retour du produit, un produit de remplacement de qualité et d’usage équivalents, ou le remboursement du produit indisponible pour la partie non livrée. À défaut de choix sous quinze (15) jours, la commande du produit concerné reste en attente.</p>
               <p><strong>7.3 Délais.</strong> Pendant la rupture, les délais du produit concerné sont suspendus ; les autres produits de la commande sont livrés sans attendre lorsque c’est possible.</p>
               <p><strong>7.4 Arrêt d’un produit.</strong> Si le fabricant arrête définitivement un produit, le Prestataire propose une formule équivalente. Si le client la refuse, il est remboursé des produits commandés et non livrés.</p>

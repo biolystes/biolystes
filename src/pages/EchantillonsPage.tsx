@@ -13,7 +13,7 @@ const features = [
   "Design packaging",
   "Shooting photo IA de vos produits",
   "Accompagnement dans la sélection des produits",
-  "Certifié Bio & Végan / COSMOS / ECOCERT",
+  "Formules COSMOS et véganes au choix",
   "Livraison incluse",
 ];
 

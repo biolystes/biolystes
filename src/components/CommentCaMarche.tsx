@@ -14,7 +14,7 @@ const steps = [
   {
     label: "ÉTAPE 1",
     title: "Sélection de Produits",
-    text: "Choisissez parmi notre catalogue de produits certifiés bio, végans, conformes au règlement européen, prêts à être étiquetés avec votre marque.",
+    text: "Choisissez parmi notre catalogue : plus de 100 produits COSMOS et véganes, conformes au règlement européen, prêts à être étiquetés avec votre marque.",
     image: selectionProduitsStep,
     alt: "Sélection de produits",
   },
@@ -49,7 +49,7 @@ const steps = [
   {
     label: "ÉTAPE 6",
     title: "Logistique & Expédition Simplifiées",
-    text: "De la production à la demande à l'expédition sous votre marque, nous nous occupons de tout. Vous vous concentrez sur la croissance.",
+    text: "De la préparation à l'expédition sous votre marque, nous nous occupons de tout. Vous vous concentrez sur la croissance.",
     image: logistiqueStep,
     alt: "Logistique et Expédition",
   },

@@ -62,7 +62,7 @@ export default function ActusPage() {
           surtitre="Actus"
           noir="Les actualités de Biolystes,"
           gris={typo("pour lancer sa marque cosmétique")}
-          texte={typo("Notre modèle, nos produits bio et véganes, le réglementaire et tout ce qu’il faut savoir avant de se lancer.")}
+          texte={typo("Notre modèle, nos formules et leurs labels, le réglementaire et tout ce qu’il faut savoir avant de se lancer.")}
         />
       </section>
 

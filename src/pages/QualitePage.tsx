@@ -9,24 +9,24 @@ const fadeUp = {
 };
 
 const certifications = [
-  { icon: BadgeCheck, title: "Certifié Bio & Végan", desc: "Formulations naturelles certifiées par des organismes indépendants." },
-  { icon: Leaf, title: "ECOCERT / COSMOS", desc: "Standards écologiques européens et internationaux respectés." },
+  { icon: BadgeCheck, title: "100+ COSMOS et végans", desc: "Plus de 100 formules véganes, certifiées par un organisme indépendant." },
+  { icon: Leaf, title: "ECOCERT / COSMOS", desc: "Standards écologiques européens, suivis par la plupart des formules." },
   { icon: FileCheck2, title: "Conformité européenne", desc: "Une Personne Responsable établie dans l’Union européenne, des étiquettes conformes au règlement." },
   { icon: Award, title: "ISO 22716", desc: "Bonnes pratiques de fabrication cosmétique." },
   { icon: Rabbit, title: "Non testé sur animaux", desc: "Aucune expérimentation animale à aucun stade." },
 ];
 
 const exclusions = [
-  "Parabènes", "Silicones", "PEG", "Filtres UV chimiques",
-  "Microplastiques", "Colorants artificiels", "Phosphates", "Conservateurs synthétiques",
-  "Gluten", "Noix",
+  "Parabènes", "Silicones", "SLS", "Filtres UV chimiques",
+  "Microplastiques", "SLES", "Isothiazolinones", "Huiles minérales",
+  "BHA et BHT", "Donneurs de formaldéhyde",
 ];
 
 const garanties = [
-  "Ingrédients d'origine naturelle", "Parfums véganes", "Production à la demande",
+  "Formules COSMOS au choix", "Aucun stock à acheter", "Conformité européenne",
   "Traçabilité complète", "Laboratoires certifiés", "Échantillons disponibles",
   "Aucun minimum de commande", "Expédition sous votre marque",
-  "Végétalien", "Certifié naturel",
+  "Listes INCI complètes", "Non testé sur animaux",
 ];
 
 export default function QualitePage() {
@@ -43,7 +43,7 @@ export default function QualitePage() {
             </motion.h2>
             <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}
               className="text-foreground max-w-xl mx-auto leading-relaxed">
-              Tous nos produits sont formulés sans parabènes, sans silicones, sans PEG, sans filtres UV chimiques, sans microplastiques et sans colorants artificiels.
+              Tous nos produits sont formulés sans parabènes, sans silicones, sans SLS, sans filtres UV chimiques, sans microplastiques et sans huiles minérales.
             </motion.p>
           </div>
 

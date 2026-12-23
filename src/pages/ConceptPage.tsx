@@ -149,7 +149,7 @@ const eliminates = [
 ];
 
 const provides = [
-  "Meilleurs laboratoires européens, certifiés Bio, Végan, COSMOS, ECOCERT",
+  "Laboratoires européens certifiés ISO 22716, plus de 100 formules COSMOS",
   "Zéro stock, pas de minimum de commande",
   "Livraison directe au client final",
   "Site e-commerce inclus dans les packs avec site",
@@ -221,7 +221,7 @@ function CatalogPreview({ navigate }: { navigate: (path: string) => void }) {
   return (
     <section className="max-w-6xl mx-auto px-6 py-24 md:py-32">
       <SectionLabel label="Catalogue" title="Des formulations d'excellence, prêtes à vendre."
-        subtitle="Plus de 100 produits certifiés bio et végan, disponibles sans minimum de commande." />
+        subtitle="Plus de 100 produits certifiés COSMOS et véganes, disponibles sans minimum de&nbsp;commande." />
       <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
         {products.slice(0, 8).map((p, i) => (
           <motion.div key={p.id} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}
@@ -409,7 +409,7 @@ export default function ConceptPage() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.8 }}
             className="mt-10 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4" /> Certifié Bio & Végan
+              <CheckCircle2 className="h-4 w-4" /> 100+ formules COSMOS et véganes
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4" /> Conforme au règlement CE 1223/2009
@@ -466,16 +466,16 @@ export default function ConceptPage() {
                 Forts de 18 ans d'expérience dans l'e-commerce et la beauté, nous avons déjà accompagné plus de 100 marques grâce à une solution clé en main pour lancer la vôtre en 10 jours ouvrés.
               </p>
               <p>
-                Zéro stock, zéro risque. Votre client commande, notre réseau de laboratoires français et européens d'excellence fabrique le produit à la demande, et nous l'expédions directement chez lui, sous votre nom. Aucun minimum de commande.
+                Zéro stock, zéro risque. Votre client commande, notre réseau de laboratoires européens d'excellence prépare le produit, et nous l'expédions directement chez lui, sous votre nom. Aucun minimum de commande.
               </p>
               <p>
-                Tous nos produits sont certifiés ECOCERT, COSMOS, et conformes aux normes européennes et américaines. C'est ce niveau d'exigence qui a convaincu des expertes internationales comme Sev Formal et ses 400 000 abonnés, ainsi que des marques comme Éclose Paris et Valthéa Paris, de nous confier la création de leur marque.
+                La plupart de nos formules sont certifiées Ecocert COSMOS et toutes sont conformes aux normes européennes. C'est ce niveau d'exigence qui a convaincu des expertes internationales comme Sev Formal et ses 400 000 abonnés, ainsi que des marques comme Éclose Paris et Valthéa Paris, de nous confier la création de leur marque.
               </p>
             </motion.div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
               className="grid sm:grid-cols-3 gap-6">
               {[
-                { icon: FlaskConical, label: "Laboratoires certifiés", sub: "Français et européens" },
+                { icon: FlaskConical, label: "Laboratoires certifiés", sub: "En Europe" },
                 { icon: Truck, label: "Zéro stock", sub: "Aucun minimum de commande" },
                 { icon: Globe, label: "10 jours ouvrés", sub: "Pour lancer votre marque" },
               ].map((item) => (
@@ -537,7 +537,7 @@ export default function ConceptPage() {
               <h3 className="text-xl font-semibold tracking-tight">Mise en place de votre marque</h3>
             </div>
             <div className="space-y-4 text-muted-foreground leading-relaxed text-[15px]">
-              <p>Votre expert produit vous accompagne dans la sélection de vos cosmétiques parmi notre catalogue certifié bio et végan. Des formulations clean, sans parabènes, sans silicones, sans ingrédients controversés.</p>
+              <p>Votre expert produit vous accompagne dans la sélection de vos cosmétiques parmi notre catalogue, en grande partie certifié COSMOS. Des formulations clean, sans parabènes, sans silicones, sans microplastiques.</p>
               <p>Nous réalisons un brief créatif pour comprendre l'ADN de votre projet. Un chef de projet dédié pilote l'ensemble de nos équipes. Un seul interlocuteur, zéro complexité pour vous.</p>
               <p>En quelques jours, vous recevez l'intégralité de vos livrables : logo, identité visuelle, design du packaging, photos IA hyperréalistes, contenu du site rédigé et optimisé, et votre boutique en ligne prête à vendre.</p>
             </div>
@@ -549,7 +549,7 @@ export default function ConceptPage() {
             </div>
             <div className="space-y-4 text-muted-foreground leading-relaxed text-[15px]">
               <p>Côté ventes, Biolystes AI travaille pour vous jour et nuit. Un expert produit IA répond aux questions 24h/24. Le diagnostic intelligent scanne le visage de votre client et recommande les produits adaptés.</p>
-              <p><strong className="text-foreground">Mode standard</strong> — Votre client commande, le laboratoire fabrique et expédie directement sous votre nom. Aucun stock, livraison en 6-7 jours.</p>
+              <p><strong className="text-foreground">Mode standard</strong> — Votre client commande, le laboratoire prépare et expédie directement sous votre nom. Aucun stock, livraison en 6-7 jours.</p>
               <p><strong className="text-foreground">Mode express</strong> — Placez un stock libre chez notre logisticien, sans minimum de quantité. Livraison en 24-48h, réapprovisionné chaque semaine au rythme de vos ventes.</p>
             </div>
           </motion.div>
@@ -896,10 +896,10 @@ export default function ConceptPage() {
       <section className="max-w-6xl mx-auto px-6 py-24 md:py-32">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-16 space-y-4">
           <motion.h2 variants={fadeUp} custom={0} className="text-3xl md:text-4xl font-light tracking-tight text-foreground">
-            Nos produits bio et véganes sont certifiés ECOCERT COSMOS et conformes au règlement européen
+            Plus de 100 produits certifiés COSMOS et véganes, tous conformes au règlement européen
           </motion.h2>
           <motion.p variants={fadeUp} custom={1} className="text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Profitez de notre expertise et de notre réseau<br />de laboratoires français et européens d'excellence.
+            Profitez de notre expertise et de notre réseau<br />de laboratoires européens d'excellence et certifiés.
           </motion.p>
         </motion.div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -908,11 +908,11 @@ export default function ConceptPage() {
             { icon: Leaf, title: "Certification ECOCERT", desc: "Répond aux standards écologiques UE, UK & USA." },
             { icon: Award, title: "Certification ISO 22716", desc: "Bonnes pratiques de fabrication garanties." },
             { icon: Rabbit, title: "Non Testés sur Animaux", desc: "Aucune expérimentation animale à aucun stade." },
-            { icon: Award, title: "Sans Ingrédients Controversés", desc: "Sans parabènes, silicones, PEG, filtres UV chimiques, microplastiques, colorants artificiels." },
-            { icon: Leaf, title: "Parfums 100% Véganes", desc: "Sans parfums synthétiques, substances aromatiques naturelles, sans phosphates ni conservateurs synthétiques." },
+            { icon: Award, title: "Huit Familles Écartées", desc: "Sans parabènes, silicones, SLS, SLES, microplastiques, huiles minérales, BHA,\u00a0BHT." },
+            { icon: Leaf, title: "Listes INCI Vérifiées", desc: "Sans filtres UV chimiques, sans isothiazolinones et sans donneurs de\u00a0formaldéhyde." },
             { icon: Package, title: "Aucun Minimum de Commande", desc: "Pour les points de vente physiques, commandes flexibles." },
             { icon: FileCheck2, title: "Échantillons Disponibles", desc: "Testez les produits avant le lancement de votre marque." },
-            { icon: Award, title: "Production à la Demande", desc: "Fabrication à la commande, adaptée à vos besoins." },
+            { icon: Award, title: "Aucun Stock à Acheter", desc: "Vos commandes suivent vos ventes, selon vos besoins." },
             { icon: Package, title: "Expédition Directe", desc: "Envoi aux clients finaux sous votre marque." },
           ].map((item, i) => (
             <motion.div key={item.title} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}

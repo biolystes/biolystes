@@ -16,8 +16,8 @@ const CHIFFRES = [
 ];
 
 const SANS = [
-  "Sans parabènes", "Sans silicones", "Sans PEG", "Sans filtres UV chimiques",
-  "Sans microplastiques", "Sans colorants artificiels", "Sans phosphates", "Sans conservateurs synthétiques",
+  "Sans parabènes", "Sans silicones", "Sans SLS ni SLES", "Sans filtres UV chimiques",
+  "Sans microplastiques", "Sans huiles minérales", "Sans BHA ni BHT", "Sans isothiazolinones",
 ];
 
 const SYNTHESE = [
@@ -171,7 +171,7 @@ export default function PourquoiBiolystesPage() {
                     </li>
                   ))}
                 </ul>
-                <Texte>C’est aussi un produit à base d’ingrédients 100 % naturels, aux parfums véganes, certifié Bio & Végan avec des formulations validées par des organismes indépendants (ECOCERT / COSMOS), conforme au règlement cosmétique européen, aux bonnes pratiques de fabrication ISO 22716 et non testé sur les animaux.</Texte>
+                <Texte>C’est aussi un produit certifié et conforme. Plus de 100 de nos formules sont véganes et certifiées COSMOS par Ecocert, un organisme indépendant. Toute la gamme respecte le règlement cosmétique européen et les bonnes pratiques de fabrication ISO 22716. Aucun produit n’est testé sur les animaux.</Texte>
                 <Texte>Le consommateur d’aujourd’hui vérifie les certifications, lit les compositions, compare les labels. Arriver sur le marché sans cocher ces cases, c’est partir avec un désavantage majeur face à des marques qui les cochent toutes.</Texte>
               </Facteur>
               <Facteur titre="Le déséquilibre budgétaire">
@@ -263,7 +263,7 @@ export default function PourquoiBiolystesPage() {
         <div className="max-w-5xl mx-auto px-6 text-center">
           <Entete surtitre="Passez à l’action"
             noir="Lancez votre marque" gris={"bio et végane en 15 jours."}
-            texte="Découvrez notre catalogue, composez votre gamme parmi nos formulations certifiées, et testez vos produits avant de vous engager." />
+            texte="Découvrez notre catalogue, composez votre gamme parmi nos formules, et testez vos produits avant de vous engager." />
           <BoutonsAction className="mt-10" />
           <p className="mt-14 text-[0.8125rem] text-muted-foreground leading-relaxed max-w-xl mx-auto text-pretty">
             Méthodologie : étude interne réalisée par Biolystes sur un échantillon de 30 porteurs de projets ayant souhaité lancer une marque cosmétique avec formulation sur mesure, sans faire appel à nos services. Suivi réalisé sur une période de 7 mois après la prise de contact initiale. Critère de lancement : mise en vente effective d’au moins un produit.

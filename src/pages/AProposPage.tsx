@@ -26,7 +26,7 @@ import { CTA_URL, INSCRIPTION_URL } from "./pied/elements";
 
 const stats = [
   { n: "10", label: "jours pour mettre votre gamme en ligne, sans stock à acheter" },
-  { n: "100+", label: "produits certifiés bio et végan, sans minimum de commande" },
+  { n: "100+", label: "produits certifiés COSMOS et végans, sans minimum de commande" },
   { n: "18", label: "ans d’expérience dans la beauté et le e‑commerce" },
 ];
 

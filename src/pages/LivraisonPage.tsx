@@ -46,10 +46,10 @@ const MODES: Mode[] = [
   {
     icone: Clock, nom: "Mode Standard", delai: "Livraison en 6 à 7" + NBSP + "jours",
     zone: "Europe et continent américain",
-    chapeau: "Plus de souplesse : fabriqué à la demande, sans aucune trésorerie engagée dans du stock.",
+    chapeau: "Plus de souplesse : préparé à votre marque, sans aucune trésorerie engagée dans du stock.",
     etapes: [
       COMMANDE,
-      { icone: FlaskConical, label: "Fabrication", texte: "Le laboratoire fabrique à la demande, sous votre nom.", differe: true },
+      { icone: FlaskConical, label: "Préparation", texte: "Le laboratoire prépare le produit, sous votre nom.", differe: true },
       { icone: Package, label: "Emballage", texte: "Votre packaging, sous votre nom de marque." },
       { icone: Truck, label: "Expédition", texte: "Le colis part directement chez votre client." },
       { icone: Check, label: "Livré", texte: "En 6 à 7" + NBSP + "jours." },
@@ -78,8 +78,8 @@ const FRAIS = FRAIS_STANDARD_FRANCE.map((f) => ({
 /* Article 7 ter du contrat, « Disponibilité des produits », en clair. */
 const RUPTURES: { icone: LucideIcon; titre: string; texte: string }[] = [
   {
-    icone: FlaskConical, titre: "Fabriqué à la demande",
-    texte: "Vos produits sont fabriqués à chaque commande, selon la disponibilité des matières premières. Nous ne gardons aucun stock pour vous, sauf en mode Express : le stock que vous avez acheté.",
+    icone: FlaskConical, titre: "Préparé à votre marque",
+    texte: "Vos commandes sont préparées selon la disponibilité des matières premières. Nous ne gardons aucun stock pour vous, sauf en mode Express : le stock que vous avez acheté.",
   },
   {
     icone: Mail, titre: "Vous êtes prévenue par écrit",
@@ -242,7 +242,7 @@ export default function LivraisonPage() {
           <Entete className="mb-8 md:mb-10" surtitre="La préparation" noir="Deux jours ouvrés" gris={"pour préparer la" + NBSP + "commande."} aLaLigne={false} />
           <div className="grid md:grid-cols-2 gap-4">
             <CarteTexte icone={CalendarClock} titre={`De ${PREPARATION.produitsMin} à ${PREPARATION.produitsMax}${NBSP}produits`}>
-              {`En mode Standard, une commande de ${PREPARATION.produitsMin} à ${PREPARATION.produitsMax} produits est préparée en deux jours ouvrés, impression à votre marque comprise. La fabrication peut demander ${FABRICATION.joursMin} à ${FABRICATION.joursMax}${NBSP}jours ouvrés de plus, selon la disponibilité des matières premières. Pour une commande plus importante, nous vous indiquons le délai au moment de la commande.`}
+              {`En mode Standard, une commande de ${PREPARATION.produitsMin} à ${PREPARATION.produitsMax} produits est préparée en deux jours ouvrés, impression à votre marque comprise. La préparation peut demander ${FABRICATION.joursMin} à ${FABRICATION.joursMax}${NBSP}jours ouvrés de plus, selon la disponibilité des matières premières. Pour une commande plus importante, nous vous indiquons le délai au moment de la commande.`}
             </CarteTexte>
             <CarteTexte icone={PackageCheck} titre="Sans frais de préparation">
               La préparation de chaque commande est comprise dans le prix d’achat du produit. Seul le transport s’ajoute.
