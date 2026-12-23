@@ -26,23 +26,24 @@ export const seuleKBeauty = (s: Selection) => s.categorie.size === 1 && s.catego
 export const trierRituel = <T extends Product>(liste: readonly T[]): T[] =>
   [...liste].sort((a, b) => rangKBeauty(a.code) - rangKBeauty(b.code));
 
-export type CleFiltre = "categorie" | "etiquette" | "type" | "preoccupation" | "actif";
+export type CleFiltre = "categorie" | "phare" | "etiquette" | "type" | "preoccupation" | "actif";
 export type Selection = Record<CleFiltre, Set<string>>;
 export type Tri = "nouveautes" | "az";
 
 export const TITRES_FILTRES: Record<CleFiltre, string> = {
   categorie: "Catégorie",
+  phare: "Ingrédients phares",
   etiquette: "Étiquette",
   type: "Type",
   preoccupation: "Préoccupation",
   actif: "Principes actifs",
 };
-export const ORDRE_FILTRES: CleFiltre[] = ["categorie", "etiquette", "type", "preoccupation", "actif"];
+export const ORDRE_FILTRES: CleFiltre[] = ["categorie", "phare", "etiquette", "type", "preoccupation", "actif"];
 
 export const ETIQUETTE_NOUVEAU = "Nouveau";
 
 export const selectionVide = (): Selection => ({
-  categorie: new Set(), etiquette: new Set(), type: new Set(), preoccupation: new Set(), actif: new Set(),
+  categorie: new Set(), phare: new Set(), etiquette: new Set(), type: new Set(), preoccupation: new Set(), actif: new Set(),
 });
 
 export const nombreFiltresActifs = (s: Selection) => ORDRE_FILTRES.reduce((n, k) => n + s[k].size, 0);
@@ -93,6 +94,16 @@ const PREOCCUPATIONS: [string, RegExp][] = [
   ["Cuir chevelu", /cuir chevelu|pellicul|chute|pousse/],
   ["Détente et bien-être", /relax|detente|spa\b|bien-etre|sommeil|apaisement/],
   ["Énergie et performance", /energie|performance|endurance|vitalite|pre-workout|electrolyte/],
+];
+
+/** Ingrédients phares (JP, 20/12/2026) : les quatre ingrédients que les clientes cherchent
+ *  (cheveux texturés, peaux noires et métisses). Lus dans l'INCI réel du produit, jamais dans
+ *  le nom ni l'argumentaire. Ordre d'affichage fixe. */
+export const INGREDIENTS_PHARES: [string, RegExp][] = [
+  ["Karité", /butyrospermum|\bshea\b/],
+  ["Coco", /cocos nucifera/],
+  ["Aloé vera", /aloe barbadensis|aloe vera/],
+  ["Ricin", /ricinus communis/],
 ];
 
 /** Principes actifs : nom clair + ce qui les trahit dans les ingrédients clés ou l'INCI. */
@@ -175,13 +186,18 @@ function actifs(p: Product): string[] {
   return ACTIFS.filter(([, re]) => re.test(t)).map(([n]) => n);
 }
 
+function phares(p: Product): string[] {
+  const t = norm(p.inci);
+  return INGREDIENTS_PHARES.filter(([, re]) => re.test(t)).map(([n]) => n);
+}
+
 export interface ProduitFiltrable { p: Product; valeurs: Record<CleFiltre, string[]> }
 
 const CACHE = new Map<string, Record<CleFiltre, string[]>>();
 export function valeursDe(p: Product): Record<CleFiltre, string[]> {
   let v = CACHE.get(p.slug);
   if (!v) {
-    v = { categorie: [p.categorie], etiquette: etiquettes(p), type: types(p), preoccupation: preoccupations(p), actif: actifs(p) };
+    v = { categorie: [p.categorie], phare: phares(p), etiquette: etiquettes(p), type: types(p), preoccupation: preoccupations(p), actif: actifs(p) };
     CACHE.set(p.slug, v);
   }
   return v;
@@ -206,6 +222,7 @@ export function optionsFiltres(produits: readonly Product[] = PRODUITS_VISIBLES)
   const cat = compte("categorie");
   return {
     categorie: CATEGORIES_FILTRE.filter((c) => c.id !== "all" && cat.has(c.id)).map((c) => ({ valeur: c.id, libelle: c.label, n: cat.get(c.id)! })),
+    phare: trie(compte("phare"), INGREDIENTS_PHARES.map(([n]) => n)),
     etiquette: trie(compte("etiquette"), [ETIQUETTE_NOUVEAU, "Végétalien", "Sans gluten", "Sans noix", "Biologique", "Certifié naturel", "Sans parfum", "Sans allergène sur l'étiquette", "Testé dermatologiquement"]),
     type: trie(compte("type")),
     preoccupation: trie(compte("preoccupation")),

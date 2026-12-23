@@ -29,6 +29,7 @@ const LIBELLE_TRI: Record<Tri, string> = { nouveautes: "Nouveautés", az: "A à 
 
 /* « Tous les … » en tête de chaque liste. */
 const TOUS: Record<Exclude<CleFiltre, "categorie">, string> = {
+  phare: "Tous les ingrédients phares",
   etiquette: "Toutes les étiquettes",
   type: "Tous les types",
   preoccupation: "Toutes les préoccupations",
